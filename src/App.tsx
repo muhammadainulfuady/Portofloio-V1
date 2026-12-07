@@ -17,6 +17,7 @@ import {
   skillGroups,
 } from "./data/portfolioData";
 import type { ThemeMode } from "./types/portfolio";
+import { extractRepoName } from "./utils/githubHelpers";
 
 const THEME_STORAGE_KEY = "portfolio-theme";
 
@@ -61,7 +62,12 @@ function App() {
 
         <TechStackSection skillGroups={skillGroups} />
 
-        <ProjectsSection projects={projectsData} />
+        <ProjectsSection
+          projects={projectsData}
+          githubUsername={
+            extractRepoName(profileData.githubUrl) ?? "muhammadainulfuady"
+          }
+        />
 
         <ExperienceSection
           experiences={experiencesData}
