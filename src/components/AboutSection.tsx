@@ -7,19 +7,19 @@ interface AboutSectionProps {
 
 const WORK_PRINCIPLES = [
   {
-    key: "01_arsitektur_rapi",
+    key: "01_arsitektur_terstruktur",
     detail:
-      "Memisahkan logika bisnis, akses data, dan antarmuka agar kode terstruktur dan mudah dirawat.",
+      "Memisahkan logika bisnis, akses data, dan antarmuka untuk menghasilkan kode yang terorganisasi, mudah dipahami, dan mudah dikembangkan.",
   },
   {
-    key: "02_keamanan_server",
+    key: "02_keamanan_integritas_sistem",
     detail:
-      "Mengutamakan validasi input, alur autentikasi yang jelas, serta integritas relasi data.",
+      "Mengutamakan validasi input, pengelolaan autentikasi, serta integritas data untuk membangun aplikasi yang aman dan dapat diandalkan.",
   },
   {
-    key: "03_belajar_kolaborasi",
+    key: "03_eksplorasi_kolaborasi",
     detail:
-      "Terbiasa berbagi pemahaman teknis saat mendampingi praktikum dan bekerja dalam tim.",
+      "Terus mempelajari teknologi baru, mengeksplorasi Machine Learning melalui pengolahan dan analisis data, serta berbagi pengetahuan teknis melalui kegiatan praktikum dan kerja tim.",
   },
 ];
 
@@ -35,7 +35,7 @@ function AboutSection({ profile }: AboutSectionProps) {
       <SectionHeading
         number="01."
         title="Tentang"
-        subtitle="Latar belakang singkat dan prinsip yang saya pegang saat membangun aplikasi."
+        subtitle="Sekilas tentang diri saya, bidang yang saya tekuni, dan teknologi yang saya eksplorasi."
       />
 
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
@@ -53,7 +53,7 @@ function AboutSection({ profile }: AboutSectionProps) {
         <div className="rounded-lg border border-zinc-200 bg-white p-5 font-mono text-xs lg:col-span-5 dark:border-zinc-800 dark:bg-[#111114]">
           <p className="text-zinc-500">// nilai &amp; cara kerja</p>
 
-          <ul className="mt-3 space-y-3">
+          <ul className="mt-3 space-y-3 text-justify">
             {WORK_PRINCIPLES.map((item) => (
               <li
                 key={item.key}

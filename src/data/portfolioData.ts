@@ -12,7 +12,7 @@ export const profileData: ProfileInfo = {
   handle: "~/ainulfuady404",
   role: "Backend Developer",
   tagline:
-    "Merancang sistem backend dan aplikasi web yang terstruktur, aman, dan skalabel, serta mengeksplorasi solusi berbasis data.",
+    "Mengembangkan sistem backend dan aplikasi web yang terstruktur, aman, dan skalabel, serta mengeksplorasi teknologi Machine Learning untuk menyelesaikan permasalahan nyata.",
   location: "Gresik, Jawa Timur",
   availability:
     "Terbuka untuk kolaborasi, proyek freelance, dan peluang kerja.",
@@ -23,8 +23,9 @@ export const profileData: ProfileInfo = {
   photoUrl: "/images/profile.png",
   cvUrl: "/CV_Muhammad_Ainul_Fuady_Backend_Developer.pdf",
   aboutParagraphs: [
-    "Saya mahasiswa Teknik Informatika yang memiliki minat kuat pada rekayasa sisi server, perancangan API, dan pengelolaan arsitektur aplikasi web agar tetap bersih serta mudah dikembangkan.",
-    "Selain mengerjakan proyek pengembangan web dan eksplorasi analisis data, saya aktif membimbing mahasiswa dalam kegiatan praktikum kampus dan terus mengasah keterampilan frontend modern menggunakan React serta TypeScript.",
+    "Saya merupakan mahasiswa Teknik Informatika yang memiliki ketertarikan pada pengembangan perangkat lunak, khususnya Backend Development, Web Development, serta Machine Learning. Saya berfokus pada perancangan API, pengelolaan arsitektur aplikasi, dan pengembangan sistem yang terstruktur, aman, serta mudah dikembangkan.",
+    "Selain mengembangkan aplikasi web, saya juga tertarik mengeksplorasi Machine Learning, mulai dari pengolahan data, analisis data, hingga pengembangan model untuk menemukan pola dan menghasilkan solusi dari permasalahan nyata.",
+    "Di luar kegiatan pengembangan, saya aktif membimbing mahasiswa dalam kegiatan praktikum. Pengalaman tersebut membantu saya mengembangkan kemampuan komunikasi, pemecahan masalah, dan kolaborasi.",
   ],
   terminalSummary: {
     domisili: "Gresik, Jawa Timur",
