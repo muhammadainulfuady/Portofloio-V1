@@ -340,4 +340,12 @@ export const certificatesData: CertificateItem[] = [
     category: "Organisasi & Workshop",
     previewUrl: "/certificates/panitia-kongres.webp",
   },
+  {
+    id: "lomba-vibe-code",
+    title: "Lomba VIBE CODE 2026",
+    issuer: "UKM TRIPLE-C Universitas Trunojoyo Madura",
+    date: "September 2026",
+    category: "Lomba & Kompetisi",
+    previewUrl: "/certificates/lomba-vibe-code.webp",
+  },
 ];

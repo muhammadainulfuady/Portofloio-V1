@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local notes & temporary assets outside portfolio site
+temp/
+# MBKM.mp4

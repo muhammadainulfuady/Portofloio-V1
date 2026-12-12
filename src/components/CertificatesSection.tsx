@@ -12,6 +12,7 @@ const CERTIFICATE_TABS: CertificateCategory[] = [
   "Teknis Utama",
   "Komunitas (GDGoC)",
   "Organisasi & Workshop",
+  "Lomba & Kompetisi",
 ];
 
 /**

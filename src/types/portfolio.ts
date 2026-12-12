@@ -7,7 +7,8 @@ export type ExperienceType = "Kerja" | "Mengajar" | "Organisasi";
 export type CertificateCategory =
   | "Teknis Utama"
   | "Komunitas (GDGoC)"
-  | "Organisasi & Workshop";
+  | "Organisasi & Workshop"
+  | "Lomba & Kompetisi";
 
 export interface ProfileInfo {
   name: string;
