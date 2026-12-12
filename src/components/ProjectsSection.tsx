@@ -9,10 +9,7 @@ import {
 } from "lucide-react";
 import { useGitHubTracking } from "../hooks/useGitHubTracking";
 import type { ProjectCategory, ProjectItem } from "../types/portfolio";
-import {
-  extractRepoName,
-  formatRelativeTimeId,
-} from "../utils/githubHelpers";
+import { extractRepoName, formatRelativeTimeId } from "../utils/githubHelpers";
 import GitHubIcon from "./icons/GitHubIcon";
 import SectionHeading from "./SectionHeading";
 
@@ -33,10 +30,7 @@ const FILTER_OPTIONS: ProjectFilter[] = [
 /**
  * Filterable 2-column grid of curated projects enriched with live public GitHub tracking.
  */
-function ProjectsSection({
-  projects,
-  githubUsername,
-}: ProjectsSectionProps) {
+function ProjectsSection({ projects, githubUsername }: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("Semua");
   const {
     data: githubData,
@@ -72,10 +66,10 @@ function ProjectsSection({
           <>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-zinc-600 dark:text-zinc-400">
               <span className="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
-                <span
-                  aria-hidden="true"
-                  className="h-2 w-2 rounded-full bg-emerald-500"
-                />
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+                </span>
                 GitHub Live
               </span>
               <span>{githubData.publicRepos} repositori publik</span>
