@@ -5,6 +5,7 @@ import {
   Clock,
   FolderGit2,
   GitFork,
+  Globe,
   Star,
 } from "lucide-react";
 import { useGitHubTracking } from "../hooks/useGitHubTracking";
@@ -173,6 +174,19 @@ function ProjectsSection({ projects, githubUsername }: ProjectsSectionProps) {
                     </span>
 
                     <div className="flex items-center gap-3">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Buka live demo ${project.title}`}
+                          className="inline-flex items-center gap-1 rounded font-mono text-xs font-medium text-emerald-600 transition-colors hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
+                        >
+                          <Globe size={13} strokeWidth={1.75} aria-hidden="true" />
+                          <span>Live</span>
+                          <ArrowUpRight size={13} aria-hidden="true" />
+                        </a>
+                      )}
                       {project.githubUrl ? (
                         <a
                           href={project.githubUrl}
@@ -186,6 +200,7 @@ function ProjectsSection({ projects, githubUsername }: ProjectsSectionProps) {
                           <ArrowUpRight size={13} aria-hidden="true" />
                         </a>
                       ) : (
+                        !project.liveUrl &&
                         project.note && (
                           <span className="font-mono text-[11px] text-zinc-500">
                             {project.note}

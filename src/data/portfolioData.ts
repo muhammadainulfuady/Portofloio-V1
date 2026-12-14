@@ -110,6 +110,16 @@ export const projectsData: ProjectItem[] = [
     githubUrl: "https://github.com/muhammadainulfuady/elektronik-modern",
   },
   {
+    id: "toko-rejeki-moro",
+    title: "Toko Rejeki Moro (E-Commerce UMKM)",
+    category: "Fullstack",
+    description:
+      "Platform penjualan online UMKM berbasis React + Vite dan PHP Native REST API dalam kontainer Docker, mendukung integrasi QRIS/Midtrans webhook serta deploy terpisah di Vercel dan Railway.",
+    techStack: ["React.js", "PHP Native API", "MySQL", "Docker", "Vercel & Railway"],
+    githubUrl: "https://github.com/muhammadainulfuady/Toko-Rejeki-Moro",
+    liveUrl: "https://toko-rejeki-moro.vercel.app",
+  },
+  {
     id: "sintaks",
     title: "Sintaks (E-Learning + NOVA AI)",
     category: "Fullstack",
