@@ -83,24 +83,6 @@ export const skillGroups: SkillGroup[] = [
 
 export const projectsData: ProjectItem[] = [
   {
-    id: "technotainment-2025",
-    title: "Technotainment 2025",
-    category: "Fullstack",
-    description:
-      "Merancang dan mengembangkan website resmi acara Technotainment 2025 UKMFT-ITC menggunakan PHP dan Laravel sebagai bagian dari divisi Penelitian dan Pengembangan.",
-    techStack: ["PHP", "Laravel", "MySQL"],
-    note: "Repositori internal organisasi",
-  },
-  {
-    id: "go-todolist",
-    title: "Go Todolist API (Eisenhower Matrix)",
-    category: "Backend",
-    description:
-      "RESTful API berbasis Go untuk mengelola tugas harian berdasarkan 4 kuadran skala prioritas Matriks Eisenhower. Dilengkapi autentikasi passwordless OTP email via Resend API, token JWT, dan MySQL.",
-    techStack: ["Golang", "MySQL", "JWT", "Resend API", "RESTful API"],
-    githubUrl: "https://github.com/muhammadainulfuady/go_todolist",
-  },
-  {
     id: "elektronik-modern",
     title: "Elektronik Modern (E-Commerce)",
     category: "Fullstack",
@@ -121,15 +103,6 @@ export const projectsData: ProjectItem[] = [
     liveUrl: "https://toko-rejeki-moro.vercel.app",
   },
   {
-    id: "sintaks",
-    title: "Sintaks (E-Learning + NOVA AI)",
-    category: "Fullstack",
-    description:
-      "Platform e-learning pemrograman interaktif berbahasa Indonesia dengan Learning Path terstruktur, Lesson interaktif, Quiz evaluasi otomatis, serta AI learning assistant bernama NOVA.",
-    techStack: ["HTML", "CSS", "JavaScript", "AI Assistant"],
-    githubUrl: "https://github.com/muhammadainulfuady/Sintaks",
-  },
-  {
     id: "project-image-classification",
     title: "Klasifikasi Kerapian Sandal",
     category: "ML / Data",
@@ -138,6 +111,7 @@ export const projectsData: ProjectItem[] = [
     techStack: ["Python", "Jupyter Notebook", "CRISP-DM", "Ensemble Learning"],
     githubUrl:
       "https://github.com/muhammadainulfuady/ProjectImageClasification",
+    liveUrl: "https://citra4b.proyeksainsdata.my.id",
   },
   {
     id: "audio-classification",
@@ -147,6 +121,7 @@ export const projectsData: ProjectItem[] = [
       "Sistem klasifikasi audio untuk membedakan suara manusia asli (Human Voice) dan suara buatan AI (AI Generated Voice) dengan pendekatan CRISP-DM dan Deep Learning 1D-CNN.",
     techStack: ["Python", "Jupyter Notebook", "1D-CNN", "Deep Learning"],
     githubUrl: "https://github.com/muhammadainulfuady/AudioClasification",
+    liveUrl: "https://suara4b.proyeksainsdata.my.id",
   },
 ];
 
