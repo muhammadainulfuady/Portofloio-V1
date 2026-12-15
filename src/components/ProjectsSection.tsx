@@ -182,7 +182,11 @@ function ProjectsSection({ projects, githubUsername }: ProjectsSectionProps) {
                           aria-label={`Buka live demo ${project.title}`}
                           className="inline-flex items-center gap-1 rounded font-mono text-xs font-medium text-emerald-600 transition-colors hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
                         >
-                          <Globe size={13} strokeWidth={1.75} aria-hidden="true" />
+                          <Globe
+                            size={13}
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
                           <span>Live</span>
                           <ArrowUpRight size={13} aria-hidden="true" />
                         </a>
@@ -214,11 +218,10 @@ function ProjectsSection({ projects, githubUsername }: ProjectsSectionProps) {
                     {project.title}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 text-justify">
                     {project.description}
                   </p>
                 </div>
-
                 <div className="mt-5 border-t border-zinc-200 pt-4 dark:border-zinc-800">
                   {liveRepo && (
                     <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">

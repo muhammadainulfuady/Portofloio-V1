@@ -108,6 +108,7 @@ export const projectsData: ProjectItem[] = [
       "Platform toko online elektronik berbasis Laravel 13 dan Tailwind CSS 4 yang mendukung sistem multi-role (Admin, Owner, Customer) serta integrasi alamat real-time se-Indonesia.",
     techStack: ["PHP", "Laravel 13", "Tailwind CSS 4", "Blade", "MySQL"],
     githubUrl: "https://github.com/muhammadainulfuady/elektronik-modern",
+    liveUrl: "https://elektronik-modern-production.up.railway.app",
   },
   {
     id: "toko-rejeki-moro",
