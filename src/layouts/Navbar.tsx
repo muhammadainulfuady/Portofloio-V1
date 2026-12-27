@@ -180,6 +180,7 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
 
               <nav
                 aria-label="Tautan navigasi mobile"
+                data-lenis-prevent
                 className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               >
                 <ul className="flex flex-col gap-1.5">

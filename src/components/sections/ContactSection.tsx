@@ -1,7 +1,9 @@
+import { useRef } from "react";
 import { Check } from "@boxicons/react/Check";
 import { Copy } from "@boxicons/react/Copy";
 import { Github } from "@boxicons/react/Github";
 import { LocationPin } from "@boxicons/react/LocationPin";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import type { ProfileInfo } from "../../types/portfolio";
@@ -14,10 +16,22 @@ interface ContactSectionProps {
 
 /**
  * Contact section placing a Liquid Glass info card alongside Liquid Glass
- * action controls over a sapphire-amber gradient stage.
+ * action controls over a scroll-responsive sapphire-amber gradient stage.
  */
 function ContactSection({ profile }: ContactSectionProps) {
   const { copied, copy } = useCopyToClipboard();
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start end", "end start"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+  });
+  const topGlowY = useTransform(smoothProgress, [0, 1], [-28, 32]);
+  const bottomGlowY = useTransform(smoothProgress, [0, 1], [32, -28]);
 
   return (
     <section
@@ -29,15 +43,20 @@ function ContactSection({ profile }: ContactSectionProps) {
         subtitle="Untuk diskusi proyek, kerja sama, atau pertanyaan teknis, silakan hubungi lewat email atau GitHub di bawah."
       />
 
-      <Reveal>
-        <div className="relative overflow-hidden rounded-[30px] border border-white/10 bg-gradient-to-br from-blue-600/24 via-[#111521]/90 to-amber-500/20 p-5 sm:p-7">
-          <div
+      <Reveal y={28}>
+        <div
+          ref={stageRef}
+          className="relative overflow-hidden rounded-[30px] border border-white/10 bg-gradient-to-br from-blue-600/24 via-[#111521]/90 to-amber-500/20 p-5 sm:p-7"
+        >
+          <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-14 -left-10 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.42)_0%,transparent_70%)]"
+            style={{ y: topGlowY }}
+            className="pointer-events-none absolute -top-14 -left-10 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.42)_0%,transparent_70%)] will-change-transform"
           />
-          <div
+          <motion.div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-10 -bottom-14 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.34)_0%,transparent_70%)]"
+            style={{ y: bottomGlowY }}
+            className="pointer-events-none absolute -right-10 -bottom-14 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.34)_0%,transparent_70%)] will-change-transform"
           />
 
           <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">

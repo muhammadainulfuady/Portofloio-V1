@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ExperienceItem, ProjectItem } from "../types/portfolio";
+import { smoothScrollTo } from "./useSmoothScroll";
 
 const DEFAULT_TITLE = "Muhammad Ainul Fuady - Backend Developer";
 
@@ -108,7 +109,7 @@ export function usePortfolioRouter(
       window.history.pushState({}, "", targetPath);
       setPathname(targetPath);
     }
-    window.scrollTo({ top: 0, behavior: "instant" });
+    smoothScrollTo(0, { immediate: true });
   }, []);
 
   const openExperience = useCallback((experienceId: string) => {
@@ -118,7 +119,7 @@ export function usePortfolioRouter(
       window.history.pushState({}, "", targetPath);
       setPathname(targetPath);
     }
-    window.scrollTo({ top: 0, behavior: "instant" });
+    smoothScrollTo(0, { immediate: true });
   }, []);
 
   const handleHomeMounted = useCallback(() => {
@@ -133,7 +134,7 @@ export function usePortfolioRouter(
     requestAnimationFrame(() => {
       const element = document.getElementById(targetId);
       if (element) {
-        element.scrollIntoView({ behavior: "instant", block: "start" });
+        smoothScrollTo(element, { immediate: true });
       }
     });
   }, []);
@@ -150,11 +151,11 @@ export function usePortfolioRouter(
       if (targetId) {
         const element = document.getElementById(targetId);
         if (element) {
-          element.scrollIntoView({ behavior: "smooth", block: "start" });
+          smoothScrollTo(element, { immediate: false });
           return;
         }
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      smoothScrollTo(0, { immediate: false });
       return;
     }
 
@@ -163,7 +164,7 @@ export function usePortfolioRouter(
     setPathname("/");
 
     if (!targetId) {
-      window.scrollTo({ top: 0, behavior: "instant" });
+      smoothScrollTo(0, { immediate: true });
     }
   }, []);
 

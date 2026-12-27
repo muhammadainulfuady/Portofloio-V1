@@ -1,7 +1,8 @@
+import { useRef } from "react";
 import { ArrowDown } from "@boxicons/react/ArrowDown";
 import { FileDetail } from "@boxicons/react/FileDetail";
 import { Github } from "@boxicons/react/Github";
-import { motion } from "motion/react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { GlassButton } from "@/components/liquid-glass";
 import type { ProfileInfo } from "../../types/portfolio";
 import { SMOOTH_EASE } from "../ui/MotionPrimitives";
@@ -48,24 +49,39 @@ function getOrbitPosition(
 }
 
 const heroItemVariants = {
-  hidden: { opacity: 0, y: 22, filter: "blur(5px)" },
+  hidden: { opacity: 0, y: 24 },
   visible: (delay: number) => ({
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    transition: { duration: 0.56, delay, ease: SMOOTH_EASE },
+    transition: { duration: 0.58, delay, ease: SMOOTH_EASE },
   }),
 };
 
 /**
- * Hero section with Liquid Glass CTA controls and a cardless portrait
- * backed by 11 orbiting tech stack icons.
+ * Hero section with Liquid Glass CTA controls, scroll-linked depth parallax,
+ * and a cardless portrait backed by 11 orbiting tech stack icons.
  */
 function HeroSection({ profile }: HeroSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  const textY = useTransform(smoothProgress, [0, 1], [0, -32]);
+  const stageY = useTransform(smoothProgress, [0, 1], [0, -58]);
+  const stageScale = useTransform(smoothProgress, [0, 1], [1, 0.96]);
+
   return (
-    <section className="overflow-x-clip py-10 sm:py-20">
+    <section ref={sectionRef} className="overflow-x-clip py-10 sm:py-20">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
-        <div className="min-w-0 lg:col-span-7">
+        <motion.div style={{ y: textY }} className="min-w-0 lg:col-span-7">
           <motion.p
             custom={0.05}
             initial="hidden"
@@ -151,13 +167,14 @@ function HeroSection({ profile }: HeroSectionProps) {
               </a>
             </GlassButton>
           </motion.div>
-        </div>
+        </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
+          style={{ y: stageY, scale: stageScale }}
+          initial={{ opacity: 0, y: 24, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.62, delay: 0.16, ease: SMOOTH_EASE }}
-          className="relative flex min-w-0 justify-center lg:col-span-5 lg:justify-end"
+          transition={{ duration: 0.66, delay: 0.16, ease: SMOOTH_EASE }}
+          className="relative flex min-w-0 justify-center will-change-transform lg:col-span-5 lg:justify-end"
         >
           <div className="relative flex aspect-square w-full max-w-[304px] items-center justify-center sm:max-w-[400px]">
             <div

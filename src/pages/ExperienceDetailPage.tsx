@@ -1,11 +1,17 @@
-import { useState, type MouseEvent } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import { ArrowLeft } from "@boxicons/react/ArrowLeft";
 import { Briefcase } from "@boxicons/react/Briefcase";
 import { Clock } from "@boxicons/react/Clock";
+import { motion } from "motion/react";
 import { GlassButton } from "@/components/liquid-glass";
 import { Badge } from "../components/ui/badge";
 import { Card } from "../components/ui/card";
 import ImageModal from "../components/ui/ImageModal";
+import {
+  Reveal,
+  SMOOTH_EASE,
+  ScrollTimelineTrack,
+} from "../components/ui/MotionPrimitives";
 import type {
   ExperienceItem,
   ExperiencePhoto,
@@ -34,6 +40,7 @@ function ExperienceDetailPage({
   const [selectedPhoto, setSelectedPhoto] = useState<ExperiencePhoto | null>(
     null,
   );
+  const roadmapRef = useRef<HTMLOListElement>(null);
 
   const roadmapSteps = experience.roadmap ?? [];
   const photos = experience.photos ?? [];
@@ -129,12 +136,27 @@ function ExperienceDetailPage({
             </div>
 
             {roadmapSteps.length > 0 ? (
-              <ol className="relative mt-5 space-y-5 border-l border-[#2B3550] pl-5 sm:pl-6">
+              <ol
+                ref={roadmapRef}
+                className="relative mt-5 space-y-5 border-l border-[#2B3550] pl-5 sm:pl-6"
+              >
+                <ScrollTimelineTrack targetRef={roadmapRef} />
                 {roadmapSteps.map((step, idx) => (
-                  <li key={`${step.phase}-${idx}`} className="relative min-w-0">
+                  <motion.li
+                    key={`${step.phase}-${idx}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{
+                      duration: 0.48,
+                      delay: idx * 0.08,
+                      ease: SMOOTH_EASE,
+                    }}
+                    className="relative min-w-0"
+                  >
                     <span
                       aria-hidden="true"
-                      className={`absolute -left-[25px] top-1.5 h-2.5 w-2.5 rounded-full border-2 bg-[#0E1320] sm:-left-[29px] ${
+                      className={`absolute -left-[25px] top-1.5 z-10 h-2.5 w-2.5 rounded-full border-2 bg-[#0E1320] sm:-left-[29px] ${
                         step.status === "Berjalan"
                           ? "border-amber-400"
                           : step.status === "Rencana"
@@ -162,7 +184,7 @@ function ExperienceDetailPage({
                     <p className="mt-1 text-justify text-sm leading-relaxed text-slate-300">
                       {step.description}
                     </p>
-                  </li>
+                  </motion.li>
                 ))}
               </ol>
             ) : (
@@ -240,27 +262,28 @@ function ExperienceDetailPage({
           className="mt-8 border-t border-[#242A3B] pt-8"
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {photos.map((photo) => (
-              <button
-                key={photo.src}
-                type="button"
-                onClick={() => setSelectedPhoto(photo)}
-                className="group cursor-pointer overflow-hidden rounded-xl border border-[#2A3142] bg-[#141926] text-left transition-colors hover:border-sky-400/50 focus-visible:outline-2 focus-visible:outline-sky-400"
-              >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#0E111A]">
-                  <img
-                    src={photo.src}
-                    alt={photo.caption}
-                    loading="lazy"
-                    className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04] ${
-                      photo.focus === "top" ? "object-top" : "object-center"
-                    }`}
-                  />
-                </div>
-                <p className="px-3 py-2.5 font-mono text-xs leading-snug text-slate-300">
-                  {photo.caption}
-                </p>
-              </button>
+            {photos.map((photo, idx) => (
+              <Reveal key={photo.src} delay={(idx % 3) * 0.07} y={24}>
+                <button
+                  type="button"
+                  onClick={() => setSelectedPhoto(photo)}
+                  className="group block h-full w-full cursor-pointer overflow-hidden rounded-xl border border-[#2A3142] bg-[#141926] text-left transition-colors hover:border-sky-400/50 focus-visible:outline-2 focus-visible:outline-sky-400"
+                >
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#0E111A]">
+                    <img
+                      src={photo.src}
+                      alt={photo.caption}
+                      loading="lazy"
+                      className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04] ${
+                        photo.focus === "top" ? "object-top" : "object-center"
+                      }`}
+                    />
+                  </div>
+                  <p className="px-3 py-2.5 font-mono text-xs leading-snug text-slate-300">
+                    {photo.caption}
+                  </p>
+                </button>
+              </Reveal>
             ))}
           </div>
         </section>

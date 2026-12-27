@@ -9,6 +9,7 @@ import {
   skillGroups,
 } from "./data/portfolioData";
 import { usePortfolioRouter } from "./hooks/usePortfolioRouter";
+import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import MainLayout from "./layouts/MainLayout";
 import ExperienceDetailPage from "./pages/ExperienceDetailPage";
 import HomePage from "./pages/HomePage";
@@ -20,6 +21,8 @@ import { extractRepoName } from "./utils/githubHelpers";
  * Root application shell delegating routing logic to hooks, chrome to MainLayout, and views to pages.
  */
 function App() {
+  useSmoothScroll();
+
   const githubUsername =
     extractRepoName(profileData.githubUrl) ?? "muhammadainulfuady";
 

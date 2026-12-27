@@ -1,12 +1,17 @@
-import { useState, type MouseEvent } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import { Briefcase } from "@boxicons/react/Briefcase";
 import { Eye } from "@boxicons/react/Eye";
+import { motion } from "motion/react";
 import type { ExperienceItem, ExperiencePhoto } from "../../types/portfolio";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 import ImageModal from "../ui/ImageModal";
-import { Reveal } from "../ui/MotionPrimitives";
+import {
+  Reveal,
+  SMOOTH_EASE,
+  ScrollTimelineTrack,
+} from "../ui/MotionPrimitives";
 import SectionHeading from "../ui/SectionHeading";
 
 interface ExperienceSectionProps {
@@ -28,6 +33,7 @@ function ExperienceSection({
   onOpenExperience,
 }: ExperienceSectionProps) {
   const [selectedDoc, setSelectedDoc] = useState<SelectedDocState | null>(null);
+  const timelineRef = useRef<HTMLOListElement>(null);
 
   const handleDetailNavigation = (
     event: MouseEvent<HTMLAnchorElement>,
@@ -60,16 +66,28 @@ function ExperienceSection({
           <span>Pengalaman Kerja, Mengajar &amp; Organisasi</span>
         </div>
 
-        <ol className="relative space-y-6 border-l border-[#2B3550] pl-6">
+        <ol
+          ref={timelineRef}
+          className="relative space-y-6 border-l border-[#2B3550] pl-6"
+        >
+          <ScrollTimelineTrack targetRef={timelineRef} />
           {experiences.map((exp, idx) => (
             <li key={exp.id} className="relative min-w-0">
-              <span
+              <motion.span
                 aria-hidden="true"
-                className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-xs border-2 border-amber-400 bg-[#090B10]"
+                initial={{ scale: 0.4, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{
+                  duration: 0.4,
+                  delay: idx * 0.08,
+                  ease: SMOOTH_EASE,
+                }}
+                className="absolute -left-[29px] top-1.5 z-10 h-2.5 w-2.5 rounded-xs border-2 border-amber-400 bg-[#090B10]"
               />
 
-              <Reveal delay={idx * 0.07} y={18}>
-                <Card className="p-5 sm:p-6">
+              <Reveal delay={idx * 0.08} y={28}>
+                <Card className="p-5 transition-colors hover:border-sky-400/35 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Badge>{exp.type}</Badge>
                     <span className="font-mono text-xs text-slate-400">
