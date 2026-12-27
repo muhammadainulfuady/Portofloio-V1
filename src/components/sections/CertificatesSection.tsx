@@ -1,7 +1,11 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Eye } from "@boxicons/react/Eye";
 import { Medal } from "@boxicons/react/Medal";
 import { AnimatePresence, motion } from "motion/react";
+import {
+  GlassTabs,
+  type GlassTabOption,
+} from "@/components/liquid-glass";
 import type { CertificateCategory, CertificateItem } from "../../types/portfolio";
 import { Button } from "../ui/button";
 import ImageModal from "../ui/ImageModal";
@@ -20,13 +24,33 @@ const CERTIFICATE_TABS: CertificateCategory[] = [
 ];
 
 /**
- * Tabbed certificates showcase with animated tab pill, preview thumbnails, and a full-view modal.
+ * Tabbed certificates showcase with Liquid Glass tabs and a GlassDialog lightbox.
  */
 function CertificatesSection({ certificates }: CertificatesSectionProps) {
   const [activeTab, setActiveTab] =
     useState<CertificateCategory>("Teknis Utama");
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(
     null,
+  );
+
+  const tabOptions = useMemo<readonly GlassTabOption<CertificateCategory>[]>(
+    () =>
+      CERTIFICATE_TABS.map((category) => {
+        const count = certificates.filter(
+          (item) => item.category === category,
+        ).length;
+
+        return {
+          value: category,
+          label: (
+            <span className="inline-flex items-center gap-1.5">
+              <span>{category}</span>
+              <span className="font-mono text-[11px] opacity-75">{count}</span>
+            </span>
+          ),
+        };
+      }),
+    [certificates],
   );
 
   const filteredCertificates = certificates.filter(
@@ -36,56 +60,21 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
   return (
     <section
       id="sertifikat"
-      className="scroll-mt-20 border-t border-[#242A3B] py-16 sm:py-20"
+      className="scroll-mt-24 border-t border-[#242A3B] py-16 sm:py-20"
     >
       <SectionHeading
         title="Sertifikat & Pencapaian"
         subtitle="Daftar sertifikat pelatihan teknis, komunitas GDGoC, lomba, dan kegiatan kampus."
       />
 
-      <div
-        role="tablist"
-        aria-label="Kategori sertifikat"
-        className="mb-8 flex flex-wrap gap-2"
-      >
-        {CERTIFICATE_TABS.map((category) => {
-          const isActive = activeTab === category;
-          const count = certificates.filter(
-            (item) => item.category === category,
-          ).length;
-
-          return (
-            <button
-              key={category}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setActiveTab(category)}
-              className={`relative inline-flex min-h-[44px] cursor-pointer items-center gap-2 overflow-hidden rounded-md border px-3.5 py-2 font-mono text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-sky-400 sm:min-h-[38px] ${
-                isActive
-                  ? "border-transparent text-white"
-                  : "border-[#2A3142] bg-[#141824] text-slate-300 hover:border-sky-400/50 hover:text-sky-300"
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="cert-tab-pill"
-                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 bg-gradient-to-r from-[#1D4ED8] to-[#0369A1]"
-                  aria-hidden="true"
-                />
-              )}
-              <span className="relative z-10">{category}</span>
-              <span
-                className={`relative z-10 ${
-                  isActive ? "text-sky-100" : "text-slate-400"
-                }`}
-              >
-                {count}
-              </span>
-            </button>
-          );
-        })}
+      <div className="mb-8 -my-5 max-w-full overflow-x-auto overflow-y-hidden py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:my-0 md:mb-8 md:overflow-visible md:py-0">
+        <GlassTabs
+          aria-label="Kategori sertifikat"
+          value={activeTab}
+          onValueChange={setActiveTab}
+          options={tabOptions}
+          size="md"
+        />
       </div>
 
       <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -165,22 +154,25 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
         </AnimatePresence>
       </motion.div>
 
-      <AnimatePresence>
-        {selectedCert && (
-          <ImageModal
-            src={selectedCert.previewUrl}
-            alt={`Sertifikat ${selectedCert.title}`}
-            title={selectedCert.title}
-            subtitle={`${selectedCert.issuer} · ${selectedCert.date}`}
-            footerText={
-              selectedCert.credentialId
-                ? `Credential ID: ${selectedCert.credentialId}`
-                : selectedCert.category
-            }
-            onClose={() => setSelectedCert(null)}
-          />
-        )}
-      </AnimatePresence>
+      <ImageModal
+        open={Boolean(selectedCert)}
+        src={selectedCert?.previewUrl ?? ""}
+        alt={selectedCert ? `Sertifikat ${selectedCert.title}` : ""}
+        title={selectedCert?.title ?? ""}
+        subtitle={
+          selectedCert
+            ? `${selectedCert.issuer} · ${selectedCert.date}`
+            : undefined
+        }
+        footerText={
+          selectedCert
+            ? selectedCert.credentialId
+              ? `Credential ID: ${selectedCert.credentialId}`
+              : selectedCert.category
+            : undefined
+        }
+        onClose={() => setSelectedCert(null)}
+      />
     </section>
   );
 }

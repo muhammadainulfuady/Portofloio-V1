@@ -1,9 +1,13 @@
-import { type MouseEvent, useState } from "react";
+import { type MouseEvent, useMemo, useState } from "react";
 import { ArrowUpRight } from "@boxicons/react/ArrowUpRight";
 import { Eye } from "@boxicons/react/Eye";
 import { Pulse } from "@boxicons/react/Pulse";
 import { Star } from "@boxicons/react/Star";
 import { AnimatePresence, motion } from "motion/react";
+import {
+  GlassTabs,
+  type GlassTabOption,
+} from "@/components/liquid-glass";
 import { useGitHubTracking } from "../../hooks/useGitHubTracking";
 import type { ProjectCategory, ProjectItem } from "../../types/portfolio";
 import { formatRelativeTimeId } from "../../utils/githubHelpers";
@@ -28,7 +32,7 @@ const FILTER_OPTIONS: ProjectFilter[] = [
 ];
 
 /**
- * Filterable 2-column grid of animated project mockups linking to dedicated /proyek/:id detail pages.
+ * Filterable 2-column grid of project mockups with Liquid Glass filter tabs.
  */
 function ProjectsSection({
   projects,
@@ -41,6 +45,27 @@ function ProjectsSection({
     isLoading: isGitHubLoading,
     isError: isGitHubError,
   } = useGitHubTracking(githubUsername);
+
+  const tabOptions = useMemo<readonly GlassTabOption<ProjectFilter>[]>(
+    () =>
+      FILTER_OPTIONS.map((category) => {
+        const count =
+          category === "Semua"
+            ? projects.length
+            : projects.filter((item) => item.category === category).length;
+
+        return {
+          value: category,
+          label: (
+            <span className="inline-flex items-center gap-1.5">
+              <span>{category}</span>
+              <span className="font-mono text-[11px] opacity-75">{count}</span>
+            </span>
+          ),
+        };
+      }),
+    [projects],
+  );
 
   const filteredProjects =
     activeFilter === "Semua"
@@ -67,23 +92,22 @@ function ProjectsSection({
   return (
     <section
       id="proyek"
-      className="scroll-mt-20 border-t border-[#242A3B] py-16 sm:py-20"
+      className="scroll-mt-24 border-t border-[#242A3B] py-16 sm:py-20"
     >
       <SectionHeading
         title="Proyek Pilihan"
         subtitle="Daftar proyek website, mobile dan machine learning yang sudah dikerjakan atau belum dikerjakan."
       />
 
-      {/* Status live GitHub REST API */}
       <Reveal y={14}>
         <Card className="mb-6 flex flex-wrap items-center justify-between gap-2 px-4 py-3 font-mono text-xs">
           {isGitHubLoading && !githubData ? (
-            <span className="text-slate-400">
+            <span className="text-slate-300">
               Menghubungkan ke GitHub REST API...
             </span>
           ) : githubData ? (
             <>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-300">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-200">
                 <span className="inline-flex items-center gap-2 font-medium text-sky-400">
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75"></span>
@@ -92,7 +116,7 @@ function ProjectsSection({
                   GitHub Live
                 </span>
                 <span>{githubData.publicRepos} repositori publik</span>
-                <span className="text-slate-600">/</span>
+                <span className="text-slate-500">/</span>
                 <span>{githubData.followers} followers</span>
               </div>
 
@@ -101,7 +125,7 @@ function ProjectsSection({
                   href={latestPush.htmlUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-slate-300 transition-colors hover:text-sky-400"
+                  className="inline-flex items-center gap-1.5 text-slate-200 transition-colors hover:text-sky-300"
                 >
                   <Pulse width={15} height={15} aria-hidden="true" />
                   <span>
@@ -112,7 +136,7 @@ function ProjectsSection({
               )}
             </>
           ) : (
-            <span className="text-slate-300">
+            <span className="text-slate-200">
               {isGitHubError
                 ? "Statistik live GitHub belum tersedia, menampilkan data proyek lokal."
                 : "Data proyek tersinkron."}
@@ -121,54 +145,16 @@ function ProjectsSection({
         </Card>
       </Reveal>
 
-      {/* Tab filter kategori dengan indikator geser Motion */}
-      <div
-        role="tablist"
-        aria-label="Filter kategori proyek"
-        className="mb-8 flex flex-wrap gap-2"
-      >
-        {FILTER_OPTIONS.map((category) => {
-          const isActive = activeFilter === category;
-          const count =
-            category === "Semua"
-              ? projects.length
-              : projects.filter((item) => item.category === category).length;
-
-          return (
-            <button
-              key={category}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setActiveFilter(category)}
-              className={`relative inline-flex min-h-[44px] cursor-pointer items-center gap-2 overflow-hidden rounded-md border px-3.5 py-2 font-mono text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-sky-400 sm:min-h-[38px] ${
-                isActive
-                  ? "border-transparent text-white"
-                  : "border-[#2A3142] bg-[#141824] text-slate-300 hover:border-sky-400/50 hover:text-sky-300"
-              }`}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="project-filter-pill"
-                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 bg-gradient-to-r from-[#1D4ED8] to-[#0369A1]"
-                  aria-hidden="true"
-                />
-              )}
-              <span className="relative z-10">{category}</span>
-              <span
-                className={`relative z-10 ${
-                  isActive ? "text-sky-100" : "text-slate-400"
-                }`}
-              >
-                {count}
-              </span>
-            </button>
-          );
-        })}
+      <div className="mb-8 -my-5 max-w-full overflow-x-auto overflow-y-hidden py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:my-0 md:mb-8 md:overflow-visible md:py-0">
+        <GlassTabs
+          aria-label="Filter kategori proyek"
+          value={activeFilter}
+          onValueChange={setActiveFilter}
+          options={tabOptions}
+          size="md"
+        />
       </div>
 
-      {/* Grid mockup kartu proyek */}
       {filteredProjects.length === 0 ? (
         <motion.div
           key="empty-projects"
@@ -271,7 +257,6 @@ function ProjectsSection({
         </motion.div>
       )}
 
-      {/* Ringkasan aktivitas push terbaru di GitHub */}
       {githubData && githubData.latestRepos.length > 0 && (
         <Reveal className="mt-8">
           <Card className="p-5">

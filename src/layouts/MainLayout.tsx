@@ -5,6 +5,8 @@ import Navbar from "./Navbar";
 interface MainLayoutProps {
   handle: string;
   ownerName: string;
+  githubUrl: string;
+  email: string;
   isDetailPage?: boolean;
   onNavigateHome?: (hash?: string) => void;
   children: ReactNode;
@@ -16,6 +18,8 @@ interface MainLayoutProps {
 function MainLayout({
   handle,
   ownerName,
+  githubUrl,
+  email,
   isDetailPage = false,
   onNavigateHome,
   children,
@@ -32,7 +36,7 @@ function MainLayout({
         {children}
       </main>
 
-      <Footer ownerName={ownerName} />
+      <Footer ownerName={ownerName} githubUrl={githubUrl} email={email} />
     </div>
   );
 }

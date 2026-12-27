@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Briefcase } from "@boxicons/react/Briefcase";
 import { Camera } from "@boxicons/react/Camera";
-import { AnimatePresence } from "motion/react";
 import type { ExperienceItem, ExperiencePhoto } from "../../types/portfolio";
 import { Badge } from "../ui/badge";
 import { Card } from "../ui/card";
@@ -125,18 +124,19 @@ function ExperienceSection({ experiences }: ExperienceSectionProps) {
         </ol>
       </div>
 
-      <AnimatePresence>
-        {selectedDoc && (
-          <ImageModal
-            src={selectedDoc.photo.src}
-            alt={selectedDoc.photo.caption}
-            title={selectedDoc.photo.caption}
-            subtitle={`${selectedDoc.organization} · ${selectedDoc.period}`}
-            footerText="Dokumentasi Organisasi"
-            onClose={() => setSelectedDoc(null)}
-          />
-        )}
-      </AnimatePresence>
+      <ImageModal
+        open={Boolean(selectedDoc)}
+        src={selectedDoc?.photo.src ?? ""}
+        alt={selectedDoc?.photo.caption ?? ""}
+        title={selectedDoc?.photo.caption ?? ""}
+        subtitle={
+          selectedDoc
+            ? `${selectedDoc.organization} · ${selectedDoc.period}`
+            : undefined
+        }
+        footerText="Dokumentasi Organisasi"
+        onClose={() => setSelectedDoc(null)}
+      />
     </section>
   );
 }

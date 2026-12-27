@@ -1,11 +1,15 @@
 import { ArrowUpRight } from "@boxicons/react/ArrowUpRight";
 import { X } from "@boxicons/react/X";
-import { motion } from "motion/react";
-import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
-import { Button } from "./button";
-import { SMOOTH_EASE } from "./MotionPrimitives";
+import {
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogTitle,
+} from "@/components/liquid-glass/glass-dialog";
 
 interface ImageModalProps {
+  open: boolean;
   src: string;
   alt: string;
   title: string;
@@ -15,9 +19,10 @@ interface ImageModalProps {
 }
 
 /**
- * Accessible animated dark lightbox modal for viewing certificates and activity photos at full size.
+ * Accessible Liquid Glass lightbox dialog built on GlassDialog.
  */
 function ImageModal({
+  open,
   src,
   alt,
   title,
@@ -25,88 +30,76 @@ function ImageModal({
   footerText,
   onClose,
 }: ImageModalProps) {
-  useBodyScrollLock(true, onClose);
-
   return (
-    <motion.div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="image-modal-title"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs sm:p-6"
+    <GlassDialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
     >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96, y: 12 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 8 }}
-        transition={{ duration: 0.25, ease: SMOOTH_EASE }}
-        onClick={(event) => event.stopPropagation()}
-        className="flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[#2B3246] bg-[#11141D] shadow-2xl"
+      <GlassDialogContent
+        dim={0.62}
+        className="w-[min(46rem,calc(100%-2rem))] max-w-none rounded-[28px] p-5 text-slate-100 sm:p-6"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#242A3B] bg-[#141825] px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-white/12 pb-3.5">
           <div className="min-w-0">
-            <h3
+            <GlassDialogTitle
               id="image-modal-title"
-              className="text-base font-bold text-slate-100"
+              className="font-display text-base font-bold text-slate-100 sm:text-lg"
             >
               {title}
-            </h3>
+            </GlassDialogTitle>
             {subtitle && (
-              <p className="mt-0.5 font-mono text-xs text-slate-400">
+              <GlassDialogDescription className="mt-1 font-mono text-xs text-slate-300 opacity-90">
                 {subtitle}
-              </p>
+              </GlassDialogDescription>
             )}
           </div>
 
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            onClick={onClose}
+          <GlassDialogClose
+            variant="quiet"
             aria-label="Tutup preview gambar"
-            className="shrink-0"
+            className="size-10 shrink-0 px-0 text-slate-100"
           >
             <X width={18} height={18} aria-hidden="true" />
-          </Button>
+          </GlassDialogClose>
         </div>
 
-        <div className="overflow-auto bg-[#0A0C12] p-4">
-          <img
-            src={src}
-            alt={alt}
-            className="mx-auto max-h-[68dvh] w-auto rounded-lg border border-[#2A3142] bg-white object-contain"
-          />
-        </div>
+        {src && (
+          <div className="min-h-0 overflow-auto rounded-2xl border border-white/10 bg-[#0A0C12]/90 p-3">
+            <img
+              src={src}
+              alt={alt}
+              className="mx-auto max-h-[58dvh] w-auto rounded-lg border border-white/10 bg-white object-contain"
+            />
+          </div>
+        )}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#242A3B] px-5 py-3.5">
-          <span className="font-mono text-xs text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/12 pt-3">
+          <span className="font-mono text-xs text-slate-300">
             {footerText ?? ""}
           </span>
 
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" asChild>
-              <a href={src} target="_blank" rel="noreferrer">
+          <div className="flex flex-wrap items-center gap-2.5">
+            {src && (
+              <a
+                href={src}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-white/12 px-4 text-sm font-semibold whitespace-nowrap text-slate-100 transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF]"
+              >
                 <span>Buka Tab Baru</span>
                 <ArrowUpRight width={15} height={15} aria-hidden="true" />
               </a>
-            </Button>
+            )}
 
-            <Button
-              type="button"
-              variant="gradient"
-              size="sm"
-              onClick={onClose}
-            >
+            <GlassDialogClose variant="solid" className="h-11 px-5 text-sm">
               Tutup
-            </Button>
+            </GlassDialogClose>
           </div>
         </div>
-      </motion.div>
-    </motion.div>
+      </GlassDialogContent>
+    </GlassDialog>
   );
 }
 

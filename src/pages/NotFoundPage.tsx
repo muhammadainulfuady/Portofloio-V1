@@ -1,5 +1,5 @@
 import { ArrowLeft } from "@boxicons/react/ArrowLeft";
-import { Button } from "../components/ui/button";
+import { GlassButton } from "@/components/liquid-glass";
 
 interface NotFoundPageProps {
   onNavigateHome: (hash?: string) => void;
@@ -18,8 +18,15 @@ function NotFoundPage({ onNavigateHome }: NotFoundPageProps) {
       <p className="mt-2 text-sm text-slate-300">
         Halaman proyek yang diminta tidak tersedia di portofolio ini.
       </p>
-      <div className="mt-6">
-        <Button variant="gradient" asChild>
+      <div className="mt-6 flex justify-center">
+        <GlassButton
+          material="tinted"
+          size="lg"
+          icon={<ArrowLeft width={16} height={16} aria-hidden="true" />}
+          iconPosition="start"
+          className="bg-blue-600 text-white"
+          asChild
+        >
           <a
             href="/#proyek"
             onClick={(event) => {
@@ -27,10 +34,9 @@ function NotFoundPage({ onNavigateHome }: NotFoundPageProps) {
               onNavigateHome("#proyek");
             }}
           >
-            <ArrowLeft width={16} height={16} aria-hidden="true" />
-            <span>Kembali ke Daftar Proyek</span>
+            Kembali ke Daftar Proyek
           </a>
-        </Button>
+        </GlassButton>
       </div>
     </section>
   );

@@ -2,8 +2,8 @@ import { ArrowDown } from "@boxicons/react/ArrowDown";
 import { FileDetail } from "@boxicons/react/FileDetail";
 import { Github } from "@boxicons/react/Github";
 import { motion } from "motion/react";
+import { GlassButton } from "@/components/liquid-glass";
 import type { ProfileInfo } from "../../types/portfolio";
-import { Button } from "../ui/button";
 import { SMOOTH_EASE } from "../ui/MotionPrimitives";
 
 interface HeroSectionProps {
@@ -58,14 +58,13 @@ const heroItemVariants = {
 };
 
 /**
- * Hero section with staggered dark editorial intro and a strictly contained
- * cardless portrait backed by 11 orbiting tech stack icons.
+ * Hero section with Liquid Glass CTA controls and a cardless portrait
+ * backed by 11 orbiting tech stack icons.
  */
 function HeroSection({ profile }: HeroSectionProps) {
   return (
     <section className="overflow-x-clip py-10 sm:py-20">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
-        {/* Kolom kiri: Identitas & CTA berurutan */}
         <div className="min-w-0 lg:col-span-7">
           <motion.p
             custom={0.05}
@@ -118,30 +117,42 @@ function HeroSection({ profile }: HeroSectionProps) {
             variants={heroItemVariants}
             className="mt-7 flex flex-wrap items-center gap-3"
           >
-            <Button variant="gradient" size="lg" asChild>
-              <a href="#proyek">
-                <span>Lihat Proyek</span>
-                <ArrowDown width={17} height={17} aria-hidden="true" />
-              </a>
-            </Button>
+            <GlassButton
+              material="tinted"
+              size="lg"
+              icon={<ArrowDown width={17} height={17} aria-hidden="true" />}
+              className="bg-blue-600 text-white"
+              asChild
+            >
+              <a href="#proyek">Lihat Proyek</a>
+            </GlassButton>
 
-            <Button variant="outline" size="lg" asChild>
+            <GlassButton
+              material="clear"
+              size="lg"
+              icon={<FileDetail width={17} height={17} aria-hidden="true" />}
+              iconPosition="start"
+              asChild
+            >
               <a href={profile.cvUrl} target="_blank" rel="noreferrer">
-                <FileDetail width={17} height={17} aria-hidden="true" />
-                <span>Lihat CV</span>
+                Lihat CV
               </a>
-            </Button>
+            </GlassButton>
 
-            <Button variant="outline" size="lg" asChild>
+            <GlassButton
+              material="clear"
+              size="lg"
+              icon={<Github width={17} height={17} aria-hidden="true" />}
+              iconPosition="start"
+              asChild
+            >
               <a href={profile.githubUrl} target="_blank" rel="noreferrer">
-                <Github width={17} height={17} aria-hidden="true" />
-                <span>GitHub</span>
+                GitHub
               </a>
-            </Button>
+            </GlassButton>
           </motion.div>
         </div>
 
-        {/* Kolom kanan: Foto transparan tanpa card dengan orbit terkunci di dalam kotak agar tidak memicu horizontal scroll */}
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -149,7 +160,6 @@ function HeroSection({ profile }: HeroSectionProps) {
           className="relative flex min-w-0 justify-center lg:col-span-5 lg:justify-end"
         >
           <div className="relative flex aspect-square w-full max-w-[304px] items-center justify-center sm:max-w-[400px]">
-            {/* Cahaya studio radial yang memudar penuh sebelum tepi agar menyatu tanpa garis kotak */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_48%_45%,rgba(37,99,235,0.32)_0%,rgba(56,189,248,0.12)_34%,transparent_66%)]"
@@ -159,7 +169,6 @@ function HeroSection({ profile }: HeroSectionProps) {
               className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_68%_70%,rgba(245,158,11,0.16)_0%,transparent_46%)]"
             />
 
-            {/* Jalur lingkaran orbit halus */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-[7%] rounded-full border border-dashed border-sky-400/30"
@@ -169,7 +178,6 @@ function HeroSection({ profile }: HeroSectionProps) {
               className="pointer-events-none absolute inset-[17.5%] rounded-full border border-amber-400/24"
             />
 
-            {/* Orbit luar (7 ikon): PHP, Golang, Laravel, React, TypeScript, Python, Node.js */}
             <motion.div
               aria-hidden="true"
               animate={{ rotate: 360 }}
@@ -203,7 +211,6 @@ function HeroSection({ profile }: HeroSectionProps) {
               ))}
             </motion.div>
 
-            {/* Orbit dalam (4 ikon): JavaScript, Gin, Tailwind CSS, MySQL */}
             <motion.div
               aria-hidden="true"
               animate={{ rotate: -360 }}
@@ -237,7 +244,6 @@ function HeroSection({ profile }: HeroSectionProps) {
               ))}
             </motion.div>
 
-            {/* Foto cutout transparan di depan orbit */}
             <motion.div
               whileHover={{ y: -5, scale: 1.02 }}
               transition={{ type: "spring", stiffness: 280, damping: 22 }}

@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -15,12 +17,21 @@
     max-width: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
   }
 
   body {
@@ -29,16 +40,29 @@
     background-color: #090b10;
     background-image:
       radial-gradient(
-        ellipse 75% 42% at 15% 0%,
-        rgba(29, 78, 216, 0.2) 0%,
+        ellipse 72% 40% at 14% 4%,
+        rgba(37, 99, 235, 0.3) 0%,
+        rgba(56, 189, 248, 0.08) 38%,
+        rgba(9, 11, 16, 0) 70%
+      ),
+      radial-gradient(
+        ellipse 58% 36% at 88% 10%,
+        rgba(245, 158, 11, 0.16) 0%,
+        rgba(14, 165, 233, 0.07) 42%,
         rgba(9, 11, 16, 0) 68%
       ),
       radial-gradient(
-        ellipse 60% 38% at 88% 6%,
-        rgba(245, 158, 11, 0.1) 0%,
-        rgba(9, 11, 16, 0) 66%
+        ellipse 64% 38% at 20% 56%,
+        rgba(29, 78, 216, 0.18) 0%,
+        rgba(9, 11, 16, 0) 68%
       ),
-      linear-gradient(180deg, #090b10 0%, #0c1018 52%, #090b10 100%);
+      radial-gradient(
+        ellipse 58% 34% at 84% 88%,
+        rgba(56, 189, 248, 0.16) 0%,
+        rgba(245, 158, 11, 0.1) 42%,
+        rgba(9, 11, 16, 0) 72%
+      ),
+      linear-gradient(180deg, #090b10 0%, #0d1220 48%, #090b10 100%);
     background-attachment: scroll;
   }
 
@@ -53,5 +77,14 @@
   kbd,
   samp {
     font-family: var(--font-mono);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-glass-host] {
+    background-color: #111521 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border-color: rgba(148, 163, 184, 0.45) !important;
   }
 }

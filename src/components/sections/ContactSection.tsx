@@ -2,10 +2,9 @@ import { Check } from "@boxicons/react/Check";
 import { Copy } from "@boxicons/react/Copy";
 import { Github } from "@boxicons/react/Github";
 import { LocationPin } from "@boxicons/react/LocationPin";
+import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import type { ProfileInfo } from "../../types/portfolio";
-import { Button } from "../ui/button";
-import { Card } from "../ui/card";
 import { Reveal } from "../ui/MotionPrimitives";
 import SectionHeading from "../ui/SectionHeading";
 
@@ -14,7 +13,8 @@ interface ContactSectionProps {
 }
 
 /**
- * Contact section featuring email copy action and GitHub profile link.
+ * Contact section placing a Liquid Glass info card alongside Liquid Glass
+ * action controls over a sapphire-amber gradient stage.
  */
 function ContactSection({ profile }: ContactSectionProps) {
   const { copied, copy } = useCopyToClipboard();
@@ -22,7 +22,7 @@ function ContactSection({ profile }: ContactSectionProps) {
   return (
     <section
       id="kontak"
-      className="scroll-mt-20 border-t border-[#242A3B] py-16 sm:py-20"
+      className="scroll-mt-24 border-t border-[#242A3B] py-16 sm:py-20"
     >
       <SectionHeading
         title="Kontak"
@@ -30,62 +30,78 @@ function ContactSection({ profile }: ContactSectionProps) {
       />
 
       <Reveal>
-        <Card className="overflow-hidden bg-gradient-to-br from-[#131928] via-[#11141D] to-[#151822]">
+        <div className="relative overflow-hidden rounded-[30px] border border-white/10 bg-gradient-to-br from-blue-600/24 via-[#111521]/90 to-amber-500/20 p-5 sm:p-7">
           <div
             aria-hidden="true"
-            className="h-1 w-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#FBBF24]"
+            className="pointer-events-none absolute -top-14 -left-10 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.42)_0%,transparent_70%)]"
           />
-          <div className="grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
-            <div className="min-w-0 space-y-3 lg:col-span-7">
-              <p className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-amber-400">
-                <LocationPin width={15} height={15} aria-hidden="true" />
-                <span>{profile.location}</span>
-              </p>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -bottom-14 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.34)_0%,transparent_70%)]"
+          />
 
-              <h3 className="text-xl font-bold tracking-tight text-slate-100">
-                Hubungi saya
-              </h3>
+          <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+            <GlassCard
+              surface="frosted"
+              tintAmount="default"
+              className="min-w-0 rounded-[22px] p-5 sm:p-6 lg:col-span-7"
+            >
+              <div className="space-y-3">
+                <p className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-amber-300">
+                  <LocationPin width={15} height={15} aria-hidden="true" />
+                  <span>{profile.location}</span>
+                </p>
 
-              <p className="text-sm leading-relaxed text-slate-300">
-                {profile.availability}
-              </p>
+                <h3 className="text-xl font-bold tracking-tight text-slate-100">
+                  Hubungi saya
+                </h3>
 
-              <p className="break-all pt-1 font-mono text-xs text-slate-300">
-                <span className="text-slate-400">email: </span>
-                <span className="font-medium text-sky-300">
-                  {profile.email}
-                </span>
-              </p>
-            </div>
+                <p className="text-sm leading-relaxed text-slate-200">
+                  {profile.availability}
+                </p>
+
+                <p className="break-all pt-1 font-mono text-xs text-slate-200">
+                  <span className="text-slate-300">email: </span>
+                  <span className="font-medium text-sky-300">
+                    {profile.email}
+                  </span>
+                </p>
+              </div>
+            </GlassCard>
 
             <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-              <Button
+              <GlassButton
                 type="button"
-                variant="gradient"
-                onClick={() => copy(profile.email)}
-              >
-                {copied ? (
-                  <>
+                material="tinted"
+                size="lg"
+                icon={
+                  copied ? (
                     <Check width={16} height={16} aria-hidden="true" />
-                    <span>Email tersalin</span>
-                  </>
-                ) : (
-                  <>
+                  ) : (
                     <Copy width={16} height={16} aria-hidden="true" />
-                    <span>Salin Email</span>
-                  </>
-                )}
-              </Button>
+                  )
+                }
+                iconPosition="start"
+                onClick={() => copy(profile.email)}
+                className="bg-blue-600 text-white"
+              >
+                {copied ? "Email tersalin" : "Salin Email"}
+              </GlassButton>
 
-              <Button variant="outline" asChild>
+              <GlassButton
+                material="clear"
+                size="lg"
+                icon={<Github width={16} height={16} aria-hidden="true" />}
+                iconPosition="start"
+                asChild
+              >
                 <a href={profile.githubUrl} target="_blank" rel="noreferrer">
-                  <Github width={16} height={16} aria-hidden="true" />
-                  <span>GitHub</span>
+                  GitHub
                 </a>
-              </Button>
+              </GlassButton>
             </div>
           </div>
-        </Card>
+        </div>
       </Reveal>
     </section>
   );
