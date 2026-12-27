@@ -9,6 +9,7 @@ import {
   type GlassTabOption,
 } from "@/components/liquid-glass";
 import { useGitHubTracking } from "../../hooks/useGitHubTracking";
+import { useIsMobile } from "../../hooks/useIsMobile";
 import type { ProjectCategory, ProjectItem } from "../../types/portfolio";
 import { formatRelativeTimeId } from "../../utils/githubHelpers";
 import { Button } from "../ui/button";
@@ -40,6 +41,7 @@ function ProjectsSection({
   onOpenProject,
 }: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("Semua");
+  const isMobile = useIsMobile();
   const {
     data: githubData,
     isLoading: isGitHubLoading,
@@ -145,14 +147,55 @@ function ProjectsSection({
         </Card>
       </Reveal>
 
-      <div className="mb-8 -my-5 max-w-full overflow-x-auto overflow-y-hidden py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:my-0 md:mb-8 md:overflow-visible md:py-0">
-        <GlassTabs
-          aria-label="Filter kategori proyek"
-          value={activeFilter}
-          onValueChange={setActiveFilter}
-          options={tabOptions}
-          size="md"
-        />
+      <div className="mb-8">
+        {isMobile ? (
+          <div
+            role="tablist"
+            aria-label="Filter kategori proyek"
+            className="flex flex-wrap gap-2"
+          >
+            {FILTER_OPTIONS.map((category) => {
+              const isActive = activeFilter === category;
+              const count =
+                category === "Semua"
+                  ? projects.length
+                  : projects.filter((item) => item.category === category)
+                      .length;
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveFilter(category)}
+                  className={`inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-sky-400 ${
+                    isActive
+                      ? "border-blue-400/50 bg-blue-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_rgba(37,99,235,0.35)]"
+                      : "border-white/15 bg-white/8 text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md hover:border-white/25 hover:bg-white/12"
+                  }`}
+                >
+                  <span>{category}</span>
+                  <span
+                    className={`font-mono text-[11px] ${
+                      isActive ? "text-blue-100" : "text-slate-400"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <GlassTabs
+            aria-label="Filter kategori proyek"
+            value={activeFilter}
+            onValueChange={setActiveFilter}
+            options={tabOptions}
+            size="md"
+          />
+        )}
       </div>
 
       {filteredProjects.length === 0 ? (

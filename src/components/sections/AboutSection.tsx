@@ -31,7 +31,7 @@ function AboutSection({ profile }: AboutSectionProps) {
             {profile.aboutParagraphs.map((paragraph, index) => (
               <p
                 key={index}
-                className="text-[15px] leading-relaxed text-slate-300 sm:text-justify"
+                className="text-justify text-[15px] leading-relaxed text-slate-300"
               >
                 {paragraph}
               </p>

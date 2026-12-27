@@ -59,7 +59,7 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
   return (
     <>
       <header className="sticky top-0 z-40 w-full py-3">
-        <div className="mx-auto max-w-5xl px-4 sm:px-8">
+        <div className="mx-auto max-w-5xl px-3 sm:px-8">
           <GlassCard
             surface="frosted"
             tintAmount="default"
@@ -67,12 +67,12 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
           >
             <nav
               aria-label="Navigasi utama"
-              className="flex h-15 items-center justify-between gap-2 px-4 sm:h-16 sm:px-6"
+              className="flex h-14 items-center justify-between gap-2 px-3 sm:h-16 sm:px-6"
             >
               <a
                 href={isDetailPage ? "/" : "#top"}
                 onClick={(event) => handleLinkClick(event)}
-                className="min-w-0 shrink-0 rounded-md font-mono text-sm font-semibold tracking-tight text-slate-100 transition-colors hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-sky-400"
+                className="min-w-0 truncate rounded-md font-mono text-xs font-semibold tracking-tight text-slate-100 transition-colors hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-sky-400 sm:text-sm"
               >
                 <span className="text-amber-400">&gt;</span> {handle}
               </a>
@@ -107,17 +107,17 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
                 </div>
               </div>
 
-              {/* Kontrol mobile: jam realtime + tombol menu */}
-              <div className="flex shrink-0 items-center gap-2 md:hidden">
+              {/* Kontrol mobile: jam realtime + tombol menu pas di dalam kapsul */}
+              <div className="flex shrink-0 items-center gap-1.5 md:hidden">
                 <div
                   aria-label="Waktu saat ini"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/25 px-2.5 py-1.5 font-mono text-[11px] font-medium tabular-nums text-slate-100"
+                  className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/25 px-2 py-1 font-mono text-[10px] font-medium tabular-nums text-slate-100"
                 >
                   <Clock
-                    width={13}
-                    height={13}
+                    width={12}
+                    height={12}
                     aria-hidden="true"
-                    className="text-sky-400"
+                    className="shrink-0 text-sky-400"
                   />
                   <time>{currentTime}</time>
                 </div>
@@ -128,9 +128,9 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
                   aria-label="Buka menu navigasi"
                   aria-expanded={isMenuOpen}
                   aria-controls="mobile-nav-drawer"
-                  className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-100 transition-colors hover:bg-white/18 focus-visible:outline-2 focus-visible:outline-sky-400"
+                  className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/10 text-slate-100 transition-colors hover:bg-white/18 focus-visible:outline-2 focus-visible:outline-sky-400"
                 >
-                  <Menu width={20} height={20} aria-hidden="true" />
+                  <Menu width={19} height={19} aria-hidden="true" />
                 </button>
               </div>
             </nav>
@@ -161,68 +161,62 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 360, damping: 34 }}
-              className="fixed inset-y-2 right-0 flex w-[min(80vw,296px)] max-w-full overscroll-none"
+              className="fixed inset-y-2 right-0 flex w-[min(80vw,296px)] max-w-full flex-col overflow-hidden overscroll-none rounded-l-[28px] border-y border-l border-white/22 bg-gradient-to-b from-white/12 via-[#141A29]/46 to-[#0D111C]/58 shadow-[inset_0_1px_0_rgba(255,255,255,0.32),inset_1px_0_0_rgba(255,255,255,0.14),0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-2xl backdrop-saturate-150"
             >
-              <GlassCard
-                surface="frosted"
-                tintAmount={0.28}
-                className="flex h-full w-full flex-col rounded-l-[28px] rounded-r-none border-l border-white/20 bg-[#0F131D]/52 shadow-2xl backdrop-blur-2xl"
-              >
-                <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-white/12 px-4">
-                  <span className="truncate font-mono text-sm font-semibold tracking-tight text-slate-100">
-                    <span className="text-amber-400">&gt;</span> {handle}
-                  </span>
+              <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-white/14 px-4">
+                <span className="truncate font-mono text-sm font-semibold tracking-tight text-slate-100">
+                  <span className="text-amber-400">&gt;</span> {handle}
+                </span>
 
-                  <button
-                    type="button"
-                    onClick={closeMenu}
-                    aria-label="Tutup menu navigasi"
-                    className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/18 bg-white/12 text-slate-100 transition-colors hover:bg-white/22 focus-visible:outline-2 focus-visible:outline-sky-400"
-                  >
-                    <X width={20} height={20} aria-hidden="true" />
-                  </button>
-                </div>
-
-                <nav
-                  aria-label="Tautan navigasi mobile"
-                  className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                <button
+                  type="button"
+                  onClick={closeMenu}
+                  aria-label="Tutup menu navigasi"
+                  className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/12 text-slate-100 transition-colors hover:bg-white/22 focus-visible:outline-2 focus-visible:outline-sky-400"
                 >
-                  <ul className="flex flex-col gap-1.5">
-                    {NAV_LINKS.map((item, idx) => (
-                      <motion.li
-                        key={item.hash}
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                          duration: 0.24,
-                          delay: 0.05 + idx * 0.035,
-                          ease: SMOOTH_EASE,
-                        }}
-                      >
-                        <a
-                          href={isDetailPage ? `/${item.hash}` : item.hash}
-                          onClick={(event) => handleLinkClick(event, item.hash)}
-                          className="flex min-h-[48px] items-center rounded-xl border border-transparent px-3.5 py-2.5 text-[15px] font-medium tracking-tight text-slate-100 transition-colors hover:border-white/20 hover:bg-white/12 hover:text-sky-200 focus-visible:outline-2 focus-visible:outline-sky-400"
-                        >
-                          {item.label}
-                        </a>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </nav>
+                  <X width={20} height={20} aria-hidden="true" />
+                </button>
+              </div>
 
-                <div className="shrink-0 border-t border-white/12 px-4 py-4">
-                  <div className="inline-flex items-center gap-2 font-mono text-xs font-medium tabular-nums text-slate-100">
-                    <Clock
-                      width={14}
-                      height={14}
-                      aria-hidden="true"
-                      className="text-sky-400"
-                    />
-                    <time>{currentTime}</time>
-                  </div>
+              <nav
+                aria-label="Tautan navigasi mobile"
+                className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                <ul className="flex flex-col gap-1.5">
+                  {NAV_LINKS.map((item, idx) => (
+                    <motion.li
+                      key={item.hash}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.24,
+                        delay: 0.05 + idx * 0.035,
+                        ease: SMOOTH_EASE,
+                      }}
+                    >
+                      <a
+                        href={isDetailPage ? `/${item.hash}` : item.hash}
+                        onClick={(event) => handleLinkClick(event, item.hash)}
+                        className="flex min-h-[48px] items-center rounded-xl border border-transparent px-3.5 py-2.5 text-[15px] font-medium tracking-tight text-slate-100 transition-colors hover:border-white/20 hover:bg-white/12 hover:text-sky-200 focus-visible:outline-2 focus-visible:outline-sky-400"
+                      >
+                        {item.label}
+                      </a>
+                    </motion.li>
+                  ))}
+                </ul>
+              </nav>
+
+              <div className="shrink-0 border-t border-white/14 px-4 py-4">
+                <div className="inline-flex items-center gap-2 font-mono text-xs font-medium tabular-nums text-slate-100">
+                  <Clock
+                    width={14}
+                    height={14}
+                    aria-hidden="true"
+                    className="text-sky-400"
+                  />
+                  <time>{currentTime}</time>
                 </div>
-              </GlassCard>
+              </div>
             </motion.aside>
           </div>
         )}

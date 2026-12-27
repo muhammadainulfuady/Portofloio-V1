@@ -80,13 +80,13 @@ function ProjectDetailPage({
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
           {project.liveUrl && (
             <GlassButton
               material="tinted"
               size="md"
               icon={<ArrowUpRight width={15} height={15} aria-hidden="true" />}
-              className="bg-blue-600 text-white"
+              className={`bg-blue-600 text-white ${!project.githubUrl ? "col-span-2" : "w-full sm:w-auto"}`}
               asChild
             >
               <a href={project.liveUrl} target="_blank" rel="noreferrer">
@@ -103,12 +103,13 @@ function ProjectDetailPage({
               material="clear"
               size="md"
               icon={<ArrowUpRight width={15} height={15} aria-hidden="true" />}
+              className={!project.liveUrl ? "col-span-2" : "w-full sm:w-auto"}
               asChild
             >
               <a href={project.githubUrl} target="_blank" rel="noreferrer">
                 <span className="inline-flex items-center gap-1.5">
                   <Github width={16} height={16} aria-hidden="true" />
-                  <span>Repositori GitHub</span>
+                  <span>GitHub</span>
                 </span>
               </a>
             </GlassButton>
@@ -157,7 +158,7 @@ function ProjectDetailPage({
           <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
             Deskripsi Proyek
           </h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
+          <p className="mt-3 text-justify text-[15px] leading-relaxed text-slate-300">
             {project.description}
           </p>
         </Card>

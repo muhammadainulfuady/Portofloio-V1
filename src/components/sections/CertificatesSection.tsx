@@ -6,6 +6,7 @@ import {
   GlassTabs,
   type GlassTabOption,
 } from "@/components/liquid-glass";
+import { useIsMobile } from "../../hooks/useIsMobile";
 import type { CertificateCategory, CertificateItem } from "../../types/portfolio";
 import { Button } from "../ui/button";
 import ImageModal from "../ui/ImageModal";
@@ -32,6 +33,7 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(
     null,
   );
+  const isMobile = useIsMobile();
 
   const tabOptions = useMemo<readonly GlassTabOption<CertificateCategory>[]>(
     () =>
@@ -67,14 +69,53 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
         subtitle="Daftar sertifikat pelatihan teknis, komunitas GDGoC, lomba, dan kegiatan kampus."
       />
 
-      <div className="mb-8 -my-5 max-w-full overflow-x-auto overflow-y-hidden py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:my-0 md:mb-8 md:overflow-visible md:py-0">
-        <GlassTabs
-          aria-label="Kategori sertifikat"
-          value={activeTab}
-          onValueChange={setActiveTab}
-          options={tabOptions}
-          size="md"
-        />
+      <div className="mb-8">
+        {isMobile ? (
+          <div
+            role="tablist"
+            aria-label="Kategori sertifikat"
+            className="flex flex-wrap gap-2"
+          >
+            {CERTIFICATE_TABS.map((category) => {
+              const isActive = activeTab === category;
+              const count = certificates.filter(
+                (item) => item.category === category,
+              ).length;
+
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveTab(category)}
+                  className={`inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-sky-400 ${
+                    isActive
+                      ? "border-blue-400/50 bg-blue-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_rgba(37,99,235,0.35)]"
+                      : "border-white/15 bg-white/8 text-slate-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-md hover:border-white/25 hover:bg-white/12"
+                  }`}
+                >
+                  <span>{category}</span>
+                  <span
+                    className={`font-mono text-[11px] ${
+                      isActive ? "text-blue-100" : "text-slate-400"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <GlassTabs
+            aria-label="Kategori sertifikat"
+            value={activeTab}
+            onValueChange={setActiveTab}
+            options={tabOptions}
+            size="md"
+          />
+        )}
       </div>
 
       <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2">
