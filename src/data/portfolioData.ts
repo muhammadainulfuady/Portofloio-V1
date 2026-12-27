@@ -1,6 +1,5 @@
 import type {
   CertificateItem,
-  EducationItem,
   ExperienceItem,
   ProfileInfo,
   ProjectItem,
@@ -20,7 +19,7 @@ export const profileData: ProfileInfo = {
   whatsappNumber: "6285808406486",
   whatsappDisplay: "+62 85 808 406 486",
   githubUrl: "https://github.com/muhammadainulfuady",
-  photoUrl: "/images/profile.png",
+  photoUrl: "/images/profile-cutout.webp",
   cvUrl: "/CV_Muhammad_Ainul_Fuady_Backend_Developer.pdf",
   aboutParagraphs: [
     "Saya mahasiswa S1 Teknik Informatika di Universitas Trunojoyo Madura. Fokus utama saya ada di pengembangan backend dan aplikasi web, mulai dari perancangan REST API, pengelolaan database MySQL, hingga pembuatan antarmuka dengan Laravel dan React.",
@@ -36,47 +35,45 @@ export const profileData: ProfileInfo = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Backend & Arsitektur",
+    title: "Bahasa Pemrograman",
     items: [
       { name: "PHP", icon: "/icons/tech/php.svg" },
-      { name: "Laravel", icon: "/icons/tech/laravel.svg" },
       { name: "Golang", icon: "/icons/tech/golang.svg" },
-      { name: "Gin", icon: "/icons/tech/gin.svg" },
-      { name: "Node.js", icon: "/icons/tech/nodejs.svg" },
-      { name: "RESTful API" },
-      { name: "JWT & OTP Auth" },
-      { name: "MVC" },
-      { name: "Clean Architecture" },
-    ],
-  },
-  {
-    title: "Frontend & UI",
-    items: [
       { name: "JavaScript", icon: "/icons/tech/javascript.svg" },
       { name: "TypeScript", icon: "/icons/tech/typescript.svg" },
+      { name: "Python", icon: "/icons/tech/python.svg" },
+    ],
+  },
+  {
+    title: "Framework & Library",
+    items: [
+      { name: "Laravel", icon: "/icons/tech/laravel.svg" },
+      { name: "Gin", icon: "/icons/tech/gin.svg" },
       { name: "React.js", icon: "/icons/tech/react.svg" },
       { name: "Tailwind CSS", icon: "/icons/tech/tailwindcss.svg" },
-      { name: "HTML", icon: "/icons/tech/html.svg" },
-      { name: "CSS", icon: "/icons/tech/css.svg" },
+      { name: "Node.js", icon: "/icons/tech/nodejs.svg" },
     ],
   },
   {
-    title: "Database & Tooling",
+    title: "Database",
+    items: [{ name: "MySQL", icon: "/icons/tech/mysql.svg" }],
+  },
+  {
+    title: "DevOps",
     items: [
-      { name: "MySQL", icon: "/icons/tech/mysql.svg" },
+      { name: "Railway" },
+      { name: "Docker" },
+      { name: "TiDB" },
+    ],
+  },
+  {
+    title: "Tools",
+    items: [
       { name: "Git", icon: "/icons/tech/git.svg" },
-      { name: "GitHub", icon: "/icons/tech/github.svg" },
+      { name: "GitHub" },
       { name: "Postman", icon: "/icons/tech/postman.svg" },
-    ],
-  },
-  {
-    title: "AI, Data & Jaringan",
-    items: [
-      { name: "Python", icon: "/icons/tech/python.svg" },
-      { name: "Dasar Machine Learning" },
-      { name: "CRISP-DM" },
+      { name: "Jupyter Notebook" },
       { name: "Cisco Networking", icon: "/icons/tech/cisco.svg" },
-      { name: "IT Support & TKJ" },
     ],
   },
 ];
@@ -120,18 +117,30 @@ export const projectsData: ProjectItem[] = [
     techStack: ["React.js", "PHP Native API", "MySQL", "Docker", "Vercel & Railway"],
     githubUrl: "https://github.com/muhammadainulfuady/Toko-Rejeki-Moro",
     liveUrl: "https://toko-rejeki-moro.vercel.app",
+    previews: {
+      desktop: "/images/projects/toko-rejeki-moro-desktop.webp",
+      desktopWidth: 1440,
+      desktopHeight: 900,
+      alt: "Tampilan beranda desktop Toko Rejeki Moro dengan banner utama, kategori sembako, dan pencarian barang",
+    },
   },
   {
     id: "project-image-classification",
-    title: "Klasifikasi Kerapian Sandal",
+    title: "Klasifikasi Kerapian Sandal & Sepatu",
     monogram: "KS",
     category: "Machine Learning",
     description:
-      "Aplikasi klasifikasi kerapian sandal (Rapi vs Berantakan) memakai alur CRISP-DM dan Ensemble Learning dari 18 fitur citra.",
+      "Aplikasi klasifikasi kerapian sandal dan sepatu (Rapi vs Berantakan) secara realtime melalui kamera atau unggah foto, memakai alur CRISP-DM dan Ensemble Learning dari 18 fitur citra.",
     techStack: ["Python", "Jupyter Notebook", "CRISP-DM", "Ensemble Learning"],
     githubUrl:
       "https://github.com/muhammadainulfuady/ProjectImageClasification",
     liveUrl: "https://citra4b.proyeksainsdata.my.id",
+    previews: {
+      desktop: "/images/projects/klasifikasi-kerapian-sandal-desktop.webp",
+      desktopWidth: 1440,
+      desktopHeight: 900,
+      alt: "Tampilan aplikasi web Klasifikasi Kerapian Sandal dan Sepatu dengan fitur live streaming kamera dan panel analisis model",
+    },
   },
   {
     id: "audio-classification",
@@ -143,6 +152,12 @@ export const projectsData: ProjectItem[] = [
     techStack: ["Python", "Jupyter Notebook", "1D-CNN", "Deep Learning"],
     githubUrl: "https://github.com/muhammadainulfuady/AudioClasification",
     liveUrl: "https://suara4b.proyeksainsdata.my.id",
+    previews: {
+      desktop: "/images/projects/voice-authenticity-detector-desktop.webp",
+      desktopWidth: 1440,
+      desktopHeight: 900,
+      alt: "Tampilan aplikasi web Voice Authenticity Detector untuk unggah berkas suara dan pengujian sampel dataset CNN",
+    },
   },
 ];
 
@@ -197,21 +212,6 @@ export const experiencesData: ExperienceItem[] = [
       "Menangani perbaikan perangkat keras, perangkat lunak, dan gangguan jaringan harian.",
       "Merawat jaringan lokal kantor serta memasang sistem operasi dan aplikasi kerja.",
     ],
-  },
-];
-
-export const educationData: EducationItem[] = [
-  {
-    id: "utm",
-    degree: "S1 Teknik Informatika",
-    institution: "Universitas Trunojoyo Madura",
-    period: "2024 - Sekarang",
-  },
-  {
-    id: "smk",
-    degree: "Teknik Komputer dan Jaringan",
-    institution: "SMKS Nurul Hidayah",
-    period: "2021 - 2024",
   },
 ];
 

@@ -9,8 +9,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #ede9fe;
-    color: #0f172a;
+    background-color: #090b10;
+    color: #f1f5f9;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -22,24 +22,19 @@
   }
 
   body {
-    background-color: #ede9fe;
+    background-color: #090b10;
     background-image:
       radial-gradient(
-        circle at 10% 4%,
-        rgba(59, 130, 246, 0.3) 0%,
-        rgba(59, 130, 246, 0) 44%
+        ellipse 75% 42% at 15% 0%,
+        rgba(29, 78, 216, 0.2) 0%,
+        rgba(9, 11, 16, 0) 68%
       ),
       radial-gradient(
-        circle at 52% 18%,
-        rgba(139, 92, 246, 0.24) 0%,
-        rgba(139, 92, 246, 0) 48%
+        ellipse 60% 38% at 88% 6%,
+        rgba(245, 158, 11, 0.1) 0%,
+        rgba(9, 11, 16, 0) 66%
       ),
-      radial-gradient(
-        circle at 90% 10%,
-        rgba(236, 72, 153, 0.28) 0%,
-        rgba(236, 72, 153, 0) 45%
-      ),
-      linear-gradient(180deg, #dbeafe 0%, #ede9fe 48%, #fce7f3 100%);
+      linear-gradient(180deg, #090b10 0%, #0c1018 52%, #090b10 100%);
     background-attachment: fixed;
   }
 

@@ -8,13 +8,13 @@ interface AboutSectionProps {
 }
 
 /**
- * About section introducing background narrative inside a balanced full-width gradient-accented card.
+ * About section introducing background narrative inside a balanced full-width bordered dark card.
  */
 function AboutSection({ profile }: AboutSectionProps) {
   return (
     <section
       id="tentang"
-      className="scroll-mt-20 border-t border-slate-300/90 py-16 sm:py-20"
+      className="scroll-mt-20 border-t border-[#242A3B] py-16 sm:py-20"
     >
       <SectionHeading
         title="Tentang"
@@ -22,16 +22,16 @@ function AboutSection({ profile }: AboutSectionProps) {
       />
 
       <Reveal>
-        <Card className="overflow-hidden bg-gradient-to-br from-white/90 via-white/85 to-[#EC4899]/10">
+        <Card className="overflow-hidden">
           <div
             aria-hidden="true"
-            className="h-1 w-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899]"
+            className="h-1 w-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#FBBF24]"
           />
           <div className="space-y-4 p-6 sm:p-8">
             {profile.aboutParagraphs.map((paragraph, index) => (
               <p
                 key={index}
-                className="text-[15px] leading-relaxed text-slate-700 sm:text-justify"
+                className="text-[15px] leading-relaxed text-slate-300 sm:text-justify"
               >
                 {paragraph}
               </p>

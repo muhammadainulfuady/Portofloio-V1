@@ -37,7 +37,7 @@ function ContactSection({ profile }: ContactSectionProps) {
   return (
     <section
       id="kontak"
-      className="scroll-mt-20 border-t border-slate-300/90 py-16 sm:py-20"
+      className="scroll-mt-20 border-t border-[#242A3B] py-16 sm:py-20"
     >
       <SectionHeading
         title="Kontak"
@@ -45,29 +45,29 @@ function ContactSection({ profile }: ContactSectionProps) {
       />
 
       <Reveal>
-        <Card className="overflow-hidden bg-gradient-to-br from-[#3B82F6]/12 via-white/90 to-[#EC4899]/14">
+        <Card className="overflow-hidden bg-gradient-to-br from-[#131928] via-[#11141D] to-[#151822]">
           <div
             aria-hidden="true"
-            className="h-1 w-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899]"
+            className="h-1 w-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#FBBF24]"
           />
           <div className="grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
             <div className="space-y-3 lg:col-span-7">
-              <p className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-pink-700">
+              <p className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-amber-400">
                 <LocationPin width={15} height={15} aria-hidden="true" />
                 <span>{profile.location}</span>
               </p>
 
-              <h3 className="text-xl font-bold tracking-tight text-slate-900">
+              <h3 className="text-xl font-bold tracking-tight text-slate-100">
                 Hubungi saya
               </h3>
 
-              <p className="text-sm leading-relaxed text-slate-700">
+              <p className="text-sm leading-relaxed text-slate-300">
                 {profile.availability}
               </p>
 
-              <p className="pt-1 font-mono text-xs text-slate-700">
-                <span className="text-slate-500">email: </span>
-                <span className="font-medium text-slate-900">
+              <p className="pt-1 font-mono text-xs text-slate-300">
+                <span className="text-slate-400">email: </span>
+                <span className="font-medium text-sky-300">
                   {profile.email}
                 </span>
               </p>

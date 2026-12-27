@@ -59,20 +59,20 @@ function ProjectDetailPage({
           </a>
         </Button>
 
-        <p className="font-mono text-xs text-slate-700">
+        <p className="font-mono text-xs text-slate-400">
           ~/proyek/{project.id}
         </p>
       </div>
 
       {/* Header proyek */}
-      <header className="flex flex-col gap-5 border-b border-slate-300/90 pb-8 sm:flex-row sm:items-end sm:justify-between">
+      <header className="flex flex-col gap-5 border-b border-[#242A3B] pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <Badge>
             <FolderCode width={14} height={14} aria-hidden="true" />
             <span>{project.category}</span>
           </Badge>
 
-          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-100 sm:text-3xl">
             {project.title}
           </h1>
         </div>
@@ -103,33 +103,33 @@ function ProjectDetailPage({
       {/* Area visual utama: screenshot desktop atau monogram */}
       <section aria-label="Preview tampilan proyek" className="mt-8">
         {previews ? (
-          <Card className="overflow-hidden bg-gradient-to-br from-[#3B82F6]/20 via-[#8B5CF6]/15 to-[#EC4899]/20 p-3 sm:p-5">
+          <Card className="overflow-hidden bg-[#141926] p-3 sm:p-5">
             <img
               src={previews.desktop}
               width={previews.desktopWidth}
               height={previews.desktopHeight}
               alt={previews.alt}
-              className="h-auto w-full rounded-lg border border-slate-300 bg-white object-contain"
+              className="h-auto w-full rounded-lg border border-[#2A3142] bg-white object-contain"
             />
           </Card>
         ) : (
           <Card
             aria-hidden="true"
-            className="flex aspect-[21/9] min-h-[200px] w-full flex-col justify-between bg-gradient-to-br from-[#3B82F6]/20 via-[#8B5CF6]/15 to-[#EC4899]/22 p-5 sm:p-7"
+            className="flex aspect-[21/9] min-h-[200px] w-full flex-col justify-between bg-gradient-to-br from-[#182136] via-[#111521] to-[#0E121B] p-5 sm:p-7"
           >
-            <div className="flex items-center justify-between gap-2 font-mono text-xs text-slate-700">
+            <div className="flex items-center justify-between gap-2 font-mono text-xs text-slate-400">
               <span>~/{project.id}</span>
               <span>{project.category}</span>
             </div>
 
             <div className="flex items-baseline justify-center py-4">
-              <span className="select-none font-display text-6xl font-extrabold tracking-tight text-slate-900 sm:text-7xl">
+              <span className="select-none font-display text-6xl font-extrabold tracking-tight text-slate-100 sm:text-7xl">
                 {project.monogram}
-                <span className="text-pink-700">.</span>
+                <span className="text-amber-400">.</span>
               </span>
             </div>
 
-            <div className="flex items-center justify-between gap-2 font-mono text-xs text-slate-700">
+            <div className="flex items-center justify-between gap-2 font-mono text-xs text-slate-400">
               <span>{project.techStack.slice(0, 3).join(" / ")}</span>
               <span>Preview visual tersedia di Live Demo</span>
             </div>
@@ -140,17 +140,17 @@ function ProjectDetailPage({
       {/* Grid detail proyek */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <Card className="p-6 lg:col-span-8">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-700">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
             Deskripsi Proyek
           </h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-slate-700">
+          <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
             {project.description}
           </p>
         </Card>
 
         <Card className="space-y-5 p-6 lg:col-span-4">
           <div>
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-pink-700">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">
               Tech Stack
             </h2>
             <ul className="mt-3 flex flex-wrap gap-1.5">
@@ -163,43 +163,43 @@ function ProjectDetailPage({
           </div>
 
           {liveRepo && (
-            <div className="border-t border-slate-300 pt-4">
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-violet-700">
+            <div className="border-t border-[#242A3B] pt-4">
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
                 Status Repositori
               </h2>
-              <dl className="mt-3 space-y-2 font-mono text-xs text-slate-700">
+              <dl className="mt-3 space-y-2 font-mono text-xs text-slate-300">
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="inline-flex items-center gap-1.5 text-slate-600">
+                  <dt className="inline-flex items-center gap-1.5 text-slate-400">
                     <Star width={14} height={14} aria-hidden="true" />
                     Stars
                   </dt>
-                  <dd className="font-semibold text-slate-900">
+                  <dd className="font-semibold text-slate-100">
                     {liveRepo.stars}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="inline-flex items-center gap-1.5 text-slate-600">
+                  <dt className="inline-flex items-center gap-1.5 text-slate-400">
                     <GitRepoForked width={14} height={14} aria-hidden="true" />
                     Forks
                   </dt>
-                  <dd className="font-semibold text-slate-900">
+                  <dd className="font-semibold text-slate-100">
                     {liveRepo.forks}
                   </dd>
                 </div>
                 {liveRepo.language && (
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-slate-600">Bahasa</dt>
-                    <dd className="font-semibold text-slate-900">
+                    <dt className="text-slate-400">Bahasa</dt>
+                    <dd className="font-semibold text-slate-100">
                       {liveRepo.language}
                     </dd>
                   </div>
                 )}
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="inline-flex items-center gap-1.5 text-slate-600">
+                  <dt className="inline-flex items-center gap-1.5 text-slate-400">
                     <Clock width={14} height={14} aria-hidden="true" />
                     Update
                   </dt>
-                  <dd className="font-semibold text-slate-900">
+                  <dd className="font-semibold text-slate-100">
                     {formatRelativeTimeId(liveRepo.pushedAt)}
                   </dd>
                 </div>

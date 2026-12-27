@@ -10,41 +10,113 @@ interface HeroSectionProps {
   profile: ProfileInfo;
 }
 
+interface OrbitTechItem {
+  name: string;
+  iconSrc: string;
+  brighten?: boolean;
+}
+
+const OUTER_ORBIT_TECH: OrbitTechItem[] = [
+  { name: "PHP", iconSrc: "/icons/tech/php.svg" },
+  { name: "Golang", iconSrc: "/icons/tech/golang.svg" },
+  { name: "Laravel", iconSrc: "/icons/tech/laravel.svg" },
+  { name: "React.js", iconSrc: "/icons/tech/react.svg" },
+  { name: "TypeScript", iconSrc: "/icons/tech/typescript.svg" },
+  { name: "Python", iconSrc: "/icons/tech/python.svg" },
+  { name: "Node.js", iconSrc: "/icons/tech/nodejs.svg" },
+];
+
+const INNER_ORBIT_TECH: OrbitTechItem[] = [
+  { name: "JavaScript", iconSrc: "/icons/tech/javascript.svg" },
+  { name: "Gin", iconSrc: "/icons/tech/gin.svg", brighten: true },
+  { name: "Tailwind CSS", iconSrc: "/icons/tech/tailwindcss.svg" },
+  { name: "MySQL", iconSrc: "/icons/tech/mysql.svg", brighten: true },
+];
+
+function getOrbitPosition(
+  index: number,
+  total: number,
+  startAngleDeg: number,
+): { left: string; top: string } {
+  const angleRad = ((startAngleDeg + (360 / total) * index) * Math.PI) / 180;
+  const x = 50 + 50 * Math.cos(angleRad);
+  const y = 50 + 50 * Math.sin(angleRad);
+  return {
+    left: `${x.toFixed(2)}%`,
+    top: `${y.toFixed(2)}%`,
+  };
+}
+
+const heroItemVariants = {
+  hidden: { opacity: 0, y: 26, filter: "blur(5px)" },
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.58, delay, ease: SMOOTH_EASE },
+  }),
+};
+
 /**
- * Hero section with animated editorial intro on the left and a clean standalone portrait photo on the right.
+ * Hero section with staggered dark editorial intro and a cardless portrait backed by 11 orbiting tech stack icons.
  */
 function HeroSection({ profile }: HeroSectionProps) {
   return (
     <section className="py-12 sm:py-20">
-      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Kolom kiri: Identitas & CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: SMOOTH_EASE }}
-          className="lg:col-span-7"
-        >
-          <p className="inline-flex items-center gap-2 font-mono text-xs font-medium text-violet-700">
+      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        {/* Kolom kiri: Identitas & CTA berurutan */}
+        <div className="lg:col-span-7">
+          <motion.p
+            custom={0.05}
+            initial="hidden"
+            animate="visible"
+            variants={heroItemVariants}
+            className="inline-flex items-center gap-2 font-mono text-xs font-medium text-sky-400"
+          >
             <span
-              className="h-2 w-2 rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899]"
+              className="h-2 w-2 rounded-full bg-amber-400"
               aria-hidden="true"
             />
             <span>Tersedia untuk proyek &amp; kolaborasi</span>
-          </p>
+          </motion.p>
 
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[46px] lg:leading-[1.1]">
+          <motion.h1
+            custom={0.14}
+            initial="hidden"
+            animate="visible"
+            variants={heroItemVariants}
+            className="mt-4 text-3xl font-extrabold tracking-tight text-slate-100 sm:text-4xl lg:text-[46px] lg:leading-[1.1]"
+          >
             {profile.name}
-          </h1>
+          </motion.h1>
 
-          <p className="mt-2 inline-block bg-gradient-to-r from-blue-700 via-violet-700 to-pink-700 bg-clip-text font-display text-lg font-bold text-transparent sm:text-xl">
+          <motion.p
+            custom={0.22}
+            initial="hidden"
+            animate="visible"
+            variants={heroItemVariants}
+            className="mt-2 inline-block bg-gradient-to-r from-sky-400 via-blue-400 to-amber-300 bg-clip-text font-display text-lg font-bold text-transparent sm:text-xl"
+          >
             {profile.role}
-          </p>
+          </motion.p>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-700">
+          <motion.p
+            custom={0.3}
+            initial="hidden"
+            animate="visible"
+            variants={heroItemVariants}
+            className="mt-4 max-w-xl text-base leading-relaxed text-slate-300"
+          >
             {profile.tagline}
-          </p>
+          </motion.p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <motion.div
+            custom={0.38}
+            initial="hidden"
+            animate="visible"
+            variants={heroItemVariants}
+            className="mt-7 flex flex-wrap items-center gap-3"
+          >
             <Button variant="gradient" size="lg" asChild>
               <a href="#proyek">
                 <span>Lihat Proyek</span>
@@ -65,31 +137,120 @@ function HeroSection({ profile }: HeroSectionProps) {
                 <span>GitHub</span>
               </a>
             </Button>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
-        {/* Kolom kanan: Foto profil bersih tanpa kotak kartu teks */}
+        {/* Kolom kanan: Foto transparan tanpa card dengan orbit seluruh bahasa pemrograman, framework, dan MySQL */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 14 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: SMOOTH_EASE }}
-          className="flex justify-center lg:col-span-5 lg:justify-end"
+          initial={{ opacity: 0, x: 32, scale: 0.94 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 0.65, delay: 0.18, ease: SMOOTH_EASE }}
+          className="relative flex justify-center lg:col-span-5 lg:justify-end"
         >
-          <div className="relative w-full max-w-[300px] sm:max-w-[330px]">
+          <div className="relative flex aspect-square w-[310px] items-center justify-center sm:w-[400px]">
+            {/* Cahaya studio di belakang subjek */}
             <div
               aria-hidden="true"
-              className="absolute -inset-2 rounded-[22px] bg-gradient-to-br from-[#3B82F6]/35 via-[#8B5CF6]/30 to-[#EC4899]/35 blur-md"
+              className="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle_at_45%_42%,rgba(37,99,235,0.36),rgba(56,189,248,0.14)_45%,transparent_72%)] blur-2xl"
             />
-            <div className="relative overflow-hidden rounded-2xl border-2 border-white bg-white shadow-md ring-1 ring-slate-300/80">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-2 bottom-10 h-36 w-36 rounded-full bg-amber-400/18 blur-3xl"
+            />
+
+            {/* Jalur lingkaran orbit halus */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[2%] rounded-full border border-dashed border-sky-400/30"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[13%] rounded-full border border-amber-400/24"
+            />
+
+            {/* Orbit luar (7 ikon): PHP, Golang, Laravel, React, TypeScript, Python, Node.js */}
+            <motion.div
+              aria-hidden="true"
+              animate={{ rotate: 360 }}
+              transition={{ repeat: Infinity, duration: 36, ease: "linear" }}
+              className="pointer-events-none absolute inset-[2%] z-10 rounded-full"
+            >
+              {OUTER_ORBIT_TECH.map((item, idx) => (
+                <div
+                  key={item.name}
+                  style={getOrbitPosition(idx, OUTER_ORBIT_TECH.length, -90)}
+                  className="absolute -translate-x-1/2 -translate-y-1/2"
+                >
+                  <motion.div
+                    animate={{ rotate: -360 }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 36,
+                      ease: "linear",
+                    }}
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#2F3952] bg-[#121828]/95 shadow-lg backdrop-blur-xs sm:h-11 sm:w-11"
+                  >
+                    <img
+                      src={item.iconSrc}
+                      alt=""
+                      width={22}
+                      height={22}
+                      className="h-4.5 w-4.5 object-contain sm:h-5.5 sm:w-5.5"
+                    />
+                  </motion.div>
+                </div>
+              ))}
+            </motion.div>
+
+            {/* Orbit dalam (4 ikon): JavaScript, Gin, Tailwind CSS, MySQL */}
+            <motion.div
+              aria-hidden="true"
+              animate={{ rotate: -360 }}
+              transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
+              className="pointer-events-none absolute inset-[13%] z-10 rounded-full"
+            >
+              {INNER_ORBIT_TECH.map((item, idx) => (
+                <div
+                  key={item.name}
+                  style={getOrbitPosition(idx, INNER_ORBIT_TECH.length, -45)}
+                  className="absolute -translate-x-1/2 -translate-y-1/2"
+                >
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 24,
+                      ease: "linear",
+                    }}
+                    className="flex h-8.5 w-8.5 items-center justify-center rounded-lg border border-[#34405C] bg-[#141B2D]/95 shadow-md backdrop-blur-xs sm:h-10 sm:w-10"
+                  >
+                    <img
+                      src={item.iconSrc}
+                      alt=""
+                      width={20}
+                      height={20}
+                      className={`h-4 w-4 object-contain sm:h-5 sm:w-5 ${item.brighten ? "brightness-150 saturate-125" : ""}`}
+                    />
+                  </motion.div>
+                </div>
+              ))}
+            </motion.div>
+
+            {/* Foto cutout transparan di depan orbit */}
+            <motion.div
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 280, damping: 22 }}
+              className="relative z-20 w-[64%]"
+            >
               <img
                 src={profile.photoUrl}
                 alt={`Foto profil ${profile.name}`}
-                width={1221}
-                height={1289}
+                width={800}
+                height={845}
                 fetchPriority="high"
-                className="aspect-[1221/1289] h-auto w-full object-cover object-top"
+                className="aspect-[800/845] h-auto w-full object-contain drop-shadow-[0_18px_32px_rgba(9,11,16,0.82)] [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]"
               />
-            </div>
+            </motion.div>
           </div>
         </motion.div>
       </div>

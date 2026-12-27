@@ -4,18 +4,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md font-mono text-xs font-medium transition-all focus-visible:outline-2 focus-visible:outline-violet-600 disabled:pointer-events-none disabled:opacity-50 sm:min-h-[38px]",
+  "inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md font-mono text-xs font-medium transition-all focus-visible:outline-2 focus-visible:outline-sky-400 disabled:pointer-events-none disabled:opacity-50 sm:min-h-[38px]",
   {
     variants: {
       variant: {
         gradient:
-          "bg-gradient-to-r from-blue-600 via-violet-600 to-pink-600 text-white shadow-xs hover:opacity-95 active:scale-[0.98]",
+          "bg-gradient-to-r from-[#1D4ED8] to-[#0369A1] text-white shadow-sm hover:brightness-110 active:scale-[0.98]",
         outline:
-          "border border-slate-300 bg-white/90 text-slate-800 hover:border-violet-600/50 hover:bg-violet-50/80 hover:text-violet-700 active:scale-[0.98]",
+          "border border-[#2A3142] bg-[#141824] text-slate-100 hover:border-sky-400/60 hover:bg-[#192030] hover:text-sky-300 active:scale-[0.98]",
         soft:
-          "border border-slate-300 bg-gradient-to-r from-[#3B82F6]/12 via-white/90 to-[#EC4899]/12 text-slate-800 hover:border-violet-600/50 hover:text-violet-700 active:scale-[0.98]",
+          "border border-[#2A3142] bg-[#161C2B] text-slate-200 hover:border-sky-400/60 hover:bg-[#1C2438] hover:text-sky-300 active:scale-[0.98]",
         ghost:
-          "text-slate-700 hover:bg-violet-50/80 hover:text-violet-700",
+          "text-slate-300 hover:bg-[#161C2B] hover:text-sky-300",
       },
       size: {
         default: "px-4 py-2",

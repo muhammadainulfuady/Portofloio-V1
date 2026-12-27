@@ -75,13 +75,6 @@ export interface ExperienceItem {
   photos?: ExperiencePhoto[];
 }
 
-export interface EducationItem {
-  id: string;
-  degree: string;
-  institution: string;
-  period: string;
-}
-
 export interface CertificateItem {
   id: string;
   title: string;

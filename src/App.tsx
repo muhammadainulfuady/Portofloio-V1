@@ -102,7 +102,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div id="top" className="min-h-screen text-slate-900">
+      <div id="top" className="min-h-screen text-slate-100">
         <Navbar
           handle={profileData.handle}
           isDetailPage={isDetailRoute}
@@ -127,13 +127,13 @@ function App() {
                   />
                 ) : (
                   <section className="py-20 text-center">
-                    <p className="font-mono text-xs font-semibold text-pink-700">
+                    <p className="font-mono text-xs font-semibold text-amber-400">
                       404
                     </p>
-                    <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+                    <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-100">
                       Proyek tidak ditemukan
                     </h1>
-                    <p className="mt-2 text-sm text-slate-700">
+                    <p className="mt-2 text-sm text-slate-300">
                       Halaman proyek yang diminta tidak tersedia di portofolio
                       ini.
                     </p>

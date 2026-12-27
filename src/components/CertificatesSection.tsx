@@ -36,7 +36,7 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
   return (
     <section
       id="sertifikat"
-      className="scroll-mt-20 border-t border-slate-300/90 py-16 sm:py-20"
+      className="scroll-mt-20 border-t border-[#242A3B] py-16 sm:py-20"
     >
       <SectionHeading
         title="Sertifikat & Pencapaian"
@@ -62,24 +62,24 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveTab(category)}
-              className={`relative inline-flex min-h-[44px] cursor-pointer items-center gap-2 overflow-hidden rounded-md border px-3.5 py-2 font-mono text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-violet-600 sm:min-h-[38px] ${
+              className={`relative inline-flex min-h-[44px] cursor-pointer items-center gap-2 overflow-hidden rounded-md border px-3.5 py-2 font-mono text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-sky-400 sm:min-h-[38px] ${
                 isActive
                   ? "border-transparent text-white"
-                  : "border-slate-300 bg-white/85 text-slate-700 hover:border-violet-600/50 hover:text-violet-700"
+                  : "border-[#2A3142] bg-[#141824] text-slate-300 hover:border-sky-400/50 hover:text-sky-300"
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="cert-tab-pill"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 bg-gradient-to-r from-blue-600 via-violet-600 to-pink-600"
+                  className="absolute inset-0 bg-gradient-to-r from-[#1D4ED8] to-[#0369A1]"
                   aria-hidden="true"
                 />
               )}
               <span className="relative z-10">{category}</span>
               <span
                 className={`relative z-10 ${
-                  isActive ? "text-violet-100" : "text-slate-500"
+                  isActive ? "text-sky-100" : "text-slate-400"
                 }`}
               >
                 {count}
@@ -90,79 +90,82 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
       </div>
 
       {/* Daftar kartu sertifikat dengan preview */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {filteredCertificates.map((cert, idx) => (
-          <motion.article
-            key={cert.id}
-            layout
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.12 }}
-            whileHover={{ y: -3 }}
-            transition={{
-              duration: 0.35,
-              delay: idx * 0.04,
-              ease: SMOOTH_EASE,
-            }}
-            className="group flex flex-col overflow-hidden rounded-xl border border-slate-300/90 bg-white/90 shadow-xs backdrop-blur-xs transition-colors hover:border-violet-600/60 hover:shadow-md"
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedCert(cert)}
-              aria-label={`Buka preview sertifikat ${cert.title}`}
-              className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-slate-300 bg-slate-100 focus-visible:outline-2 focus-visible:outline-violet-600"
+      <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <AnimatePresence mode="popLayout">
+          {filteredCertificates.map((cert, idx) => (
+            <motion.article
+              key={cert.id}
+              layout
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              viewport={{ once: true, amount: 0.12 }}
+              whileHover={{ y: -5 }}
+              transition={{
+                duration: 0.42,
+                delay: idx * 0.05,
+                ease: SMOOTH_EASE,
+              }}
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#262C3D] bg-[#11141D] shadow-sm transition-all hover:border-sky-400/50 hover:shadow-lg"
             >
-              <img
-                src={cert.previewUrl}
-                alt={`Preview sertifikat ${cert.title}`}
-                loading="lazy"
-                className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-              />
-            </button>
+              <button
+                type="button"
+                onClick={() => setSelectedCert(cert)}
+                aria-label={`Buka preview sertifikat ${cert.title}`}
+                className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-[#262C3D] bg-[#0D1017] focus-visible:outline-2 focus-visible:outline-sky-400"
+              >
+                <img
+                  src={cert.previewUrl}
+                  alt={`Preview sertifikat ${cert.title}`}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </button>
 
-            <div className="flex flex-1 flex-col justify-between p-5">
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-pink-700/25 bg-gradient-to-br from-[#3B82F6]/15 to-[#EC4899]/20 text-pink-700">
-                    <Medal width={16} height={16} aria-hidden="true" />
-                  </span>
-                  <span className="font-mono text-xs text-slate-600">
-                    {cert.date}
-                  </span>
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-amber-400/30 bg-amber-400/10 text-amber-400">
+                      <Medal width={16} height={16} aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-xs text-slate-400">
+                      {cert.date}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-3.5 text-base font-bold leading-snug text-slate-100">
+                    {cert.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-300">{cert.issuer}</p>
                 </div>
 
-                <h3 className="mt-3.5 text-base font-bold leading-snug text-slate-900">
-                  {cert.title}
-                </h3>
-                <p className="mt-1 text-sm text-slate-600">{cert.issuer}</p>
-              </div>
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#242A3B] pt-3.5">
+                  <p className="truncate font-mono text-[11px] text-slate-400">
+                    {cert.credentialId ? (
+                      <span className="text-sky-400">
+                        ID: {cert.credentialId}
+                      </span>
+                    ) : (
+                      cert.category
+                    )}
+                  </p>
 
-              <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-300 pt-3.5">
-                <p className="truncate font-mono text-[11px] text-slate-600">
-                  {cert.credentialId ? (
-                    <span className="text-violet-700">
-                      ID: {cert.credentialId}
-                    </span>
-                  ) : (
-                    cert.category
-                  )}
-                </p>
-
-                <Button
-                  type="button"
-                  variant="soft"
-                  size="sm"
-                  onClick={() => setSelectedCert(cert)}
-                  className="shrink-0"
-                >
-                  <Eye width={15} height={15} aria-hidden="true" />
-                  <span>View</span>
-                </Button>
+                  <Button
+                    type="button"
+                    variant="soft"
+                    size="sm"
+                    onClick={() => setSelectedCert(cert)}
+                    className="shrink-0"
+                  >
+                    <Eye width={15} height={15} aria-hidden="true" />
+                    <span>View</span>
+                  </Button>
+                </div>
               </div>
-            </div>
-          </motion.article>
-        ))}
-      </div>
+            </motion.article>
+          ))}
+        </AnimatePresence>
+      </motion.div>
 
       <AnimatePresence>
         {selectedCert && (
