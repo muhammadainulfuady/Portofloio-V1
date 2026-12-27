@@ -148,15 +148,15 @@ function HeroSection({ profile }: HeroSectionProps) {
           transition={{ duration: 0.62, delay: 0.16, ease: SMOOTH_EASE }}
           className="relative flex min-w-0 justify-center lg:col-span-5 lg:justify-end"
         >
-          <div className="relative flex aspect-square w-full max-w-[304px] items-center justify-center overflow-hidden sm:max-w-[400px]">
-            {/* Cahaya studio di belakang subjek */}
+          <div className="relative flex aspect-square w-full max-w-[304px] items-center justify-center sm:max-w-[400px]">
+            {/* Cahaya studio radial yang memudar penuh sebelum tepi agar menyatu tanpa garis kotak */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-8 rounded-full bg-[radial-gradient(circle_at_45%_42%,rgba(37,99,235,0.34),rgba(56,189,248,0.12)_48%,transparent_72%)] blur-2xl"
+              className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_48%_45%,rgba(37,99,235,0.32)_0%,rgba(56,189,248,0.12)_34%,transparent_66%)]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute right-6 bottom-12 h-28 w-28 rounded-full bg-amber-400/18 blur-2xl"
+              className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_68%_70%,rgba(245,158,11,0.16)_0%,transparent_46%)]"
             />
 
             {/* Jalur lingkaran orbit halus */}
