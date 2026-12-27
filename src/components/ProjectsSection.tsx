@@ -1,37 +1,40 @@
-import { useState } from "react";
-import {
-  Activity,
-  ArrowUpRight,
-  Clock,
-  FolderGit2,
-  GitFork,
-  Globe,
-  Star,
-} from "lucide-react";
+import { type MouseEvent, useState } from "react";
+import { ArrowUpRight } from "@boxicons/react/ArrowUpRight";
+import { Eye } from "@boxicons/react/Eye";
+import { Pulse } from "@boxicons/react/Pulse";
+import { Star } from "@boxicons/react/Star";
+import { motion } from "motion/react";
 import { useGitHubTracking } from "../hooks/useGitHubTracking";
 import type { ProjectCategory, ProjectItem } from "../types/portfolio";
-import { extractRepoName, formatRelativeTimeId } from "../utils/githubHelpers";
-import GitHubIcon from "./icons/GitHubIcon";
+import { formatRelativeTimeId } from "../utils/githubHelpers";
+import { Reveal, SMOOTH_EASE } from "./MotionPrimitives";
 import SectionHeading from "./SectionHeading";
+import { Button } from "./ui/button";
+import { Card } from "./ui/card";
 
 type ProjectFilter = "Semua" | ProjectCategory;
 
 interface ProjectsSectionProps {
   projects: ProjectItem[];
   githubUsername: string;
+  onOpenProject: (projectId: string) => void;
 }
 
 const FILTER_OPTIONS: ProjectFilter[] = [
   "Semua",
-  "Backend",
-  "Fullstack",
-  "ML / Data",
+  "Website",
+  "Mobile",
+  "Machine Learning",
 ];
 
 /**
- * Filterable 2-column grid of curated projects enriched with live public GitHub tracking.
+ * Filterable 2-column grid of animated project mockups linking to dedicated /proyek/:id detail pages.
  */
-function ProjectsSection({ projects, githubUsername }: ProjectsSectionProps) {
+function ProjectsSection({
+  projects,
+  githubUsername,
+  onOpenProject,
+}: ProjectsSectionProps) {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("Semua");
   const {
     data: githubData,
@@ -46,63 +49,79 @@ function ProjectsSection({ projects, githubUsername }: ProjectsSectionProps) {
 
   const latestPush = githubData?.latestRepos[0];
 
+  const handleProjectNavigation = (
+    event: MouseEvent<HTMLAnchorElement>,
+    projectId: string,
+  ) => {
+    if (
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey
+    ) {
+      event.preventDefault();
+      onOpenProject(projectId);
+    }
+  };
+
   return (
     <section
       id="proyek"
-      className="scroll-mt-20 border-t border-zinc-200 py-16 sm:py-20 dark:border-zinc-800"
+      className="scroll-mt-20 border-t border-slate-300/90 py-16 sm:py-20"
     >
       <SectionHeading
-        number="03."
         title="Proyek Pilihan"
-        subtitle="Beberapa proyek pengembangan backend, aplikasi web fullstack, serta pengolahan data dan machine learning."
+        subtitle="Daftar proyek web dan machine learning yang sudah dikerjakan. Pilih kartu untuk melihat rincian dan tautan demonya."
       />
 
       {/* Status live GitHub REST API */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-3 font-mono text-xs dark:border-zinc-800 dark:bg-[#111114]">
-        {isGitHubLoading && !githubData ? (
-          <span className="text-zinc-500">
-            Menghubungkan ke GitHub REST API...
-          </span>
-        ) : githubData ? (
-          <>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-zinc-600 dark:text-zinc-400">
-              <span className="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+      <Reveal y={10}>
+        <Card className="mb-6 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#3B82F6]/10 via-white/85 to-[#EC4899]/10 px-4 py-3 font-mono text-xs">
+          {isGitHubLoading && !githubData ? (
+            <span className="text-slate-600">
+              Menghubungkan ke GitHub REST API...
+            </span>
+          ) : githubData ? (
+            <>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-700">
+                <span className="inline-flex items-center gap-2 font-medium text-violet-700">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#EC4899] opacity-75"></span>
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-pink-600"></span>
+                  </span>
+                  GitHub Live
                 </span>
-                GitHub Live
-              </span>
-              <span>{githubData.publicRepos} repositori publik</span>
-              <span className="text-zinc-400 dark:text-zinc-600">/</span>
-              <span>{githubData.followers} followers</span>
-            </div>
+                <span>{githubData.publicRepos} repositori publik</span>
+                <span className="text-slate-400">/</span>
+                <span>{githubData.followers} followers</span>
+              </div>
 
-            {latestPush && (
-              <a
-                href={latestPush.htmlUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-zinc-600 transition-colors hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
-              >
-                <Activity size={13} strokeWidth={1.75} aria-hidden="true" />
-                <span>
-                  Push terbaru: {latestPush.name} (
-                  {formatRelativeTimeId(latestPush.pushedAt)})
-                </span>
-              </a>
-            )}
-          </>
-        ) : (
-          <span className="text-zinc-500">
-            {isGitHubError
-              ? "Statistik live GitHub belum tersedia, menampilkan data proyek lokal."
-              : "Data proyek tersinkron."}
-          </span>
-        )}
-      </div>
+              {latestPush && (
+                <a
+                  href={latestPush.htmlUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-slate-700 transition-colors hover:text-violet-700"
+                >
+                  <Pulse width={15} height={15} aria-hidden="true" />
+                  <span>
+                    Push terbaru: {latestPush.name} (
+                    {formatRelativeTimeId(latestPush.pushedAt)})
+                  </span>
+                </a>
+              )}
+            </>
+          ) : (
+            <span className="text-slate-700">
+              {isGitHubError
+                ? "Statistik live GitHub belum tersedia, menampilkan data proyek lokal."
+                : "Data proyek tersinkron."}
+            </span>
+          )}
+        </Card>
+      </Reveal>
 
-      {/* Tab filter kategori */}
+      {/* Tab filter kategori dengan indikator geser Motion */}
       <div
         role="tablist"
         aria-label="Filter kategori proyek"
@@ -122,19 +141,25 @@ function ProjectsSection({ projects, githubUsername }: ProjectsSectionProps) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveFilter(category)}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-md border px-3.5 py-2 font-mono text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-emerald-500 ${
+              className={`relative inline-flex min-h-[44px] cursor-pointer items-center gap-2 overflow-hidden rounded-md border px-3.5 py-2 font-mono text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-violet-600 sm:min-h-[38px] ${
                 isActive
-                  ? "border-emerald-600 bg-emerald-600 text-white dark:border-emerald-500 dark:bg-emerald-500 dark:text-zinc-950"
-                  : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-[#111114] dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+                  ? "border-transparent text-white"
+                  : "border-slate-300 bg-white/85 text-slate-700 hover:border-violet-600/50 hover:text-violet-700"
               }`}
             >
-              <span>{category}</span>
+              {isActive && (
+                <motion.span
+                  layoutId="project-filter-pill"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 bg-gradient-to-r from-blue-600 via-violet-600 to-pink-600"
+                  aria-hidden="true"
+                />
+              )}
+              <span className="relative z-10">{category}</span>
               <span
-                className={
-                  isActive
-                    ? "text-emerald-100 dark:text-zinc-900"
-                    : "text-zinc-400 dark:text-zinc-500"
-                }
+                className={`relative z-10 ${
+                  isActive ? "text-violet-100" : "text-slate-500"
+                }`}
               >
                 {count}
               </span>
@@ -143,124 +168,94 @@ function ProjectsSection({ projects, githubUsername }: ProjectsSectionProps) {
         })}
       </div>
 
-      {/* Daftar kartu proyek */}
+      {/* Grid mockup kartu proyek */}
       {filteredProjects.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-zinc-300 bg-white p-8 text-center font-mono text-xs text-zinc-500 dark:border-zinc-800 dark:bg-[#111114]">
+        <Card className="border-dashed border-slate-400 p-8 text-center font-mono text-xs text-slate-700">
           Belum ada proyek pada kategori ini.
-        </div>
+        </Card>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {filteredProjects.map((project) => {
-            const repoSlug = extractRepoName(project.githubUrl)?.toLowerCase();
-            const liveRepo =
-              repoSlug && githubData
-                ? githubData.reposByName[repoSlug]
-                : undefined;
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {filteredProjects.map((project, idx) => {
+            const detailPath = `/proyek/${project.id}`;
 
             return (
-              <article
+              <motion.article
                 key={project.id}
-                className="flex h-full flex-col justify-between rounded-lg border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#111114] dark:hover:border-zinc-700"
+                layout
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                whileHover={{ y: -4 }}
+                transition={{
+                  duration: 0.38,
+                  delay: idx * 0.05,
+                  ease: SMOOTH_EASE,
+                }}
+                className="group flex flex-col overflow-hidden rounded-xl border border-slate-300/90 bg-white/90 shadow-xs backdrop-blur-xs transition-colors hover:border-violet-600/60 hover:shadow-md"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-1.5 rounded border border-emerald-600/20 bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-700 dark:border-emerald-500/25 dark:bg-emerald-500/10 dark:text-emerald-400">
-                      <FolderGit2
-                        size={12}
-                        strokeWidth={1.75}
-                        aria-hidden="true"
-                      />
-                      {project.category}
-                    </span>
+                {/* Area mockup visual desktop atau monogram */}
+                <a
+                  href={detailPath}
+                  onClick={(event) => handleProjectNavigation(event, project.id)}
+                  aria-label={`Buka halaman detail proyek ${project.title}`}
+                  className="relative block aspect-[16/10] w-full overflow-hidden border-b border-slate-300 bg-gradient-to-br from-[#3B82F6]/20 via-[#8B5CF6]/15 to-[#EC4899]/22 focus-visible:outline-2 focus-visible:outline-violet-600"
+                >
+                  {project.previews ? (
+                    <img
+                      src={project.previews.desktop}
+                      width={project.previews.desktopWidth}
+                      height={project.previews.desktopHeight}
+                      alt={project.previews.alt}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col justify-between p-4">
+                      <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-slate-700">
+                        <span className="truncate">~/{project.id}</span>
+                        <span>{project.category}</span>
+                      </div>
 
-                    <div className="flex items-center gap-3">
-                      {project.liveUrl && (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Buka live demo ${project.title}`}
-                          className="inline-flex items-center gap-1 rounded font-mono text-xs font-medium text-emerald-600 transition-colors hover:text-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300"
-                        >
-                          <Globe
-                            size={13}
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                          <span>Live</span>
-                          <ArrowUpRight size={13} aria-hidden="true" />
-                        </a>
-                      )}
-                      {project.githubUrl ? (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Lihat repositori GitHub ${project.title}`}
-                          className="inline-flex items-center gap-1 rounded font-mono text-xs text-zinc-600 transition-colors hover:text-emerald-600 focus-visible:outline-2 focus-visible:outline-emerald-500 dark:text-zinc-400 dark:hover:text-emerald-400"
-                        >
-                          <GitHubIcon size={14} />
-                          <span>Repo</span>
-                          <ArrowUpRight size={13} aria-hidden="true" />
-                        </a>
-                      ) : (
-                        !project.liveUrl &&
-                        project.note && (
-                          <span className="font-mono text-[11px] text-zinc-500">
-                            {project.note}
-                          </span>
-                        )
-                      )}
-                    </div>
-                  </div>
+                      <div className="flex items-baseline justify-center">
+                        <span className="select-none font-display text-5xl font-extrabold tracking-tight text-slate-900 transition-transform duration-300 group-hover:scale-[1.05] sm:text-6xl">
+                          {project.monogram}
+                          <span className="text-pink-700">.</span>
+                        </span>
+                      </div>
 
-                  <h3 className="mt-3.5 text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 text-justify">
-                    {project.description}
-                  </p>
-                </div>
-                <div className="mt-5 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-                  {liveRepo && (
-                    <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                      <span className="inline-flex items-center gap-1">
-                        <Star size={12} strokeWidth={1.75} aria-hidden="true" />
-                        {liveRepo.stars}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <GitFork
-                          size={12}
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                        {liveRepo.forks}
-                      </span>
-                      {liveRepo.language && <span>{liveRepo.language}</span>}
-                      <span className="inline-flex items-center gap-1">
-                        <Clock
-                          size={12}
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                        Update {formatRelativeTimeId(liveRepo.pushedAt)}
-                      </span>
+                      <div className="font-mono text-[11px] text-slate-700">
+                        <span className="truncate">
+                          {project.techStack.slice(0, 2).join(" / ")}
+                        </span>
+                      </div>
                     </div>
                   )}
+                </a>
 
-                  <ul className="flex flex-wrap gap-1.5">
-                    {project.techStack.map((tech) => (
-                      <li
-                        key={tech}
-                        className="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
-                      >
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
+                {/* Bar ringkas: kategori, judul, dan tautan Lihat Detail */}
+                <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] font-medium text-violet-700">
+                      {project.category}
+                    </p>
+                    <h3 className="mt-0.5 truncate text-base font-bold tracking-tight text-slate-900">
+                      {project.title}
+                    </h3>
+                  </div>
+
+                  <Button variant="soft" size="sm" asChild className="shrink-0">
+                    <a
+                      href={detailPath}
+                      onClick={(event) =>
+                        handleProjectNavigation(event, project.id)
+                      }
+                    >
+                      <Eye width={15} height={15} aria-hidden="true" />
+                      <span>Lihat Detail</span>
+                    </a>
+                  </Button>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>
@@ -268,49 +263,51 @@ function ProjectsSection({ projects, githubUsername }: ProjectsSectionProps) {
 
       {/* Ringkasan aktivitas push terbaru di GitHub */}
       {githubData && githubData.latestRepos.length > 0 && (
-        <div className="mt-8 rounded-lg border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#111114]">
-          <div className="mb-3.5 flex items-center justify-between gap-2">
-            <p className="font-mono text-xs text-zinc-500">
-              // aktivitas push terbaru di github
-            </p>
-            <a
-              href={`https://github.com/${githubUsername}?tab=repositories`}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-xs text-emerald-600 transition-colors hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
-            >
-              <span>Semua Repo</span>
-              <ArrowUpRight size={13} aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {githubData.latestRepos.map((repo) => (
+        <Reveal className="mt-8">
+          <Card className="p-5">
+            <div className="mb-3.5 flex items-center justify-between gap-2">
+              <p className="font-mono text-xs font-medium text-slate-700">
+                Aktivitas push terbaru di GitHub
+              </p>
               <a
-                key={repo.name}
-                href={repo.htmlUrl}
+                href={`https://github.com/${githubUsername}?tab=repositories`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-between gap-3 rounded-md border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 transition-colors hover:border-emerald-600/40 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-emerald-500/40"
+                className="inline-flex items-center gap-1 font-mono text-xs font-medium text-violet-700 transition-colors hover:text-pink-700"
               >
-                <div className="min-w-0">
-                  <p className="truncate font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                    {repo.name}
-                  </p>
-                  <p className="mt-0.5 truncate text-[11px] text-zinc-500">
-                    {repo.language ?? "Repository"} - Update{" "}
-                    {formatRelativeTimeId(repo.pushedAt)}
-                  </p>
-                </div>
-
-                <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-zinc-500">
-                  <Star size={12} strokeWidth={1.75} aria-hidden="true" />
-                  {repo.stars}
-                </span>
+                <span>Semua Repo</span>
+                <ArrowUpRight width={14} height={14} aria-hidden="true" />
               </a>
-            ))}
-          </div>
-        </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {githubData.latestRepos.map((repo) => (
+                <a
+                  key={repo.name}
+                  href={repo.htmlUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-300 bg-gradient-to-r from-[#3B82F6]/8 via-white/90 to-[#EC4899]/8 px-3.5 py-2.5 transition-colors hover:border-violet-600/50"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate font-mono text-xs font-semibold text-slate-900">
+                      {repo.name}
+                    </p>
+                    <p className="mt-0.5 truncate text-[11px] text-slate-600">
+                      {repo.language ?? "Repository"} - Update{" "}
+                      {formatRelativeTimeId(repo.pushedAt)}
+                    </p>
+                  </div>
+
+                  <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-slate-700">
+                    <Star width={13} height={13} aria-hidden="true" />
+                    {repo.stars}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </Card>
+        </Reveal>
       )}
     </section>
   );

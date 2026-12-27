@@ -1,126 +1,97 @@
-import { ArrowDown, FileText } from "lucide-react";
+import { ArrowDown } from "@boxicons/react/ArrowDown";
+import { FileDetail } from "@boxicons/react/FileDetail";
+import { Github } from "@boxicons/react/Github";
+import { motion } from "motion/react";
 import type { ProfileInfo } from "../types/portfolio";
-import GitHubIcon from "./icons/GitHubIcon";
+import { SMOOTH_EASE } from "./MotionPrimitives";
+import { Button } from "./ui/button";
 
 interface HeroSectionProps {
   profile: ProfileInfo;
 }
 
 /**
- * Hero section with primary actions and a developer profile/terminal card.
+ * Hero section with animated editorial intro on the left and a clean standalone portrait photo on the right.
  */
 function HeroSection({ profile }: HeroSectionProps) {
-  const terminalRows = [
-    { key: "domisili", value: profile.terminalSummary.domisili },
-    { key: "fokus", value: profile.terminalSummary.fokus },
-  ];
-
   return (
     <section className="py-12 sm:py-20">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Kolom kiri: Identitas & CTA */}
-        <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-md border border-zinc-200 bg-white px-3 py-1.5 font-mono text-xs text-zinc-700 dark:border-zinc-800 dark:bg-[#111114] dark:text-zinc-300">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: SMOOTH_EASE }}
+          className="lg:col-span-7"
+        >
+          <p className="inline-flex items-center gap-2 font-mono text-xs font-medium text-violet-700">
             <span
-              className="h-2 w-2 rounded-full bg-emerald-500"
+              className="h-2 w-2 rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899]"
               aria-hidden="true"
             />
-            <span>$ status --{profile.terminalSummary.status}</span>
-          </div>
+            <span>Tersedia untuk proyek &amp; kolaborasi</span>
+          </p>
 
-          <h1 className="mt-5 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl lg:text-[42px] lg:leading-[1.15] dark:text-zinc-100">
+          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[46px] lg:leading-[1.1]">
             {profile.name}
           </h1>
 
-          <p className="mt-2 font-mono text-base font-medium text-emerald-600 sm:text-lg dark:text-emerald-400">
+          <p className="mt-2 inline-block bg-gradient-to-r from-blue-700 via-violet-700 to-pink-700 bg-clip-text font-display text-lg font-bold text-transparent sm:text-xl">
             {profile.role}
           </p>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-700">
             {profile.tagline}
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a
-              href="#proyek"
-              className="inline-flex items-center gap-2 rounded-md bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
-            >
-              <span>Lihat Proyek</span>
-              <ArrowDown size={15} strokeWidth={2} aria-hidden="true" />
-            </a>
+            <Button variant="gradient" size="lg" asChild>
+              <a href="#proyek">
+                <span>Lihat Proyek</span>
+                <ArrowDown width={17} height={17} aria-hidden="true" />
+              </a>
+            </Button>
 
-            <a
-              href={profile.cvUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-emerald-500 dark:border-zinc-800 dark:bg-[#111114] dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
-            >
-              <FileText size={15} strokeWidth={1.75} aria-hidden="true" />
-              <span>Lihat CV</span>
-            </a>
+            <Button variant="outline" size="lg" asChild>
+              <a href={profile.cvUrl} target="_blank" rel="noreferrer">
+                <FileDetail width={17} height={17} aria-hidden="true" />
+                <span>Lihat CV</span>
+              </a>
+            </Button>
 
-            <a
-              href={profile.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-md border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-emerald-500 dark:border-zinc-800 dark:bg-[#111114] dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
-            >
-              <GitHubIcon />
-              <span>GitHub</span>
-            </a>
+            <Button variant="outline" size="lg" asChild>
+              <a href={profile.githubUrl} target="_blank" rel="noreferrer">
+                <Github width={17} height={17} aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+            </Button>
           </div>
-        </div>
+        </motion.div>
 
-        {/* Kolom kanan: Foto + System Info Card */}
-        <div className="lg:col-span-5">
-          <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#111114]">
-            <div className="flex items-center justify-between border-b border-zinc-200 bg-zinc-100 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-900">
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
-              </div>
-              <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-                my-spec.json
-              </span>
-            </div>
-
-            <div className="p-5">
-              <div className="flex items-center gap-4">
-                <img
-                  src={profile.photoUrl}
-                  alt={`Foto profil ${profile.name}`}
-                  className="aspect-square h-24 w-24 shrink-0 rounded-md border border-zinc-200 bg-zinc-100 object-cover object-top sm:h-28 sm:w-28 dark:border-zinc-800 dark:bg-zinc-900"
-                />
-                <div className="min-w-0">
-                  <p className="font-mono text-xs text-emerald-600 dark:text-emerald-400">
-                    {profile.handle}
-                  </p>
-                  <p className="mt-1 truncate text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                    {profile.name}
-                  </p>
-                  <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                    {profile.availability}
-                  </p>
-                </div>
-              </div>
-
-              <dl className="mt-5 space-y-2 border-t border-zinc-200 pt-4 font-mono text-xs dark:border-zinc-800">
-                {terminalRows.map((row) => (
-                  <div
-                    key={row.key}
-                    className="flex items-baseline justify-between gap-4"
-                  >
-                    <dt className="shrink-0 text-zinc-500">{row.key}:</dt>
-                    <dd className="text-right text-zinc-800 dark:text-zinc-200">
-                      {row.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+        {/* Kolom kanan: Foto profil bersih tanpa kotak kartu teks */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96, y: 14 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1, ease: SMOOTH_EASE }}
+          className="flex justify-center lg:col-span-5 lg:justify-end"
+        >
+          <div className="relative w-full max-w-[300px] sm:max-w-[330px]">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-2 rounded-[22px] bg-gradient-to-br from-[#3B82F6]/35 via-[#8B5CF6]/30 to-[#EC4899]/35 blur-md"
+            />
+            <div className="relative overflow-hidden rounded-2xl border-2 border-white bg-white shadow-md ring-1 ring-slate-300/80">
+              <img
+                src={profile.photoUrl}
+                alt={`Foto profil ${profile.name}`}
+                width={1221}
+                height={1289}
+                fetchPriority="high"
+                className="aspect-[1221/1289] h-auto w-full object-cover object-top"
+              />
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

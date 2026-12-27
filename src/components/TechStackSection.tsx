@@ -1,36 +1,37 @@
-import {
-  BarChart3,
-  Boxes,
-  BrainCircuit,
-  KeyRound,
-  Layers,
-  Server,
-  Terminal,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
+import type { ComponentType } from "react";
+import type { BoxIconProps } from "@boxicons/react";
+import { BarChartSquare } from "@boxicons/react/BarChartSquare";
+import { BrainCircuit } from "@boxicons/react/BrainCircuit";
+import { Cog } from "@boxicons/react/Cog";
+import { Cube } from "@boxicons/react/Cube";
+import { Key } from "@boxicons/react/Key";
+import { Layers } from "@boxicons/react/Layers";
+import { Server } from "@boxicons/react/Server";
+import { Terminal } from "@boxicons/react/Terminal";
 import type { SkillGroup, SkillItem } from "../types/portfolio";
+import { Reveal } from "./MotionPrimitives";
 import SectionHeading from "./SectionHeading";
+import { Card } from "./ui/card";
 
 interface TechStackSectionProps {
   skillGroups: SkillGroup[];
 }
 
-const CONCEPT_ICONS: Record<string, LucideIcon> = {
+const CONCEPT_ICONS: Record<string, ComponentType<BoxIconProps>> = {
   "RESTful API": Server,
-  "JWT & OTP Auth": KeyRound,
+  "JWT & OTP Auth": Key,
   MVC: Layers,
-  "Clean Architecture": Boxes,
+  "Clean Architecture": Cube,
   "Dasar Machine Learning": BrainCircuit,
-  "CRISP-DM": BarChart3,
-  "IT Support & TKJ": Wrench,
+  "CRISP-DM": BarChartSquare,
+  "IT Support & TKJ": Cog,
 };
 
 function SkillBadge({ skill }: { skill: SkillItem }) {
   const FallbackIcon = CONCEPT_ICONS[skill.name] ?? Terminal;
 
   return (
-    <li className="inline-flex items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 font-mono text-xs text-zinc-700 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700">
+    <li className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-gradient-to-r from-[#3B82F6]/10 via-white/90 to-[#EC4899]/10 px-2.5 py-1.5 font-mono text-xs text-slate-800 transition-colors hover:border-violet-600/50">
       {skill.icon ? (
         <img
           src={skill.icon}
@@ -39,18 +40,14 @@ function SkillBadge({ skill }: { skill: SkillItem }) {
           height={16}
           loading="lazy"
           aria-hidden="true"
-          className={
-            skill.invertDark
-              ? "h-4 w-4 shrink-0 object-contain dark:invert"
-              : "h-4 w-4 shrink-0 object-contain"
-          }
+          className="h-4 w-4 shrink-0 object-contain"
         />
       ) : (
         <FallbackIcon
-          size={14}
-          strokeWidth={1.75}
+          width={15}
+          height={15}
           aria-hidden="true"
-          className="shrink-0 text-emerald-600 dark:text-emerald-400"
+          className="shrink-0 text-violet-700"
         />
       )}
       <span>{skill.name}</span>
@@ -59,36 +56,34 @@ function SkillBadge({ skill }: { skill: SkillItem }) {
 }
 
 /**
- * Dedicated section displaying categorized technical skills with brand logos and concept icons.
+ * Dedicated section displaying categorized technical skills with brand logos and Boxicons concept icons.
  */
 function TechStackSection({ skillGroups }: TechStackSectionProps) {
   return (
     <section
       id="tech-stack"
-      className="scroll-mt-20 border-t border-zinc-200 py-16 sm:py-20 dark:border-zinc-800"
+      className="scroll-mt-20 border-t border-slate-300/90 py-16 sm:py-20"
     >
       <SectionHeading
-        number="02."
         title="Tech Stack"
-        subtitle="Bahasa pemrograman, framework, database, serta tools yang saya gunakan dalam pengembangan."
+        subtitle="Bahasa, framework, dan perangkat yang biasa saya pakai saat membangun proyek."
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {skillGroups.map((group) => (
-          <div
-            key={group.title}
-            className="rounded-lg border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-[#111114]"
-          >
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-              {group.title}
-            </h3>
+        {skillGroups.map((group, idx) => (
+          <Reveal key={group.title} delay={idx * 0.06}>
+            <Card className="h-full p-5">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-violet-700">
+                {group.title}
+              </h3>
 
-            <ul className="mt-3.5 flex flex-wrap gap-2">
-              {group.items.map((skill) => (
-                <SkillBadge key={skill.name} skill={skill} />
-              ))}
-            </ul>
-          </div>
+              <ul className="mt-3.5 flex flex-wrap gap-2">
+                {group.items.map((skill) => (
+                  <SkillBadge key={skill.name} skill={skill} />
+                ))}
+              </ul>
+            </Card>
+          </Reveal>
         ))}
       </div>
     </section>

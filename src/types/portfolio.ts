@@ -1,6 +1,4 @@
-export type ThemeMode = "light" | "dark";
-
-export type ProjectCategory = "Backend" | "Fullstack" | "ML / Data";
+export type ProjectCategory = "Website" | "Mobile" | "Machine Learning";
 
 export type ExperienceType = "Kerja" | "Mengajar" | "Organisasi";
 
@@ -34,7 +32,6 @@ export interface ProfileInfo {
 export interface SkillItem {
   name: string;
   icon?: string;
-  invertDark?: boolean;
 }
 
 export interface SkillGroup {
@@ -42,15 +39,24 @@ export interface SkillGroup {
   items: SkillItem[];
 }
 
+export interface ProjectPreviewSet {
+  desktop: string;
+  desktopWidth: number;
+  desktopHeight: number;
+  alt: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
+  monogram: string;
   category: ProjectCategory;
   description: string;
   techStack: string[];
   githubUrl?: string;
   liveUrl?: string;
   note?: string;
+  previews?: ProjectPreviewSet;
 }
 
 export interface ExperiencePhoto {

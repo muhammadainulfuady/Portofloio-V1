@@ -1,5 +1,9 @@
 import { useEffect } from "react";
-import { ExternalLink, X } from "lucide-react";
+import { ArrowUpRight } from "@boxicons/react/ArrowUpRight";
+import { X } from "@boxicons/react/X";
+import { motion } from "motion/react";
+import { SMOOTH_EASE } from "./MotionPrimitives";
+import { Button } from "./ui/button";
 
 interface ImageModalProps {
   src: string;
@@ -11,7 +15,7 @@ interface ImageModalProps {
 }
 
 /**
- * Accessible lightbox modal for viewing certificates and activity photos at full size.
+ * Accessible animated lightbox modal for viewing certificates and activity photos at full size.
  */
 function ImageModal({
   src,
@@ -39,77 +43,85 @@ function ImageModal({
   }, [onClose]);
 
   return (
-    <div
+    <motion.div
       role="dialog"
       aria-modal="true"
       aria-labelledby="image-modal-title"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/75 p-4 backdrop-blur-xs sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 sm:p-6"
     >
-      <div
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 8 }}
+        transition={{ duration: 0.25, ease: SMOOTH_EASE }}
         onClick={(event) => event.stopPropagation()}
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#111114]"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-slate-300 bg-white shadow-xl"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-zinc-200 px-5 py-4 dark:border-zinc-800">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-300 bg-gradient-to-r from-[#3B82F6]/12 via-white to-[#EC4899]/12 px-5 py-4">
           <div className="min-w-0">
             <h3
               id="image-modal-title"
-              className="text-base font-semibold text-zinc-900 dark:text-zinc-100"
+              className="text-base font-bold text-slate-900"
             >
               {title}
             </h3>
             {subtitle && (
-              <p className="mt-0.5 font-mono text-xs text-zinc-500">
+              <p className="mt-0.5 font-mono text-xs text-slate-600">
                 {subtitle}
               </p>
             )}
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="icon"
             onClick={onClose}
             aria-label="Tutup preview gambar"
-            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-emerald-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+            className="shrink-0"
           >
-            <X size={16} strokeWidth={1.75} aria-hidden="true" />
-          </button>
+            <X width={18} height={18} aria-hidden="true" />
+          </Button>
         </div>
 
-        <div className="overflow-auto bg-zinc-100 p-4 dark:bg-zinc-950">
+        <div className="overflow-auto bg-gradient-to-br from-[#3B82F6]/10 via-white to-[#EC4899]/10 p-4">
           <img
             src={src}
             alt={alt}
-            className="mx-auto max-h-[68vh] w-auto rounded border border-zinc-200 bg-white object-contain dark:border-zinc-800"
+            className="mx-auto max-h-[68vh] w-auto rounded-lg border border-slate-300 bg-white object-contain"
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 px-5 py-3.5 dark:border-zinc-800">
-          <span className="font-mono text-xs text-zinc-500">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-300 px-5 py-3.5">
+          <span className="font-mono text-xs text-slate-600">
             {footerText ?? ""}
           </span>
 
           <div className="flex items-center gap-2">
-            <a
-              href={src}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-emerald-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700"
-            >
-              <span>Buka Tab Baru</span>
-              <ExternalLink size={13} strokeWidth={1.75} aria-hidden="true" />
-            </a>
+            <Button variant="outline" size="sm" asChild>
+              <a href={src} target="_blank" rel="noreferrer">
+                <span>Buka Tab Baru</span>
+                <ArrowUpRight width={15} height={15} aria-hidden="true" />
+              </a>
+            </Button>
 
-            <button
+            <Button
               type="button"
+              variant="gradient"
+              size="sm"
               onClick={onClose}
-              className="cursor-pointer rounded-md bg-emerald-600 px-3 py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-emerald-500 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400"
             >
               Tutup
-            </button>
+            </Button>
           </div>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
 

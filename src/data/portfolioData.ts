@@ -12,10 +12,10 @@ export const profileData: ProfileInfo = {
   handle: "~/ainulfuady404",
   role: "Backend Developer",
   tagline:
-    "Mengembangkan sistem backend dan aplikasi web yang terstruktur, aman, dan skalabel, serta mengeksplorasi teknologi Machine Learning untuk menyelesaikan permasalahan nyata.",
+    "Membangun backend API dengan Go dan Laravel, aplikasi web React, serta model klasifikasi data menggunakan Python.",
   location: "Gresik, Jawa Timur",
   availability:
-    "Terbuka untuk kolaborasi, proyek freelance, dan peluang kerja.",
+    "Terbuka untuk magang, proyek freelance, dan kolaborasi pengembangan web.",
   email: "ainulfuadi1234@gmail.com",
   whatsappNumber: "6285808406486",
   whatsappDisplay: "+62 85 808 406 486",
@@ -23,9 +23,9 @@ export const profileData: ProfileInfo = {
   photoUrl: "/images/profile.png",
   cvUrl: "/CV_Muhammad_Ainul_Fuady_Backend_Developer.pdf",
   aboutParagraphs: [
-    "Saya merupakan mahasiswa Teknik Informatika yang memiliki ketertarikan pada pengembangan perangkat lunak, khususnya Backend Development, Web Development, serta Machine Learning. Saya berfokus pada perancangan API, pengelolaan arsitektur aplikasi, dan pengembangan sistem yang terstruktur, aman, serta mudah dikembangkan.",
-    "Selain mengembangkan aplikasi web, saya juga tertarik mengeksplorasi Machine Learning, mulai dari pengolahan data, analisis data, hingga pengembangan model untuk menemukan pola dan menghasilkan solusi dari permasalahan nyata.",
-    "Di luar kegiatan pengembangan, saya aktif membimbing mahasiswa dalam kegiatan praktikum. Pengalaman tersebut membantu saya mengembangkan kemampuan komunikasi, pemecahan masalah, dan kolaborasi.",
+    "Saya mahasiswa S1 Teknik Informatika di Universitas Trunojoyo Madura. Fokus utama saya ada di pengembangan backend dan aplikasi web, mulai dari perancangan REST API, pengelolaan database MySQL, hingga pembuatan antarmuka dengan Laravel dan React.",
+    "Di luar pengembangan web, saya juga mengerjakan proyek machine learning berbasis Python menggunakan alur CRISP-DM, seperti klasifikasi citra dan audio sampai tahap deployment ke web.",
+    "Saat ini saya aktif sebagai asisten laboratorium yang mengajar praktikum Pengembangan Aplikasi Web (PHP dan MySQL), serta pernah bergabung di divisi Penelitian dan Pengembangan UKMFT-ITC.",
   ],
   terminalSummary: {
     domisili: "Gresik, Jawa Timur",
@@ -65,7 +65,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: "MySQL", icon: "/icons/tech/mysql.svg" },
       { name: "Git", icon: "/icons/tech/git.svg" },
-      { name: "GitHub", icon: "/icons/tech/github.svg", invertDark: true },
+      { name: "GitHub", icon: "/icons/tech/github.svg" },
       { name: "Postman", icon: "/icons/tech/postman.svg" },
     ],
   },
@@ -83,11 +83,29 @@ export const skillGroups: SkillGroup[] = [
 
 export const projectsData: ProjectItem[] = [
   {
+    id: "gofinance",
+    title: "GoFinance (Keuangan Harian)",
+    monogram: "GF",
+    category: "Website",
+    description:
+      "Aplikasi pencatatan keuangan harian yang memisahkan Saldo Utama, Jatah Harian (agar tidak minus), dan Tabungan, lengkap dengan tutup hari otomatis pukul 00:00. Backend ditulis dengan Go (transaksi SQL ACID dan JWT) di Railway, frontend React di Vercel, serta database TiDB Cloud.",
+    techStack: ["Go", "React 19", "TypeScript", "MySQL / TiDB", "Docker"],
+    githubUrl: "https://github.com/muhammadainulfuady/GoFinance",
+    liveUrl: "https://gofinance.karyaku.art",
+    previews: {
+      desktop: "/images/projects/gofinance-desktop.webp",
+      desktopWidth: 1440,
+      desktopHeight: 900,
+      alt: "Tampilan dashboard desktop GoFinance yang menampilkan Saldo Utama, Tabungan, Jatah Hari Ini, dan Timeline Aktivitas",
+    },
+  },
+  {
     id: "elektronik-modern",
     title: "Elektronik Modern (E-Commerce)",
-    category: "Fullstack",
+    monogram: "EM",
+    category: "Website",
     description:
-      "Platform toko online elektronik berbasis Laravel 13 dan Tailwind CSS 4 yang mendukung sistem multi-role (Admin, Owner, Customer) serta integrasi alamat real-time se-Indonesia.",
+      "Toko online produk elektronik berbasis Laravel 13 dan Tailwind CSS 4 dengan tiga peran pengguna (Admin, Owner, Customer) serta pengecekan alamat wilayah Indonesia secara real-time.",
     techStack: ["PHP", "Laravel 13", "Tailwind CSS 4", "Blade", "MySQL"],
     githubUrl: "https://github.com/muhammadainulfuady/elektronik-modern",
     liveUrl: "https://elektronik-modern-production.up.railway.app",
@@ -95,9 +113,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: "toko-rejeki-moro",
     title: "Toko Rejeki Moro (E-Commerce UMKM)",
-    category: "Fullstack",
+    monogram: "RM",
+    category: "Website",
     description:
-      "Platform penjualan online UMKM berbasis React + Vite dan PHP Native REST API dalam kontainer Docker, mendukung integrasi QRIS/Midtrans webhook serta deploy terpisah di Vercel dan Railway.",
+      "Web toko online UMKM dengan frontend React + Vite dan REST API PHP Native dalam kontainer Docker, terhubung ke pembayaran QRIS lewat webhook Midtrans dan berjalan di Vercel serta Railway.",
     techStack: ["React.js", "PHP Native API", "MySQL", "Docker", "Vercel & Railway"],
     githubUrl: "https://github.com/muhammadainulfuady/Toko-Rejeki-Moro",
     liveUrl: "https://toko-rejeki-moro.vercel.app",
@@ -105,9 +124,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: "project-image-classification",
     title: "Klasifikasi Kerapian Sandal",
-    category: "ML / Data",
+    monogram: "KS",
+    category: "Machine Learning",
     description:
-      "Proyek Sains Data 2026 untuk mengklasifikasikan kerapian sandal (Rapi vs Berantakan) memakai metodologi CRISP-DM dan Ensemble Learning dari 18 fitur citra terstandarisasi.",
+      "Aplikasi klasifikasi kerapian sandal (Rapi vs Berantakan) memakai alur CRISP-DM dan Ensemble Learning dari 18 fitur citra.",
     techStack: ["Python", "Jupyter Notebook", "CRISP-DM", "Ensemble Learning"],
     githubUrl:
       "https://github.com/muhammadainulfuady/ProjectImageClasification",
@@ -116,9 +136,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: "audio-classification",
     title: "Voice Authenticity Detector",
-    category: "ML / Data",
+    monogram: "VA",
+    category: "Machine Learning",
     description:
-      "Sistem klasifikasi audio untuk membedakan suara manusia asli (Human Voice) dan suara buatan AI (AI Generated Voice) dengan pendekatan CRISP-DM dan Deep Learning 1D-CNN.",
+      "Pendeteksi keaslian audio untuk membedakan rekaman suara manusia asli dan suara buatan AI menggunakan alur CRISP-DM dan model 1D-CNN.",
     techStack: ["Python", "Jupyter Notebook", "1D-CNN", "Deep Learning"],
     githubUrl: "https://github.com/muhammadainulfuady/AudioClasification",
     liveUrl: "https://suara4b.proyeksainsdata.my.id",
@@ -133,8 +154,8 @@ export const experiencesData: ExperienceItem[] = [
     organization: "Jurusan Teknik Informatika - UTM",
     period: "2026 - Sekarang",
     highlights: [
-      "Mengelola operasional laboratorium dan mengatur jadwal pelaksanaan praktikum mahasiswa.",
-      "Mengajar serta membimbing mahasiswa pada mata kuliah Pengembangan Aplikasi Web dengan fokus pada PHP dan MySQL.",
+      "Menjaga operasional laboratorium dan menyusun jadwal praktikum mahasiswa.",
+      "Mengajar praktikum Pengembangan Aplikasi Web dengan materi PHP dan MySQL.",
     ],
   },
   {
@@ -144,9 +165,9 @@ export const experiencesData: ExperienceItem[] = [
     organization: "UKMFT-ITC Universitas Trunojoyo Madura",
     period: "Januari 2025 - Desember 2025",
     highlights: [
-      "Mengeksekusi 4 program kerja utama di divisi Penelitian dan Pengembangan.",
-      "Merancang dan mengembangkan website resmi acara Technotainment 2025 menggunakan PHP dan Laravel.",
-      "Melakukan riset informasi kompetisi TI, memberikan bedah teknis kepada anggota, serta memfasilitasi operasional Study Club.",
+      "Menjalankan 4 program kerja divisi Penelitian dan Pengembangan selama periode 2025.",
+      "Membangun website resmi acara Technotainment 2025 dengan PHP dan Laravel.",
+      "Mengumpulkan info lomba TI, membedah materi teknis bersama anggota, dan mendampingi Study Club.",
     ],
     photos: [
       {
@@ -173,8 +194,8 @@ export const experiencesData: ExperienceItem[] = [
     organization: "PT Sinergi Informatika Semen Indonesia",
     period: "Januari 2023 - Maret 2023",
     highlights: [
-      "Melakukan troubleshooting perangkat keras, perangkat lunak, dan jaringan harian.",
-      "Memelihara konektivitas jaringan lokal serta instalasi dan konfigurasi sistem operasi maupun aplikasi perkantoran.",
+      "Menangani perbaikan perangkat keras, perangkat lunak, dan gangguan jaringan harian.",
+      "Merawat jaringan lokal kantor serta memasang sistem operasi dan aplikasi kerja.",
     ],
   },
 ];

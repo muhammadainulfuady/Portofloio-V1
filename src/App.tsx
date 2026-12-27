@@ -1,86 +1,196 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { ArrowLeft } from "@boxicons/react/ArrowLeft";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import AboutSection from "./components/AboutSection";
 import CertificatesSection from "./components/CertificatesSection";
 import ContactSection from "./components/ContactSection";
 import ExperienceSection from "./components/ExperienceSection";
 import Footer from "./components/Footer";
 import HeroSection from "./components/HeroSection";
+import { SMOOTH_EASE } from "./components/MotionPrimitives";
 import Navbar from "./components/Navbar";
+import ProjectDetailPage from "./components/ProjectDetailPage";
 import ProjectsSection from "./components/ProjectsSection";
 import TechStackSection from "./components/TechStackSection";
+import { Button } from "./components/ui/button";
 import {
   certificatesData,
-  educationData,
   experiencesData,
   profileData,
   projectsData,
   skillGroups,
 } from "./data/portfolioData";
-import type { ThemeMode } from "./types/portfolio";
 import { extractRepoName } from "./utils/githubHelpers";
 
-const THEME_STORAGE_KEY = "portfolio-theme";
+const DEFAULT_TITLE = "Muhammad Ainul Fuady - Backend Developer";
 
-function getInitialTheme(): ThemeMode {
-  const saved = localStorage.getItem(THEME_STORAGE_KEY);
-  if (saved === "dark" || saved === "light") {
-    return saved;
-  }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+function parseProjectSlug(pathname: string): string | null {
+  const normalized = pathname.replace(/\/+$/, "");
+  const match = normalized.match(/^\/proyek\/([^/]+)$/);
+  return match ? decodeURIComponent(match[1]) : null;
 }
 
 function App() {
-  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [pathname, setPathname] = useState<string>(
+    () => window.location.pathname,
+  );
+
+  const githubUsername =
+    extractRepoName(profileData.githubUrl) ?? "muhammadainulfuady";
+  const projectSlug = parseProjectSlug(pathname);
+  const activeProject = projectSlug
+    ? projectsData.find((item) => item.id === projectSlug)
+    : undefined;
+  const isDetailRoute = projectSlug !== null;
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
-  }, [theme]);
+    document.documentElement.classList.remove("dark");
+    try {
+      localStorage.removeItem("portfolio-theme");
+    } catch {
+      // Abaikan jika penyimpanan lokal dibatasi
+    }
+  }, []);
 
-  const handleToggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-  };
+  useEffect(() => {
+    const handlePopState = () => {
+      setPathname(window.location.pathname);
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (activeProject) {
+      document.title = `${activeProject.title} - ${profileData.name}`;
+    } else if (isDetailRoute) {
+      document.title = `Proyek Tidak Ditemukan - ${profileData.name}`;
+    } else {
+      document.title = DEFAULT_TITLE;
+    }
+  }, [activeProject, isDetailRoute]);
+
+  const handleOpenProject = useCallback((projectId: string) => {
+    const targetPath = `/proyek/${projectId}`;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, "", targetPath);
+      setPathname(targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
+
+  const handleNavigateHome = useCallback((hash?: string) => {
+    const targetUrl = hash ? `/${hash}` : "/";
+    window.history.pushState({}, "", targetUrl);
+    setPathname("/");
+
+    if (hash) {
+      const targetId = hash.replace(/^#/, "");
+      requestAnimationFrame(() => {
+        const element = document.getElementById(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, []);
 
   return (
-    <div
-      id="top"
-      className="min-h-screen bg-zinc-50 text-zinc-900 transition-colors duration-150 dark:bg-zinc-950 dark:text-zinc-100"
-    >
-      <Navbar
-        handle={profileData.handle}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
-      />
-
-      <main className="mx-auto max-w-5xl px-5 sm:px-8">
-        <HeroSection profile={profileData} />
-
-        <AboutSection profile={profileData} />
-
-        <TechStackSection skillGroups={skillGroups} />
-
-        <ProjectsSection
-          projects={projectsData}
-          githubUsername={
-            extractRepoName(profileData.githubUrl) ?? "muhammadainulfuady"
-          }
+    <MotionConfig reducedMotion="user">
+      <div id="top" className="min-h-screen text-slate-900">
+        <Navbar
+          handle={profileData.handle}
+          isDetailPage={isDetailRoute}
+          onNavigateHome={handleNavigateHome}
         />
 
-        <ExperienceSection
-          experiences={experiencesData}
-          education={educationData}
-        />
+        <main className="mx-auto max-w-5xl px-5 sm:px-8">
+          <AnimatePresence mode="wait">
+            {isDetailRoute ? (
+              <motion.div
+                key={`detail-${projectSlug}`}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3, ease: SMOOTH_EASE }}
+              >
+                {activeProject ? (
+                  <ProjectDetailPage
+                    project={activeProject}
+                    githubUsername={githubUsername}
+                    onNavigateHome={handleNavigateHome}
+                  />
+                ) : (
+                  <section className="py-20 text-center">
+                    <p className="font-mono text-xs font-semibold text-pink-700">
+                      404
+                    </p>
+                    <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+                      Proyek tidak ditemukan
+                    </h1>
+                    <p className="mt-2 text-sm text-slate-700">
+                      Halaman proyek yang diminta tidak tersedia di portofolio
+                      ini.
+                    </p>
+                    <div className="mt-6">
+                      <Button variant="gradient" asChild>
+                        <a
+                          href="/#proyek"
+                          onClick={(event) => {
+                            event.preventDefault();
+                            handleNavigateHome("#proyek");
+                          }}
+                        >
+                          <ArrowLeft
+                            width={16}
+                            height={16}
+                            aria-hidden="true"
+                          />
+                          <span>Kembali ke Daftar Proyek</span>
+                        </a>
+                      </Button>
+                    </div>
+                  </section>
+                )}
+              </motion.div>
+            ) : (
+              <motion.div
+                key="home"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+              >
+                <HeroSection profile={profileData} />
 
-        <CertificatesSection certificates={certificatesData} />
+                <AboutSection profile={profileData} />
 
-        <ContactSection profile={profileData} />
-      </main>
+                <TechStackSection skillGroups={skillGroups} />
 
-      <Footer ownerName={profileData.name} />
-    </div>
+                <ProjectsSection
+                  projects={projectsData}
+                  githubUsername={githubUsername}
+                  onOpenProject={handleOpenProject}
+                />
+
+                <ExperienceSection experiences={experiencesData} />
+
+                <CertificatesSection certificates={certificatesData} />
+
+                <ContactSection profile={profileData} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </main>
+
+        <Footer ownerName={profileData.name} />
+      </div>
+    </MotionConfig>
   );
 }
 

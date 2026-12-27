@@ -1,29 +1,29 @@
+import { Reveal } from "./MotionPrimitives";
+
 interface SectionHeadingProps {
-  number: string;
   title: string;
   subtitle?: string;
 }
 
 /**
- * Reusable numbered section heading with monospace prefix.
+ * Reusable section heading with display typography and a blue-violet-pink gradient accent rule.
  */
-function SectionHeading({ number, title, subtitle }: SectionHeadingProps) {
+function SectionHeading({ title, subtitle }: SectionHeadingProps) {
   return (
-    <div className="mb-8">
-      <div className="flex items-baseline gap-2.5">
-        <span className="font-mono text-sm font-medium text-emerald-600 dark:text-emerald-400">
-          {number}
-        </span>
-        <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 sm:text-[26px] dark:text-zinc-100">
-          {title}
-        </h2>
-      </div>
+    <Reveal className="mb-8" y={12}>
+      <div
+        aria-hidden="true"
+        className="mb-3 h-1 w-10 rounded-full bg-gradient-to-r from-[#3B82F6] via-[#8B5CF6] to-[#EC4899]"
+      />
+      <h2 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-[28px]">
+        {title}
+      </h2>
       {subtitle && (
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-700">
           {subtitle}
         </p>
       )}
-    </div>
+    </Reveal>
   );
 }
 
