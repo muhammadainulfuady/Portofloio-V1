@@ -4,13 +4,13 @@ import { Eye } from "@boxicons/react/Eye";
 import { Pulse } from "@boxicons/react/Pulse";
 import { Star } from "@boxicons/react/Star";
 import { AnimatePresence, motion } from "motion/react";
-import { useGitHubTracking } from "../hooks/useGitHubTracking";
-import type { ProjectCategory, ProjectItem } from "../types/portfolio";
-import { formatRelativeTimeId } from "../utils/githubHelpers";
-import { Reveal, SMOOTH_EASE } from "./MotionPrimitives";
-import SectionHeading from "./SectionHeading";
-import { Button } from "./ui/button";
-import { Card } from "./ui/card";
+import { useGitHubTracking } from "../../hooks/useGitHubTracking";
+import type { ProjectCategory, ProjectItem } from "../../types/portfolio";
+import { formatRelativeTimeId } from "../../utils/githubHelpers";
+import { Button } from "../ui/button";
+import { Card } from "../ui/card";
+import { Reveal, SMOOTH_EASE } from "../ui/MotionPrimitives";
+import SectionHeading from "../ui/SectionHeading";
 
 type ProjectFilter = "Semua" | ProjectCategory;
 
@@ -190,19 +190,18 @@ function ProjectsSection({
                 <motion.article
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, y: 28, scale: 0.96 }}
+                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95, y: 12 }}
                   viewport={{ once: true, amount: 0.14 }}
                   whileHover={{ y: -6 }}
                   transition={{
-                    duration: 0.45,
-                    delay: idx * 0.06,
+                    duration: 0.44,
+                    delay: idx * 0.05,
                     ease: SMOOTH_EASE,
                   }}
-                  className="group flex flex-col overflow-hidden rounded-xl border border-[#262C3D] bg-[#11141D] shadow-sm transition-all hover:border-sky-400/50 hover:shadow-lg"
+                  className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#262C3D] bg-[#11141D] shadow-sm transition-all hover:border-sky-400/50 hover:shadow-lg"
                 >
-                  {/* Area mockup visual desktop atau monogram */}
                   <a
                     href={detailPath}
                     onClick={(event) =>
@@ -243,7 +242,6 @@ function ProjectsSection({
                     )}
                   </a>
 
-                  {/* Bar ringkas: kategori dan tombol Lihat Detail */}
                   <div className="flex items-center justify-between gap-3 px-4 py-3">
                     <span className="font-mono text-xs font-medium text-sky-400">
                       {project.category}
@@ -299,7 +297,7 @@ function ProjectsSection({
                   href={repo.htmlUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between gap-3 rounded-lg border border-[#2A3142] bg-[#161B28] px-3.5 py-2.5 transition-colors hover:border-sky-400/50"
+                  className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[#2A3142] bg-[#161B28] px-3.5 py-2.5 transition-colors hover:border-sky-400/50"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-mono text-xs font-semibold text-slate-100">

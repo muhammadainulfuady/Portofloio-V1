@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
 import { Check } from "@boxicons/react/Check";
 import { Copy } from "@boxicons/react/Copy";
 import { Github } from "@boxicons/react/Github";
 import { LocationPin } from "@boxicons/react/LocationPin";
-import type { ProfileInfo } from "../types/portfolio";
-import { Reveal } from "./MotionPrimitives";
-import SectionHeading from "./SectionHeading";
-import { Button } from "./ui/button";
-import { Card } from "./ui/card";
+import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
+import type { ProfileInfo } from "../../types/portfolio";
+import { Button } from "../ui/button";
+import { Card } from "../ui/card";
+import { Reveal } from "../ui/MotionPrimitives";
+import SectionHeading from "../ui/SectionHeading";
 
 interface ContactSectionProps {
   profile: ProfileInfo;
@@ -17,22 +17,7 @@ interface ContactSectionProps {
  * Contact section featuring email copy action and GitHub profile link.
  */
 function ContactSection({ profile }: ContactSectionProps) {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 2000);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  };
+  const { copied, copy } = useCopyToClipboard();
 
   return (
     <section
@@ -51,7 +36,7 @@ function ContactSection({ profile }: ContactSectionProps) {
             className="h-1 w-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#FBBF24]"
           />
           <div className="grid grid-cols-1 gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
-            <div className="space-y-3 lg:col-span-7">
+            <div className="min-w-0 space-y-3 lg:col-span-7">
               <p className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-amber-400">
                 <LocationPin width={15} height={15} aria-hidden="true" />
                 <span>{profile.location}</span>
@@ -65,7 +50,7 @@ function ContactSection({ profile }: ContactSectionProps) {
                 {profile.availability}
               </p>
 
-              <p className="pt-1 font-mono text-xs text-slate-300">
+              <p className="break-all pt-1 font-mono text-xs text-slate-300">
                 <span className="text-slate-400">email: </span>
                 <span className="font-medium text-sky-300">
                   {profile.email}
@@ -77,7 +62,7 @@ function ContactSection({ profile }: ContactSectionProps) {
               <Button
                 type="button"
                 variant="gradient"
-                onClick={handleCopyEmail}
+                onClick={() => copy(profile.email)}
               >
                 {copied ? (
                   <>

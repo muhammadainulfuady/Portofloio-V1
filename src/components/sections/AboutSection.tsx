@@ -1,7 +1,7 @@
-import type { ProfileInfo } from "../types/portfolio";
-import { Reveal } from "./MotionPrimitives";
-import SectionHeading from "./SectionHeading";
-import { Card } from "./ui/card";
+import type { ProfileInfo } from "../../types/portfolio";
+import { Card } from "../ui/card";
+import { Reveal } from "../ui/MotionPrimitives";
+import SectionHeading from "../ui/SectionHeading";
 
 interface AboutSectionProps {
   profile: ProfileInfo;

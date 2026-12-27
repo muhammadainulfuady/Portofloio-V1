@@ -1,10 +1,12 @@
-import { type MouseEvent, useEffect, useState } from "react";
+import { type MouseEvent, useCallback, useState } from "react";
 import { Clock } from "@boxicons/react/Clock";
 import { Menu } from "@boxicons/react/Menu";
 import { X } from "@boxicons/react/X";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { SMOOTH_EASE } from "./MotionPrimitives";
-import { Button } from "./ui/button";
+import { Button } from "../components/ui/button";
+import { SMOOTH_EASE } from "../components/ui/MotionPrimitives";
+import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
+import { useWibClock } from "../hooks/useWibClock";
 
 interface NavLink {
   label: string;
@@ -25,26 +27,12 @@ const NAV_LINKS: NavLink[] = [
   { label: "Kontak", hash: "#kontak" },
 ];
 
-function formatCurrentWibTime(date: Date): string {
-  const formatted = new Intl.DateTimeFormat("id-ID", {
-    timeZone: "Asia/Jakarta",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false,
-  }).format(date);
-
-  return `${formatted.replace(/\./g, ":")} WIB`;
-}
-
 /**
- * Sticky dark top navigation bar with realtime WIB clock, scroll progress bar, and right-side mobile drawer.
+ * Sticky top navigation bar with realtime WIB clock, scroll progress bar, and right-side mobile drawer.
  */
 function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [currentTime, setCurrentTime] = useState<string>(() =>
-    formatCurrentWibTime(new Date()),
-  );
+  const currentTime = useWibClock();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
@@ -52,32 +40,8 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
     restDelta: 0.001,
   });
 
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setCurrentTime(formatCurrentWibTime(new Date()));
-    }, 1000);
-
-    return () => window.clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    if (!isMenuOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isMenuOpen]);
+  const closeMenu = useCallback(() => setIsMenuOpen(false), []);
+  useBodyScrollLock(isMenuOpen, closeMenu);
 
   const handleLinkClick = (
     event: MouseEvent<HTMLAnchorElement>,
@@ -99,15 +63,15 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#242A3B] bg-[#090B10]/88 backdrop-blur-md">
+      <header className="sticky top-0 z-40 w-full border-b border-[#242A3B] bg-[#090B10]/90 backdrop-blur-md">
         <nav
           aria-label="Navigasi utama"
-          className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-5 sm:px-8"
+          className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4 sm:px-8"
         >
           <a
             href={isDetailPage ? "/" : "#top"}
             onClick={(event) => handleLinkClick(event)}
-            className="shrink-0 rounded-md font-mono text-sm font-semibold tracking-tight text-slate-100 transition-colors hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-sky-400"
+            className="min-w-0 shrink-0 rounded-md font-mono text-sm font-semibold tracking-tight text-slate-100 transition-colors hover:text-sky-400 focus-visible:outline-2 focus-visible:outline-sky-400"
           >
             <span className="text-amber-400">&gt;</span> {handle}
           </a>
@@ -143,7 +107,7 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
           </div>
 
           {/* Kontrol mobile: jam realtime + tombol menu */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex shrink-0 items-center gap-2 md:hidden">
             <div
               aria-label="Waktu saat ini"
               className="inline-flex items-center gap-1.5 rounded-md border border-[#2A3142] bg-[#121622] px-2 py-1.5 font-mono text-[11px] font-medium tabular-nums text-slate-200"
@@ -182,13 +146,13 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
       {/* Panel navigasi mobile dari kanan */}
       <AnimatePresence>
         {isMenuOpen && (
-          <div className="fixed inset-0 z-50 md:hidden">
+          <div className="fixed inset-0 z-50 overflow-hidden md:hidden">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.24 }}
-              onClick={() => setIsMenuOpen(false)}
+              transition={{ duration: 0.22 }}
+              onClick={closeMenu}
               aria-hidden="true"
               className="fixed inset-0 bg-black/65 backdrop-blur-[2px]"
             />
@@ -202,15 +166,15 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 360, damping: 34 }}
-              className="fixed top-0 right-0 bottom-0 flex w-[min(82vw,300px)] flex-col border-l border-[#262C3D] bg-[#0F131D] shadow-2xl"
+              className="fixed inset-y-0 right-0 flex w-[min(80vw,296px)] max-w-full flex-col overflow-y-auto border-l border-[#262C3D] bg-[#0F131D] shadow-2xl"
             >
               <div
                 aria-hidden="true"
-                className="h-1 w-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#FBBF24]"
+                className="h-1 w-full shrink-0 bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#FBBF24]"
               />
 
-              <div className="flex h-16 items-center justify-between border-b border-[#242A3B] px-5">
-                <span className="font-mono text-sm font-semibold tracking-tight text-slate-100">
+              <div className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-[#242A3B] px-4">
+                <span className="truncate font-mono text-sm font-semibold tracking-tight text-slate-100">
                   <span className="text-amber-400">&gt;</span> {handle}
                 </span>
 
@@ -218,8 +182,9 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
                   type="button"
                   variant="outline"
                   size="icon"
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={closeMenu}
                   aria-label="Tutup menu navigasi"
+                  className="shrink-0"
                 >
                   <X width={20} height={20} aria-hidden="true" />
                 </Button>
@@ -230,11 +195,11 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
                   {NAV_LINKS.map((item, idx) => (
                     <motion.li
                       key={item.hash}
-                      initial={{ opacity: 0, x: 16 }}
-                      animate={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
                       transition={{
-                        duration: 0.28,
-                        delay: 0.06 + idx * 0.04,
+                        duration: 0.24,
+                        delay: 0.05 + idx * 0.035,
                         ease: SMOOTH_EASE,
                       }}
                     >
@@ -250,7 +215,7 @@ function Navbar({ handle, isDetailPage = false, onNavigateHome }: NavbarProps) {
                 </ul>
               </nav>
 
-              <div className="border-t border-[#242A3B] px-5 py-4">
+              <div className="shrink-0 border-t border-[#242A3B] px-4 py-4">
                 <div className="inline-flex items-center gap-2 font-mono text-xs font-medium tabular-nums text-slate-300">
                   <Clock
                     width={14}

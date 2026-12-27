@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Eye } from "@boxicons/react/Eye";
 import { Medal } from "@boxicons/react/Medal";
 import { AnimatePresence, motion } from "motion/react";
-import type { CertificateCategory, CertificateItem } from "../types/portfolio";
-import ImageModal from "./ImageModal";
-import { SMOOTH_EASE } from "./MotionPrimitives";
-import SectionHeading from "./SectionHeading";
-import { Button } from "./ui/button";
+import type { CertificateCategory, CertificateItem } from "../../types/portfolio";
+import { Button } from "../ui/button";
+import ImageModal from "../ui/ImageModal";
+import { SMOOTH_EASE } from "../ui/MotionPrimitives";
+import SectionHeading from "../ui/SectionHeading";
 
 interface CertificatesSectionProps {
   certificates: CertificateItem[];
@@ -43,7 +43,6 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
         subtitle="Daftar sertifikat pelatihan teknis, komunitas GDGoC, lomba, dan kegiatan kampus."
       />
 
-      {/* Tab kategori sertifikat dengan indikator geser Motion */}
       <div
         role="tablist"
         aria-label="Kategori sertifikat"
@@ -89,7 +88,6 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
         })}
       </div>
 
-      {/* Daftar kartu sertifikat dengan preview */}
       <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {filteredCertificates.map((cert, idx) => (
@@ -106,7 +104,7 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
                 delay: idx * 0.05,
                 ease: SMOOTH_EASE,
               }}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#262C3D] bg-[#11141D] shadow-sm transition-all hover:border-sky-400/50 hover:shadow-lg"
+              className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#262C3D] bg-[#11141D] shadow-sm transition-all hover:border-sky-400/50 hover:shadow-lg"
             >
               <button
                 type="button"

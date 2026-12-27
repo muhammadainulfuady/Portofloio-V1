@@ -7,12 +7,12 @@ import { Github } from "@boxicons/react/Github";
 import { GitRepoForked } from "@boxicons/react/GitRepoForked";
 import { Globe } from "@boxicons/react/Globe";
 import { Star } from "@boxicons/react/Star";
+import { Badge } from "../components/ui/badge";
+import { Button } from "../components/ui/button";
+import { Card } from "../components/ui/card";
 import { useGitHubTracking } from "../hooks/useGitHubTracking";
 import type { ProjectItem } from "../types/portfolio";
 import { extractRepoName, formatRelativeTimeId } from "../utils/githubHelpers";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
-import { Card } from "./ui/card";
 
 interface ProjectDetailPageProps {
   project: ProjectItem;
@@ -50,7 +50,6 @@ function ProjectDetailPage({
 
   return (
     <article className="py-10 sm:py-14">
-      {/* Bar navigasi kembali */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
         <Button variant="outline" asChild>
           <a href="/#proyek" onClick={handleBackClick}>
@@ -64,7 +63,6 @@ function ProjectDetailPage({
         </p>
       </div>
 
-      {/* Header proyek */}
       <header className="flex flex-col gap-5 border-b border-[#242A3B] pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <Badge>
@@ -100,7 +98,6 @@ function ProjectDetailPage({
         </div>
       </header>
 
-      {/* Area visual utama: screenshot desktop atau monogram */}
       <section aria-label="Preview tampilan proyek" className="mt-8">
         {previews ? (
           <Card className="overflow-hidden bg-[#141926] p-3 sm:p-5">
@@ -137,7 +134,6 @@ function ProjectDetailPage({
         )}
       </section>
 
-      {/* Grid detail proyek */}
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <Card className="p-6 lg:col-span-8">
           <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">

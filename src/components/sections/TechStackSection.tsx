@@ -7,10 +7,10 @@ import { Docker } from "@boxicons/react/Docker";
 import { Github } from "@boxicons/react/Github";
 import { Terminal } from "@boxicons/react/Terminal";
 import { motion } from "motion/react";
-import type { SkillGroup, SkillItem } from "../types/portfolio";
-import { Reveal, SMOOTH_EASE } from "./MotionPrimitives";
-import SectionHeading from "./SectionHeading";
-import { Card } from "./ui/card";
+import type { SkillGroup, SkillItem } from "../../types/portfolio";
+import { Card } from "../ui/card";
+import { Reveal, SMOOTH_EASE } from "../ui/MotionPrimitives";
+import SectionHeading from "../ui/SectionHeading";
 
 interface TechStackSectionProps {
   skillGroups: SkillGroup[];
@@ -98,7 +98,7 @@ function TechStackSection({ skillGroups }: TechStackSectionProps) {
             <Reveal
               key={group.title}
               delay={idx * 0.07}
-              className={spanClass}
+              className={`min-w-0 ${spanClass}`}
             >
               <Card className="h-full p-5">
                 <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">

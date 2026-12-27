@@ -1,0 +1,39 @@
+import { ArrowLeft } from "@boxicons/react/ArrowLeft";
+import { Button } from "../components/ui/button";
+
+interface NotFoundPageProps {
+  onNavigateHome: (hash?: string) => void;
+}
+
+/**
+ * Fallback page displayed when a requested /proyek/:id slug does not exist.
+ */
+function NotFoundPage({ onNavigateHome }: NotFoundPageProps) {
+  return (
+    <section className="py-20 text-center">
+      <p className="font-mono text-xs font-semibold text-amber-400">404</p>
+      <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-100">
+        Proyek tidak ditemukan
+      </h1>
+      <p className="mt-2 text-sm text-slate-300">
+        Halaman proyek yang diminta tidak tersedia di portofolio ini.
+      </p>
+      <div className="mt-6">
+        <Button variant="gradient" asChild>
+          <a
+            href="/#proyek"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigateHome("#proyek");
+            }}
+          >
+            <ArrowLeft width={16} height={16} aria-hidden="true" />
+            <span>Kembali ke Daftar Proyek</span>
+          </a>
+        </Button>
+      </div>
+    </section>
+  );
+}
+
+export default NotFoundPage;

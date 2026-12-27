@@ -2,9 +2,9 @@ import { ArrowDown } from "@boxicons/react/ArrowDown";
 import { FileDetail } from "@boxicons/react/FileDetail";
 import { Github } from "@boxicons/react/Github";
 import { motion } from "motion/react";
-import type { ProfileInfo } from "../types/portfolio";
-import { SMOOTH_EASE } from "./MotionPrimitives";
-import { Button } from "./ui/button";
+import type { ProfileInfo } from "../../types/portfolio";
+import { Button } from "../ui/button";
+import { SMOOTH_EASE } from "../ui/MotionPrimitives";
 
 interface HeroSectionProps {
   profile: ProfileInfo;
@@ -48,24 +48,25 @@ function getOrbitPosition(
 }
 
 const heroItemVariants = {
-  hidden: { opacity: 0, y: 26, filter: "blur(5px)" },
+  hidden: { opacity: 0, y: 22, filter: "blur(5px)" },
   visible: (delay: number) => ({
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-    transition: { duration: 0.58, delay, ease: SMOOTH_EASE },
+    transition: { duration: 0.56, delay, ease: SMOOTH_EASE },
   }),
 };
 
 /**
- * Hero section with staggered dark editorial intro and a cardless portrait backed by 11 orbiting tech stack icons.
+ * Hero section with staggered dark editorial intro and a strictly contained
+ * cardless portrait backed by 11 orbiting tech stack icons.
  */
 function HeroSection({ profile }: HeroSectionProps) {
   return (
-    <section className="py-12 sm:py-20">
-      <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+    <section className="overflow-x-clip py-10 sm:py-20">
+      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
         {/* Kolom kiri: Identitas & CTA berurutan */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <motion.p
             custom={0.05}
             initial="hidden"
@@ -140,32 +141,32 @@ function HeroSection({ profile }: HeroSectionProps) {
           </motion.div>
         </div>
 
-        {/* Kolom kanan: Foto transparan tanpa card dengan orbit seluruh bahasa pemrograman, framework, dan MySQL */}
+        {/* Kolom kanan: Foto transparan tanpa card dengan orbit terkunci di dalam kotak agar tidak memicu horizontal scroll */}
         <motion.div
-          initial={{ opacity: 0, x: 32, scale: 0.94 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.18, ease: SMOOTH_EASE }}
-          className="relative flex justify-center lg:col-span-5 lg:justify-end"
+          initial={{ opacity: 0, y: 20, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.62, delay: 0.16, ease: SMOOTH_EASE }}
+          className="relative flex min-w-0 justify-center lg:col-span-5 lg:justify-end"
         >
-          <div className="relative flex aspect-square w-[310px] items-center justify-center sm:w-[400px]">
+          <div className="relative flex aspect-square w-full max-w-[304px] items-center justify-center overflow-hidden sm:max-w-[400px]">
             {/* Cahaya studio di belakang subjek */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-6 rounded-full bg-[radial-gradient(circle_at_45%_42%,rgba(37,99,235,0.36),rgba(56,189,248,0.14)_45%,transparent_72%)] blur-2xl"
+              className="pointer-events-none absolute inset-8 rounded-full bg-[radial-gradient(circle_at_45%_42%,rgba(37,99,235,0.34),rgba(56,189,248,0.12)_48%,transparent_72%)] blur-2xl"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute right-2 bottom-10 h-36 w-36 rounded-full bg-amber-400/18 blur-3xl"
+              className="pointer-events-none absolute right-6 bottom-12 h-28 w-28 rounded-full bg-amber-400/18 blur-2xl"
             />
 
             {/* Jalur lingkaran orbit halus */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-[2%] rounded-full border border-dashed border-sky-400/30"
+              className="pointer-events-none absolute inset-[7%] rounded-full border border-dashed border-sky-400/30"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-[13%] rounded-full border border-amber-400/24"
+              className="pointer-events-none absolute inset-[17.5%] rounded-full border border-amber-400/24"
             />
 
             {/* Orbit luar (7 ikon): PHP, Golang, Laravel, React, TypeScript, Python, Node.js */}
@@ -173,7 +174,7 @@ function HeroSection({ profile }: HeroSectionProps) {
               aria-hidden="true"
               animate={{ rotate: 360 }}
               transition={{ repeat: Infinity, duration: 36, ease: "linear" }}
-              className="pointer-events-none absolute inset-[2%] z-10 rounded-full"
+              className="pointer-events-none absolute inset-[7%] z-10 rounded-full will-change-transform"
             >
               {OUTER_ORBIT_TECH.map((item, idx) => (
                 <div
@@ -207,7 +208,7 @@ function HeroSection({ profile }: HeroSectionProps) {
               aria-hidden="true"
               animate={{ rotate: -360 }}
               transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
-              className="pointer-events-none absolute inset-[13%] z-10 rounded-full"
+              className="pointer-events-none absolute inset-[17.5%] z-10 rounded-full will-change-transform"
             >
               {INNER_ORBIT_TECH.map((item, idx) => (
                 <div
@@ -222,7 +223,7 @@ function HeroSection({ profile }: HeroSectionProps) {
                       duration: 24,
                       ease: "linear",
                     }}
-                    className="flex h-8.5 w-8.5 items-center justify-center rounded-lg border border-[#34405C] bg-[#141B2D]/95 shadow-md backdrop-blur-xs sm:h-10 sm:w-10"
+                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#34405C] bg-[#141B2D]/95 shadow-md backdrop-blur-xs sm:h-9.5 sm:w-9.5"
                   >
                     <img
                       src={item.iconSrc}
@@ -240,7 +241,7 @@ function HeroSection({ profile }: HeroSectionProps) {
             <motion.div
               whileHover={{ y: -5, scale: 1.02 }}
               transition={{ type: "spring", stiffness: 280, damping: 22 }}
-              className="relative z-20 w-[64%]"
+              className="relative z-20 w-[56%] sm:w-[60%]"
             >
               <img
                 src={profile.photoUrl}

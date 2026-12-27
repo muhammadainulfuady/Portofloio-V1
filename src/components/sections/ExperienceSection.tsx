@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Briefcase } from "@boxicons/react/Briefcase";
 import { Camera } from "@boxicons/react/Camera";
 import { AnimatePresence } from "motion/react";
-import type { ExperienceItem, ExperiencePhoto } from "../types/portfolio";
-import ImageModal from "./ImageModal";
-import { Reveal } from "./MotionPrimitives";
-import SectionHeading from "./SectionHeading";
-import { Badge } from "./ui/badge";
-import { Card } from "./ui/card";
+import type { ExperienceItem, ExperiencePhoto } from "../../types/portfolio";
+import { Badge } from "../ui/badge";
+import { Card } from "../ui/card";
+import ImageModal from "../ui/ImageModal";
+import { Reveal } from "../ui/MotionPrimitives";
+import SectionHeading from "../ui/SectionHeading";
 
 interface ExperienceSectionProps {
   experiences: ExperienceItem[];
@@ -43,13 +43,13 @@ function ExperienceSection({ experiences }: ExperienceSectionProps) {
 
         <ol className="relative space-y-6 border-l border-[#2B3550] pl-6">
           {experiences.map((exp, idx) => (
-            <li key={exp.id} className="relative">
+            <li key={exp.id} className="relative min-w-0">
               <span
                 aria-hidden="true"
                 className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-xs border-2 border-amber-400 bg-[#090B10]"
               />
 
-              <Reveal delay={idx * 0.08} x={-24} y={12}>
+              <Reveal delay={idx * 0.07} y={18}>
                 <Card className="p-5 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <Badge>{exp.type}</Badge>

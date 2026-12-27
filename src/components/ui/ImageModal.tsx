@@ -1,9 +1,9 @@
-import { useEffect } from "react";
 import { ArrowUpRight } from "@boxicons/react/ArrowUpRight";
 import { X } from "@boxicons/react/X";
 import { motion } from "motion/react";
+import { useBodyScrollLock } from "../../hooks/useBodyScrollLock";
+import { Button } from "./button";
 import { SMOOTH_EASE } from "./MotionPrimitives";
-import { Button } from "./ui/button";
 
 interface ImageModalProps {
   src: string;
@@ -25,22 +25,7 @@ function ImageModal({
   footerText,
   onClose,
 }: ImageModalProps) {
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [onClose]);
+  useBodyScrollLock(true, onClose);
 
   return (
     <motion.div
@@ -60,7 +45,7 @@ function ImageModal({
         exit={{ opacity: 0, scale: 0.96, y: 8 }}
         transition={{ duration: 0.25, ease: SMOOTH_EASE }}
         onClick={(event) => event.stopPropagation()}
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[#2B3246] bg-[#11141D] shadow-2xl"
+        className="flex max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[#2B3246] bg-[#11141D] shadow-2xl"
       >
         <div className="flex items-start justify-between gap-4 border-b border-[#242A3B] bg-[#141825] px-5 py-4">
           <div className="min-w-0">
@@ -93,7 +78,7 @@ function ImageModal({
           <img
             src={src}
             alt={alt}
-            className="mx-auto max-h-[68vh] w-auto rounded-lg border border-[#2A3142] bg-white object-contain"
+            className="mx-auto max-h-[68dvh] w-auto rounded-lg border border-[#2A3142] bg-white object-contain"
           />
         </div>
 
