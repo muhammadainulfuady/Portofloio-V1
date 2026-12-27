@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { Briefcase } from "@boxicons/react/Briefcase";
-import { Camera } from "@boxicons/react/Camera";
+import { Eye } from "@boxicons/react/Eye";
 import type { ExperienceItem, ExperiencePhoto } from "../../types/portfolio";
 import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 import ImageModal from "../ui/ImageModal";
 import { Reveal } from "../ui/MotionPrimitives";
@@ -10,6 +11,7 @@ import SectionHeading from "../ui/SectionHeading";
 
 interface ExperienceSectionProps {
   experiences: ExperienceItem[];
+  onOpenExperience: (experienceId: string) => void;
 }
 
 interface SelectedDocState {
@@ -21,13 +23,31 @@ interface SelectedDocState {
 /**
  * Experience timeline covering teaching, industry internship, and organization roles with documentation photos.
  */
-function ExperienceSection({ experiences }: ExperienceSectionProps) {
+function ExperienceSection({
+  experiences,
+  onOpenExperience,
+}: ExperienceSectionProps) {
   const [selectedDoc, setSelectedDoc] = useState<SelectedDocState | null>(null);
+
+  const handleDetailNavigation = (
+    event: MouseEvent<HTMLAnchorElement>,
+    experienceId: string,
+  ) => {
+    if (
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey
+    ) {
+      event.preventDefault();
+      onOpenExperience(experienceId);
+    }
+  };
 
   return (
     <section
       id="pengalaman"
-      className="scroll-mt-20 border-t border-[#242A3B] py-16 sm:py-20"
+      className="scroll-mt-24 border-t border-[#242A3B] py-16 sm:py-20"
     >
       <SectionHeading
         title="Pengalaman"
@@ -76,47 +96,68 @@ function ExperienceSection({ experiences }: ExperienceSectionProps) {
                     ))}
                   </ul>
 
-                  {exp.photos && exp.photos.length > 0 && (
-                    <div className="mt-4 border-t border-[#242A3B] pt-4">
-                      <p className="mb-2.5 inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
-                        <Camera width={14} height={14} aria-hidden="true" />
-                        <span>Dokumentasi Kegiatan (klik untuk perbesar)</span>
-                      </p>
+                  {exp.photos && exp.photos.length > 0 && (() => {
+                    const bannerPhoto = exp.photos[0];
+                    const extraPhotoCount = exp.photos.length - 1;
 
-                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                        {exp.photos.map((photo) => (
-                          <button
-                            key={photo.src}
-                            type="button"
-                            onClick={() =>
-                              setSelectedDoc({
-                                photo,
-                                organization: exp.organization,
-                                period: exp.period,
-                              })
-                            }
-                            className="group cursor-pointer overflow-hidden rounded-lg border border-[#2A3142] bg-[#161B28] text-left transition-colors hover:border-sky-400/50 focus-visible:outline-2 focus-visible:outline-sky-400"
-                          >
-                            <div className="aspect-[4/3] w-full overflow-hidden bg-[#0E111A]">
-                              <img
-                                src={photo.src}
-                                alt={photo.caption}
-                                loading="lazy"
-                                className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04] ${
-                                  photo.focus === "top"
-                                    ? "object-top"
-                                    : "object-center"
-                                }`}
-                              />
-                            </div>
-                            <p className="line-clamp-2 px-2.5 py-2 font-mono text-[11px] leading-snug text-slate-300">
-                              {photo.caption}
-                            </p>
-                          </button>
-                        ))}
+                    return (
+                      <div className="mt-4 border-t border-[#242A3B] pt-4">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSelectedDoc({
+                              photo: bannerPhoto,
+                              organization: exp.organization,
+                              period: exp.period,
+                            })
+                          }
+                          className="group block w-full cursor-pointer overflow-hidden rounded-xl border border-[#2A3142] bg-[#161B28] text-left transition-colors hover:border-sky-400/50 focus-visible:outline-2 focus-visible:outline-sky-400"
+                        >
+                          <div className="aspect-[16/9] w-full overflow-hidden bg-[#0E111A] sm:aspect-[2/1]">
+                            <img
+                              src={bannerPhoto.src}
+                              alt={bannerPhoto.caption}
+                              loading="lazy"
+                              className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+                                bannerPhoto.focus === "top"
+                                  ? "object-top"
+                                  : "object-center"
+                              }`}
+                            />
+                          </div>
+                          <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 font-mono text-xs">
+                            <span className="text-slate-200">
+                              {bannerPhoto.caption}
+                            </span>
+                            {extraPhotoCount > 0 && (
+                              <span className="shrink-0 text-[11px] text-sky-400">
+                                +{extraPhotoCount} foto lainnya di detail
+                              </span>
+                            )}
+                          </div>
+                        </button>
                       </div>
-                    </div>
-                  )}
+                    );
+                  })()}
+
+                  <div className="mt-5 flex justify-end border-t border-[#242A3B] pt-4">
+                    <Button
+                      variant="soft"
+                      size="sm"
+                      asChild
+                      className="min-h-11 shrink-0 sm:min-h-9"
+                    >
+                      <a
+                        href={`/pengalaman/${exp.id}`}
+                        onClick={(event) =>
+                          handleDetailNavigation(event, exp.id)
+                        }
+                      >
+                        <Eye width={15} height={15} aria-hidden="true" />
+                        <span>Lihat Detail</span>
+                      </a>
+                    </Button>
+                  </div>
                 </Card>
               </Reveal>
             </li>

@@ -60,11 +60,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "DevOps",
-    items: [
-      { name: "Railway" },
-      { name: "Docker" },
-      { name: "TiDB" },
-    ],
+    items: [{ name: "Railway" }, { name: "Docker" }, { name: "TiDB" }],
   },
   {
     title: "Tools",
@@ -105,7 +101,7 @@ export const projectsData: ProjectItem[] = [
       "Toko online produk elektronik berbasis Laravel 13 dan Tailwind CSS 4 dengan tiga peran pengguna (Admin, Owner, Customer) serta pengecekan alamat wilayah Indonesia secara real-time.",
     techStack: ["PHP", "Laravel 13", "Tailwind CSS 4", "Blade", "MySQL"],
     githubUrl: "https://github.com/muhammadainulfuady/elektronik-modern",
-    liveUrl: "https://elektronik-modern-production.up.railway.app",
+    liveUrl: "#",
   },
   {
     id: "toko-rejeki-moro",
@@ -114,7 +110,13 @@ export const projectsData: ProjectItem[] = [
     category: "Website",
     description:
       "Web toko online UMKM dengan frontend React + Vite dan REST API PHP Native dalam kontainer Docker, terhubung ke pembayaran QRIS lewat webhook Midtrans dan berjalan di Vercel serta Railway.",
-    techStack: ["React.js", "PHP Native API", "MySQL", "Docker", "Vercel & Railway"],
+    techStack: [
+      "React.js",
+      "PHP Native API",
+      "MySQL",
+      "Docker",
+      "Vercel & Railway",
+    ],
     githubUrl: "https://github.com/muhammadainulfuady/Toko-Rejeki-Moro",
     liveUrl: "https://toko-rejeki-moro.vercel.app",
     previews: {
@@ -161,16 +163,85 @@ export const projectsData: ProjectItem[] = [
   },
 ];
 
+/**
+ * Daftar pengalaman kerja, mengajar, dan organisasi.
+ * Anda bebas mengubah teks `type` (tag), `summary` (penjelasan detail), maupun tahapan `roadmap` langsung di sini.
+ */
 export const experiencesData: ExperienceItem[] = [
   {
     id: "warga-lab",
-    type: "Mengajar",
+    type: "Anggota",
     role: "Warga Laboratorium (Asisten Laboratorium)",
     organization: "Jurusan Teknik Informatika - UTM",
     period: "2026 - Sekarang",
+    summary:
+      "Berperan sebagai asisten laboratorium di lingkungan Jurusan Teknik Informatika Universitas Trunojoyo Madura. Tugas utamanya mencakup pengelolaan operasional ruang praktikum, penyusunan jadwal, serta pendampingan langsung mahasiswa pada mata kuliah praktikum Pengembangan Aplikasi Web berbasis PHP dan MySQL.",
     highlights: [
       "Menjaga operasional laboratorium dan menyusun jadwal praktikum mahasiswa.",
       "Mengajar praktikum Pengembangan Aplikasi Web dengan materi PHP dan MySQL.",
+    ],
+    tools: ["PHP", "MySQL", "HTML & CSS", "Git"],
+    roadmap: [
+      {
+        phase: "Tahap 1 · Persiapan",
+        title: "Penataan Operasional & Jadwal Praktikum",
+        description:
+          "Menyusun jadwal pelaksanaan praktikum mahasiswa dan memastikan perangkat serta lingkungan kerja laboratorium siap digunakan sebelum kelas dimulai.",
+        status: "Selesai",
+      },
+      {
+        phase: "Tahap 2 · Pengajaran",
+        title: "Asistensi Praktikum Pengembangan Aplikasi Web",
+        description:
+          "Membimbing mahasiswa dalam membangun aplikasi web menggunakan PHP dan database MySQL, mulai dari perancangan tabel hingga implementasi fitur CRUD.",
+        status: "Selesai",
+      },
+      {
+        phase: "Tahap 3 · Pendampingan",
+        title: "Evaluasi Modul & Sesi Debugging",
+        description:
+          "Memberikan umpan balik atas pengerjaan modul praktikum serta mendampingi sesi tanya jawab dan perbaikan bug selama jam laboratorium.",
+        status: "Selesai",
+      },
+    ],
+    photos: [
+      {
+        src: "/images/wargalab/wargalab-diskusi-lab.webp",
+        caption:
+          "Mengatur Jadwal Praktikum dan Diskusi Materi Bersama Wargalab",
+        focus: "center",
+      },
+      {
+        src: "/images/wargalab/wargalab-bersama-pembina.webp",
+        caption: "Kegiatan bersama Koordinator Laboratorium",
+        focus: "center",
+      },
+
+      {
+        src: "/images/wargalab/wargalab-lab-bersama.webp",
+        caption: "Meetup & Perkenalan Anggota Baru Wargalab TI & SI",
+        focus: "center",
+      },
+      {
+        src: "/images/wargalab/wargalab-praktikum-kelas-1.webp",
+        caption: "Dokumentasi Praktikum Pengembangan Aplikasi Web Kelas IF 3D",
+        focus: "center",
+      },
+      {
+        src: "/images/wargalab/wargalab-praktikum-kelas-2.webp",
+        caption: "Dokumentasi Praktikum Pengembangan Aplikasi Web Kelas IF 3F",
+        focus: "center",
+      },
+      {
+        src: "/images/wargalab/wargalab-gathering.webp",
+        caption: "Wargalab Gathering Asisten Laboratorium TI & SI",
+        focus: "center",
+      },
+      {
+        src: "/images/wargalab/wargalab-sesi-lab.webp",
+        caption: "Evaluasi akhir selama kegiatan praktikum di laboratorium",
+        focus: "center",
+      },
     ],
   },
   {
@@ -179,10 +250,43 @@ export const experiencesData: ExperienceItem[] = [
     role: "Staff Penelitian dan Pengembangan",
     organization: "UKMFT-ITC Universitas Trunojoyo Madura",
     period: "Januari 2025 - Desember 2025",
+    summary:
+      "Aktif sebagai pengurus di divisi Penelitian dan Pengembangan (Litbang) UKMFT-ITC selama satu periode kepengurusan penuh. Fokus kontribusi meliputi eksekusi program kerja pengembangan minat teknis anggota, pembangunan website resmi acara tahunan Technotainment 2025, serta partisipasi dalam kepanitiaan kegiatan organisasi.",
     highlights: [
       "Menjalankan 4 program kerja divisi Penelitian dan Pengembangan selama periode 2025.",
       "Membangun website resmi acara Technotainment 2025 dengan PHP dan Laravel.",
       "Mengumpulkan info lomba TI, membedah materi teknis bersama anggota, dan mendampingi Study Club.",
+    ],
+    tools: ["PHP", "Laravel", "MySQL", "Git"],
+    roadmap: [
+      {
+        phase: "Januari 2025",
+        title: "Pelantikan & Rapat Kerja Pengurus",
+        description:
+          "Mengikuti pelantikan pengurus UKMFT-ITC 2025 serta merumuskan rencana pelaksanaan 4 program kerja divisi Penelitian dan Pengembangan.",
+        status: "Selesai",
+      },
+      {
+        phase: "2025 · Program Rutin",
+        title: "Study Club & Kurasi Informasi Lomba TI",
+        description:
+          "Mengumpulkan info kompetisi teknologi informasi, membedah materi teknis bersama anggota, dan mendampingi sesi Study Club secara berkala.",
+        status: "Selesai",
+      },
+      {
+        phase: "2025 · Pengembangan Web",
+        title: "Pembangunan Website Technotainment 2025",
+        description:
+          "Merancang dan membangun website resmi acara Technotainment 2025 menggunakan PHP dan Laravel untuk mendukung publikasi dan operasional kegiatan.",
+        status: "Selesai",
+      },
+      {
+        phase: "2025 · Kepanitiaan",
+        title: "Sekretaris Pelaksana Charity UKMFT-ITC 2025",
+        description:
+          "Menangani administrasi, pencatatan, dan koordinasi teknis panitia selama pelaksanaan agenda sosial Charity UKMFT-ITC 2025.",
+        status: "Selesai",
+      },
     ],
     photos: [
       {
@@ -191,14 +295,46 @@ export const experiencesData: ExperienceItem[] = [
         focus: "center",
       },
       {
+        src: "/images/organisasi/itc-pdh-pengurus.webp",
+        caption: "Foto Resmi Pengurus UKMFT-ITC 2025 Setelah Pelantikan",
+        focus: "center",
+      },
+      {
         src: "/images/organisasi/divisi-litbang.webp",
         caption: "Tim Divisi Penelitian dan Pengembangan UKMFT-ITC",
+        focus: "center",
+      },
+      {
+        src: "/images/organisasi/itc-litbang-koridor.webp",
+        caption:
+          "Foto Pengurus Tim Divisi Penelitian dan Pengembangan UKMFT-ITC 2025",
         focus: "center",
       },
       {
         src: "/images/organisasi/itc-charity-2025.webp",
         caption: "Sekretaris Pelaksana Charity UKMFT-ITC 2025",
         focus: "top",
+      },
+      {
+        src: "/images/organisasi/itc-diskusi-taman-1.webp",
+        caption: "Kebersamaan Tim Divisi Litbang di Area Kampus",
+        focus: "center",
+      },
+      {
+        src: "/images/organisasi/itc-diskusi-taman-2.webp",
+        caption: "Dokumentasi Anggota Divisi Litbang UKMFT-ITC",
+        focus: "center",
+      },
+      {
+        src: "/images/organisasi/itc-kumpul-pengurus.webp",
+        caption: "Meetup dan perkenalan calon pengurus UKMFT-ITC",
+        focus: "center",
+      },
+      {
+        src: "/images/organisasi/itc-rapat-internal.webp",
+        caption:
+          "Pemaparan Program Kerja Divisi Penelitian dan Pengembangan UKMFT-ITC",
+        focus: "center",
       },
     ],
   },
@@ -208,14 +344,54 @@ export const experiencesData: ExperienceItem[] = [
     role: "IT Support Intern",
     organization: "PT Sinergi Informatika Semen Indonesia",
     period: "Januari 2023 - Maret 2023",
+    summary:
+      "Menjalani kerja praktik di bidang IT Support yang berfokus pada pemeliharaan perangkat kerja harian dan jaringan lokal kantor. Pengalaman ini melatih ketelitian dalam mendiagnosis gangguan teknis serta komunikasi langsung saat membantu kebutuhan pengguna di lingkungan kerja.",
     highlights: [
       "Menangani perbaikan perangkat keras, perangkat lunak, dan gangguan jaringan harian.",
       "Merawat jaringan lokal kantor serta memasang sistem operasi dan aplikasi kerja.",
+    ],
+    tools: [
+      "Troubleshooting Hardware",
+      "Jaringan LAN",
+      "Instalasi OS",
+      "IT Support",
+    ],
+    roadmap: [
+      {
+        phase: "Januari 2023",
+        title: "Setup Perangkat & Instalasi Sistem Operasi",
+        description:
+          "Melakukan pemasangan sistem operasi, konfigurasi awal, dan instalasi aplikasi kerja standar pada komputer operasional.",
+        status: "Selesai",
+      },
+      {
+        phase: "Februari 2023",
+        title: "Perbaikan Hardware & Software Harian",
+        description:
+          "Mendiagnosis dan menangani kendala perangkat keras maupun perangkat lunak yang muncul dalam aktivitas kerja sehari-hari.",
+        status: "Selesai",
+      },
+      {
+        phase: "Maret 2023",
+        title: "Pemeliharaan Jaringan Lokal Kantor",
+        description:
+          "Membantu pengecekan konektivitas dan perawatan rutin jaringan lokal kantor agar koneksi antar perangkat tetap stabil.",
+        status: "Selesai",
+      },
     ],
   },
 ];
 
 export const certificatesData: CertificateItem[] = [
+  {
+    id: "asisten-praktikum-paw",
+    title: "Practicum Assistant - Web Application Development",
+    issuer: "Jurusan Teknik Informatika - Universitas Trunojoyo Madura",
+    date: "1 September - 14 Desember 2026",
+    category: "Teknis Utama",
+    credentialId: "B/6324/UN46.3.4/PK.01.07/2026",
+    previewUrl: "/certificates/asisten-praktikum-paw.webp",
+  },
   {
     id: "nvidia-rag",
     title: "Building RAG Agents with LLMs",
@@ -289,6 +465,15 @@ export const certificatesData: CertificateItem[] = [
     date: "Desember 2024",
     category: "Komunitas (GDGoC)",
     previewUrl: "/certificates/gdgoc-malang.webp",
+  },
+  {
+    id: "wargalab-membership",
+    title: "Membership WARGA LAB Informatics Engineering",
+    issuer: "Jurusan Teknik Informatika - Universitas Trunojoyo Madura",
+    date: "Juli 2025 - Desember 2026",
+    category: "Organisasi & Workshop",
+    credentialId: "B/6323/UN46.3.4/PK.01.07/2026",
+    previewUrl: "/certificates/wargalab-membership.webp",
   },
   {
     id: "ukmft-pengurus",

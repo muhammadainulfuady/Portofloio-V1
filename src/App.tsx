@@ -10,6 +10,7 @@ import {
 } from "./data/portfolioData";
 import { usePortfolioRouter } from "./hooks/usePortfolioRouter";
 import MainLayout from "./layouts/MainLayout";
+import ExperienceDetailPage from "./pages/ExperienceDetailPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
@@ -23,12 +24,17 @@ function App() {
     extractRepoName(profileData.githubUrl) ?? "muhammadainulfuady";
 
   const {
+    routeType,
     projectSlug,
+    experienceSlug,
     activeProject,
+    activeExperience,
     isDetailRoute,
     openProject,
+    openExperience,
     navigateHome,
-  } = usePortfolioRouter(projectsData, profileData.name);
+    handleHomeMounted,
+  } = usePortfolioRouter(projectsData, experiencesData, profileData.name);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -42,9 +48,9 @@ function App() {
           onNavigateHome={navigateHome}
         >
           <AnimatePresence mode="wait">
-            {isDetailRoute ? (
+            {routeType === "project" ? (
               <motion.div
-                key={`detail-${projectSlug}`}
+                key={`project-${projectSlug}`}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
@@ -57,7 +63,30 @@ function App() {
                     onNavigateHome={navigateHome}
                   />
                 ) : (
-                  <NotFoundPage onNavigateHome={navigateHome} />
+                  <NotFoundPage
+                    resource="project"
+                    onNavigateHome={navigateHome}
+                  />
+                )}
+              </motion.div>
+            ) : routeType === "experience" ? (
+              <motion.div
+                key={`experience-${experienceSlug}`}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: SMOOTH_EASE }}
+              >
+                {activeExperience ? (
+                  <ExperienceDetailPage
+                    experience={activeExperience}
+                    onNavigateHome={navigateHome}
+                  />
+                ) : (
+                  <NotFoundPage
+                    resource="experience"
+                    onNavigateHome={navigateHome}
+                  />
                 )}
               </motion.div>
             ) : (
@@ -76,6 +105,8 @@ function App() {
                   certificates={certificatesData}
                   githubUsername={githubUsername}
                   onOpenProject={openProject}
+                  onOpenExperience={openExperience}
+                  onMounted={handleHomeMounted}
                 />
               </motion.div>
             )}

@@ -1,6 +1,8 @@
 export type ProjectCategory = "Website" | "Mobile" | "Machine Learning";
 
-export type ExperienceType = "Kerja" | "Mengajar" | "Organisasi";
+export type ExperienceType = "Kerja" | "Mengajar" | "Organisasi" | (string & {});
+
+export type ExperienceRoadmapStatus = "Selesai" | "Berjalan" | "Rencana";
 
 export type CertificateCategory =
   | "Teknis Utama"
@@ -65,13 +67,23 @@ export interface ExperiencePhoto {
   focus?: "top" | "center";
 }
 
+export interface ExperienceRoadmapStep {
+  phase: string;
+  title: string;
+  description: string;
+  status?: ExperienceRoadmapStatus;
+}
+
 export interface ExperienceItem {
   id: string;
   type: ExperienceType;
   role: string;
   organization: string;
   period: string;
+  summary?: string;
   highlights: string[];
+  roadmap?: ExperienceRoadmapStep[];
+  tools?: string[];
   photos?: ExperiencePhoto[];
 }
 

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import AboutSection from "../components/sections/AboutSection";
 import CertificatesSection from "../components/sections/CertificatesSection";
 import ContactSection from "../components/sections/ContactSection";
@@ -21,6 +22,8 @@ interface HomePageProps {
   certificates: CertificateItem[];
   githubUsername: string;
   onOpenProject: (projectId: string) => void;
+  onOpenExperience: (experienceId: string) => void;
+  onMounted: () => void;
 }
 
 /**
@@ -34,7 +37,13 @@ function HomePage({
   certificates,
   githubUsername,
   onOpenProject,
+  onOpenExperience,
+  onMounted,
 }: HomePageProps) {
+  useEffect(() => {
+    onMounted();
+  }, [onMounted]);
+
   return (
     <>
       <HeroSection profile={profile} />
@@ -45,7 +54,10 @@ function HomePage({
         githubUsername={githubUsername}
         onOpenProject={onOpenProject}
       />
-      <ExperienceSection experiences={experiences} />
+      <ExperienceSection
+        experiences={experiences}
+        onOpenExperience={onOpenExperience}
+      />
       <CertificatesSection certificates={certificates} />
       <ContactSection profile={profile} />
     </>
