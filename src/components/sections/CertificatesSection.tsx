@@ -12,6 +12,7 @@ import {
 } from "../ui/IosLiquidGlass";
 import { SMOOTH_EASE } from "../ui/MotionPrimitives";
 import SectionHeading from "../ui/SectionHeading";
+import SmartImage from "../ui/SmartImage";
 
 interface CertificatesSectionProps {
   certificates: CertificateItem[];
@@ -117,20 +118,19 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
         )}
       </div>
 
-      <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {filteredCertificates.map((cert, idx) => (
             <motion.article
               key={cert.id}
-              layout
-              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              initial={{ opacity: 0, y: 20, scale: 0.97 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
+              exit={{ opacity: 0, scale: 0.96 }}
               viewport={{ once: true, amount: 0.12 }}
               whileHover={{ y: -5 }}
               transition={{
-                duration: 0.42,
-                delay: idx * 0.05,
+                duration: 0.4,
+                delay: idx * 0.04,
                 ease: SMOOTH_EASE,
               }}
               className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#262C3D] bg-[#11141D] shadow-sm transition-all hover:border-sky-400/50 hover:shadow-lg"
@@ -141,10 +141,10 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
                 aria-label={`Buka preview sertifikat ${cert.title}`}
                 className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-[#262C3D] bg-[#0D1017] focus-visible:outline-2 focus-visible:outline-sky-400"
               >
-                <img
+                <SmartImage
                   src={cert.previewUrl}
                   alt={`Preview sertifikat ${cert.title}`}
-                  loading="lazy"
+                  loading={idx < 2 ? "eager" : "lazy"}
                   className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </button>
@@ -192,7 +192,7 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
             </motion.article>
           ))}
         </AnimatePresence>
-      </motion.div>
+      </div>
 
       <ImageModal
         open={Boolean(selectedCert)}

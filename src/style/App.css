@@ -286,6 +286,33 @@
   }
 }
 
+/* Subtle skeleton shimmer while remote images decode on slow networks */
+@keyframes smart-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.smart-img-shimmer {
+  background: linear-gradient(
+    110deg,
+    rgba(22, 27, 40, 0.92) 25%,
+    rgba(36, 46, 68, 0.92) 45%,
+    rgba(22, 27, 40, 0.92) 65%
+  );
+  background-size: 200% 100%;
+  animation: smart-shimmer 1.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smart-img-shimmer {
+    animation: none;
+  }
+}
+
 /* Pure CSS GPU-composited Hero tech orbit (zero main-thread JS frames) */
 @keyframes orbit-cw {
   from {

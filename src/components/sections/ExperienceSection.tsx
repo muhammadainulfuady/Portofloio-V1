@@ -13,6 +13,7 @@ import {
   ScrollTimelineTrack,
 } from "../ui/MotionPrimitives";
 import SectionHeading from "../ui/SectionHeading";
+import SmartImage from "../ui/SmartImage";
 
 interface ExperienceSectionProps {
   experiences: ExperienceItem[];
@@ -132,10 +133,10 @@ function ExperienceSection({
                           className="group block w-full cursor-pointer overflow-hidden rounded-xl border border-[#2A3142] bg-[#161B28] text-left transition-colors hover:border-sky-400/50 focus-visible:outline-2 focus-visible:outline-sky-400"
                         >
                           <div className="aspect-[16/9] w-full overflow-hidden bg-[#0E111A] sm:aspect-[2/1]">
-                            <img
+                            <SmartImage
                               src={bannerPhoto.src}
                               alt={bannerPhoto.caption}
-                              loading="lazy"
+                              loading="eager"
                               className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
                                 bannerPhoto.focus === "top"
                                   ? "object-top"

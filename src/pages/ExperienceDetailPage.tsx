@@ -12,6 +12,7 @@ import {
   SMOOTH_EASE,
   ScrollTimelineTrack,
 } from "../components/ui/MotionPrimitives";
+import SmartImage from "../components/ui/SmartImage";
 import type {
   ExperienceItem,
   ExperiencePhoto,
@@ -270,10 +271,10 @@ function ExperienceDetailPage({
                   className="group block h-full w-full cursor-pointer overflow-hidden rounded-xl border border-[#2A3142] bg-[#141926] text-left transition-colors hover:border-sky-400/50 focus-visible:outline-2 focus-visible:outline-sky-400"
                 >
                   <div className="aspect-[4/3] w-full overflow-hidden bg-[#0E111A]">
-                    <img
+                    <SmartImage
                       src={photo.src}
                       alt={photo.caption}
-                      loading="lazy"
+                      loading={idx < 3 ? "eager" : "lazy"}
                       className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04] ${
                         photo.focus === "top" ? "object-top" : "object-center"
                       }`}
