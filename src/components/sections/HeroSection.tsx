@@ -79,7 +79,7 @@ function HeroSection({ profile }: HeroSectionProps) {
   const stageScale = useTransform(smoothProgress, [0, 1], [1, 0.96]);
 
   return (
-    <section ref={sectionRef} className="overflow-x-clip py-10 sm:py-20">
+    <section ref={sectionRef} className="py-10 sm:py-20">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
         <motion.div style={{ y: textY }} className="min-w-0 lg:col-span-7">
           <motion.p

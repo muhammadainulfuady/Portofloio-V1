@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import LiquidCursor from "./components/ui/LiquidCursor";
 import { SMOOTH_EASE } from "./components/ui/MotionPrimitives";
 import {
   certificatesData,
@@ -55,6 +56,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <LiquidCursor />
       <MainLayout
         handle={profileData.handle}
         ownerName={profileData.name}
