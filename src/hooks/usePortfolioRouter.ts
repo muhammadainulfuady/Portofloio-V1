@@ -2,7 +2,39 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ExperienceItem, ProjectItem } from "../types/portfolio";
 import { smoothScrollTo } from "./useSmoothScroll";
 
+const SITE_ORIGIN = "https://ainulfuady404.vercel.app";
 const DEFAULT_TITLE = "Muhammad Ainul Fuady - Backend Developer";
+const DEFAULT_DESCRIPTION =
+  "Portofolio Muhammad Ainul Fuady, Backend Developer dan mahasiswa Teknik Informatika Universitas Trunojoyo Madura. Membangun REST API dengan Go dan Laravel, aplikasi web React, serta klasifikasi data dengan Python.";
+const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/og-preview.png`;
+
+function setMetaContent(
+  attr: "name" | "property",
+  key: string,
+  content: string,
+) {
+  let tag = document.head.querySelector<HTMLMetaElement>(
+    `meta[${attr}="${key}"]`,
+  );
+  if (!tag) {
+    tag = document.createElement("meta");
+    tag.setAttribute(attr, key);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute("content", content);
+}
+
+function setCanonicalHref(url: string) {
+  let link = document.head.querySelector<HTMLLinkElement>(
+    'link[rel="canonical"]',
+  );
+  if (!link) {
+    link = document.createElement("link");
+    link.setAttribute("rel", "canonical");
+    document.head.appendChild(link);
+  }
+  link.setAttribute("href", url);
+}
 
 export type RouteType = "home" | "project" | "experience";
 
@@ -89,17 +121,57 @@ export function usePortfolioRouter(
   }, []);
 
   useEffect(() => {
+    let title = DEFAULT_TITLE;
+    let description = DEFAULT_DESCRIPTION;
+    let canonical = `${SITE_ORIGIN}/`;
+    let ogImage = DEFAULT_OG_IMAGE;
+    let robots = "index, follow";
+
     if (routeType === "project") {
-      document.title = activeProject
-        ? `${activeProject.title} - ${ownerName}`
-        : `Proyek Tidak Ditemukan - ${ownerName}`;
+      if (activeProject) {
+        title = `${activeProject.title} - ${ownerName}`;
+        description = activeProject.description;
+        canonical = `${SITE_ORIGIN}/proyek/${encodeURIComponent(activeProject.id)}`;
+        if (activeProject.previews?.desktop) {
+          ogImage = `${SITE_ORIGIN}${activeProject.previews.desktop}`;
+        }
+      } else {
+        title = `Proyek Tidak Ditemukan - ${ownerName}`;
+        description =
+          "Halaman detail proyek yang diminta tidak tersedia pada portofolio ini.";
+        canonical = `${SITE_ORIGIN}/`;
+        robots = "noindex, follow";
+      }
     } else if (routeType === "experience") {
-      document.title = activeExperience
-        ? `${activeExperience.role} - ${ownerName}`
-        : `Pengalaman Tidak Ditemukan - ${ownerName}`;
-    } else {
-      document.title = DEFAULT_TITLE;
+      if (activeExperience) {
+        title = `${activeExperience.role} - ${ownerName}`;
+        description =
+          activeExperience.summary ??
+          `${activeExperience.role} di ${activeExperience.organization} (${activeExperience.period}).`;
+        canonical = `${SITE_ORIGIN}/pengalaman/${encodeURIComponent(activeExperience.id)}`;
+        if (activeExperience.photos?.[0]?.src) {
+          ogImage = `${SITE_ORIGIN}${activeExperience.photos[0].src}`;
+        }
+      } else {
+        title = `Pengalaman Tidak Ditemukan - ${ownerName}`;
+        description =
+          "Halaman detail pengalaman yang diminta tidak tersedia pada portofolio ini.";
+        canonical = `${SITE_ORIGIN}/`;
+        robots = "noindex, follow";
+      }
     }
+
+    document.title = title;
+    setCanonicalHref(canonical);
+    setMetaContent("name", "description", description);
+    setMetaContent("name", "robots", robots);
+    setMetaContent("property", "og:title", title);
+    setMetaContent("property", "og:description", description);
+    setMetaContent("property", "og:url", canonical);
+    setMetaContent("property", "og:image", ogImage);
+    setMetaContent("name", "twitter:title", title);
+    setMetaContent("name", "twitter:description", description);
+    setMetaContent("name", "twitter:image", ogImage);
   }, [activeExperience, activeProject, ownerName, routeType]);
 
   const openProject = useCallback((projectId: string) => {
