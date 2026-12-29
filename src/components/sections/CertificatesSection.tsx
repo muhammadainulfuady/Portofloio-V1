@@ -2,14 +2,14 @@ import { useMemo, useState } from "react";
 import { Eye } from "@boxicons/react/Eye";
 import { Medal } from "@boxicons/react/Medal";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  GlassTabs,
-  type GlassTabOption,
-} from "@/components/liquid-glass";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import type { CertificateCategory, CertificateItem } from "../../types/portfolio";
 import { Button } from "../ui/button";
 import ImageModal from "../ui/ImageModal";
+import {
+  IosGlassTabs,
+  type IosGlassTabOption,
+} from "../ui/IosLiquidGlass";
 import { SMOOTH_EASE } from "../ui/MotionPrimitives";
 import SectionHeading from "../ui/SectionHeading";
 
@@ -35,7 +35,7 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
   );
   const isMobile = useIsMobile();
 
-  const tabOptions = useMemo<readonly GlassTabOption<CertificateCategory>[]>(
+  const tabOptions = useMemo<readonly IosGlassTabOption<CertificateCategory>[]>(
     () =>
       CERTIFICATE_TABS.map((category) => {
         const count = certificates.filter(
@@ -108,12 +108,11 @@ function CertificatesSection({ certificates }: CertificatesSectionProps) {
             })}
           </div>
         ) : (
-          <GlassTabs
+          <IosGlassTabs
             aria-label="Kategori sertifikat"
             value={activeTab}
             onValueChange={setActiveTab}
             options={tabOptions}
-            size="md"
           />
         )}
       </div>

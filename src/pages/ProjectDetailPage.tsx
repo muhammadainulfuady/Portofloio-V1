@@ -7,9 +7,9 @@ import { Github } from "@boxicons/react/Github";
 import { GitRepoForked } from "@boxicons/react/GitRepoForked";
 import { Globe } from "@boxicons/react/Globe";
 import { Star } from "@boxicons/react/Star";
-import { GlassButton } from "@/components/liquid-glass";
 import { Badge } from "../components/ui/badge";
 import { Card } from "../components/ui/card";
+import { IosGlassButton } from "../components/ui/IosLiquidGlass";
 import { useGitHubTracking } from "../hooks/useGitHubTracking";
 import type { ProjectItem } from "../types/portfolio";
 import { extractRepoName, formatRelativeTimeId } from "../utils/githubHelpers";
@@ -51,7 +51,7 @@ function ProjectDetailPage({
   return (
     <article className="py-10 sm:py-14">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-        <GlassButton
+        <IosGlassButton
           material="clear"
           size="md"
           icon={<ArrowLeft width={16} height={16} aria-hidden="true" />}
@@ -61,7 +61,7 @@ function ProjectDetailPage({
           <a href="/#proyek" onClick={handleBackClick}>
             Kembali ke Proyek
           </a>
-        </GlassButton>
+        </IosGlassButton>
 
         <p className="font-mono text-xs text-slate-400">
           ~/proyek/{project.id}
@@ -82,11 +82,11 @@ function ProjectDetailPage({
 
         <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
           {project.liveUrl && (
-            <GlassButton
+            <IosGlassButton
               material="tinted"
               size="md"
               icon={<ArrowUpRight width={15} height={15} aria-hidden="true" />}
-              className={`bg-blue-600 text-white ${!project.githubUrl ? "col-span-2" : "w-full sm:w-auto"}`}
+              className={!project.githubUrl ? "col-span-2" : "w-full sm:w-auto"}
               asChild
             >
               <a href={project.liveUrl} target="_blank" rel="noreferrer">
@@ -95,11 +95,11 @@ function ProjectDetailPage({
                   <span>Live Demo</span>
                 </span>
               </a>
-            </GlassButton>
+            </IosGlassButton>
           )}
 
           {project.githubUrl && (
-            <GlassButton
+            <IosGlassButton
               material="clear"
               size="md"
               icon={<ArrowUpRight width={15} height={15} aria-hidden="true" />}
@@ -112,7 +112,7 @@ function ProjectDetailPage({
                   <span>GitHub</span>
                 </span>
               </a>
-            </GlassButton>
+            </IosGlassButton>
           )}
         </div>
       </header>

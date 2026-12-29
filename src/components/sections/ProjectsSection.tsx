@@ -4,16 +4,16 @@ import { Eye } from "@boxicons/react/Eye";
 import { Pulse } from "@boxicons/react/Pulse";
 import { Star } from "@boxicons/react/Star";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  GlassTabs,
-  type GlassTabOption,
-} from "@/components/liquid-glass";
 import { useGitHubTracking } from "../../hooks/useGitHubTracking";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import type { ProjectCategory, ProjectItem } from "../../types/portfolio";
 import { formatRelativeTimeId } from "../../utils/githubHelpers";
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
+import {
+  IosGlassTabs,
+  type IosGlassTabOption,
+} from "../ui/IosLiquidGlass";
 import { Reveal, SMOOTH_EASE } from "../ui/MotionPrimitives";
 import SectionHeading from "../ui/SectionHeading";
 
@@ -48,7 +48,7 @@ function ProjectsSection({
     isError: isGitHubError,
   } = useGitHubTracking(githubUsername);
 
-  const tabOptions = useMemo<readonly GlassTabOption<ProjectFilter>[]>(
+  const tabOptions = useMemo<readonly IosGlassTabOption<ProjectFilter>[]>(
     () =>
       FILTER_OPTIONS.map((category) => {
         const count =
@@ -188,12 +188,11 @@ function ProjectsSection({
             })}
           </div>
         ) : (
-          <GlassTabs
+          <IosGlassTabs
             aria-label="Filter kategori proyek"
             value={activeFilter}
             onValueChange={setActiveFilter}
             options={tabOptions}
-            size="md"
           />
         )}
       </div>

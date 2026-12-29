@@ -38,38 +38,6 @@
     overflow-x: clip;
     max-width: 100%;
     background-color: #090b10;
-    background-image:
-      radial-gradient(
-        ellipse 72% 40% at 14% 4%,
-        rgba(37, 99, 235, 0.3) 0%,
-        rgba(56, 189, 248, 0.08) 38%,
-        rgba(9, 11, 16, 0) 70%
-      ),
-      radial-gradient(
-        ellipse 58% 36% at 88% 10%,
-        rgba(245, 158, 11, 0.16) 0%,
-        rgba(14, 165, 233, 0.07) 42%,
-        rgba(9, 11, 16, 0) 68%
-      ),
-      radial-gradient(
-        ellipse 64% 38% at 20% 56%,
-        rgba(29, 78, 216, 0.18) 0%,
-        rgba(9, 11, 16, 0) 68%
-      ),
-      radial-gradient(
-        ellipse 58% 34% at 84% 88%,
-        rgba(56, 189, 248, 0.16) 0%,
-        rgba(245, 158, 11, 0.1) 42%,
-        rgba(9, 11, 16, 0) 72%
-      ),
-      linear-gradient(180deg, #090b10 0%, #0d1220 48%, #090b10 100%);
-    background-attachment: scroll;
-  }
-
-  @media (min-width: 768px) {
-    body {
-      background-attachment: fixed;
-    }
   }
 
   code,
@@ -77,6 +45,210 @@
   kbd,
   samp {
     font-family: var(--font-mono);
+  }
+}
+
+/* GPU-promoted fixed ambient backdrop (eliminates scroll-time background-attachment: fixed repaints) */
+.portfolio-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform: translateZ(0);
+  background-color: #090b10;
+  background-image:
+    radial-gradient(
+      ellipse 72% 40% at 14% 4%,
+      rgba(37, 99, 235, 0.3) 0%,
+      rgba(56, 189, 248, 0.08) 38%,
+      rgba(9, 11, 16, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 58% 36% at 88% 10%,
+      rgba(245, 158, 11, 0.16) 0%,
+      rgba(14, 165, 233, 0.07) 42%,
+      rgba(9, 11, 16, 0) 68%
+    ),
+    radial-gradient(
+      ellipse 64% 38% at 20% 56%,
+      rgba(29, 78, 216, 0.18) 0%,
+      rgba(9, 11, 16, 0) 68%
+    ),
+    radial-gradient(
+      ellipse 58% 34% at 84% 88%,
+      rgba(56, 189, 248, 0.16) 0%,
+      rgba(245, 158, 11, 0.1) 42%,
+      rgba(9, 11, 16, 0) 72%
+    ),
+    linear-gradient(180deg, #090b10 0%, #0d1220 48%, #090b10 100%);
+}
+
+/* GPU-native iOS 26 Liquid Glossy Surfaces */
+.ios-glass-surface {
+  --glass-x: 50%;
+  --glass-y: 0%;
+  background:
+    radial-gradient(
+      260px circle at var(--glass-x) var(--glass-y),
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.03) 45%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.13) 0%,
+      rgba(255, 255, 255, 0.05) 38%,
+      rgba(15, 23, 42, 0.42) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.09),
+    0 12px 32px rgba(2, 6, 23, 0.42);
+}
+
+.ios-glass-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 24%,
+    transparent 50%
+  );
+  opacity: 0.72;
+}
+
+.ios-glass-btn-clear {
+  --glass-x: 50%;
+  --glass-y: 0%;
+  color: #f1f5f9;
+  background:
+    radial-gradient(
+      160px circle at var(--glass-x) var(--glass-y),
+      rgba(255, 255, 255, 0.22) 0%,
+      transparent 68%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.17) 0%,
+      rgba(255, 255, 255, 0.06) 48%,
+      rgba(15, 23, 42, 0.35) 100%
+    );
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(18px) saturate(185%) brightness(1.06);
+  backdrop-filter: blur(18px) saturate(185%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.1),
+    0 8px 22px rgba(2, 6, 23, 0.36);
+}
+
+.ios-glass-btn-clear:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  background:
+    radial-gradient(
+      180px circle at var(--glass-x) var(--glass-y),
+      rgba(255, 255, 255, 0.28) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.09) 48%,
+      rgba(15, 23, 42, 0.3) 100%
+    );
+}
+
+.ios-glass-btn-tinted {
+  --glass-x: 50%;
+  --glass-y: 0%;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      170px circle at var(--glass-x) var(--glass-y),
+      rgba(255, 255, 255, 0.32) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(96, 165, 250, 0.95) 0%,
+      rgba(37, 99, 235, 0.96) 52%,
+      rgba(29, 78, 216, 0.98) 100%
+    );
+  border: 1px solid rgba(191, 219, 254, 0.46);
+  -webkit-backdrop-filter: blur(18px) saturate(185%);
+  backdrop-filter: blur(18px) saturate(185%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.58),
+    inset 0 -1px 0.5px rgba(15, 23, 42, 0.35),
+    0 10px 26px rgba(37, 99, 235, 0.42);
+}
+
+.ios-glass-btn-tinted:hover {
+  filter: brightness(1.07);
+}
+
+.ios-glass-tab-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0.5px rgba(15, 23, 42, 0.25),
+    0 4px 14px rgba(2, 6, 23, 0.32);
+}
+
+/* Pure CSS GPU-composited Hero tech orbit (zero main-thread JS frames) */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.hero-orbit-outer {
+  animation: orbit-cw 36s linear infinite;
+}
+
+.hero-orbit-outer-item {
+  animation: orbit-ccw 36s linear infinite;
+}
+
+.hero-orbit-inner {
+  animation: orbit-ccw 24s linear infinite;
+}
+
+.hero-orbit-inner-item {
+  animation: orbit-cw 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit-outer,
+  .hero-orbit-outer-item,
+  .hero-orbit-inner,
+  .hero-orbit-inner-item {
+    animation: none;
   }
 }
 
@@ -98,8 +270,12 @@ html.lenis body {
 }
 
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .ios-glass-surface,
+  .ios-glass-btn-clear,
+  .ios-glass-btn-tinted,
   [data-glass-host] {
     background-color: #111521 !important;
+    background-image: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     border-color: rgba(148, 163, 184, 0.45) !important;

@@ -76,6 +76,30 @@ export const skillGroups: SkillGroup[] = [
 
 export const projectsData: ProjectItem[] = [
   {
+    id: "karyakutools",
+    title: "KaryakuTools (7 Utilitas Web Harian)",
+    monogram: "KT",
+    category: "Website",
+    description:
+      "Platform utilitas web gratis tanpa login yang menyatukan 7 alat harian: Short URL Custom, TikTok & CapCut Video Downloader (tanpa watermark), Hapus Background Foto AI (ONNX Web), Video ke MP3 (FFmpeg.wasm), Realtime QR Code, dan Generator Kata Sandi. Empat alat diproses langsung di browser tanpa unggah file, sedangkan backend API berjalan dengan Node.js 22, Hono, MongoDB Atlas, yt-dlp, dan ffmpeg di Railway Docker bersama frontend React 19 di Vercel.",
+    techStack: [
+      "React 19",
+      "TypeScript",
+      "Node.js & Hono",
+      "MongoDB",
+      "FFmpeg.wasm & ONNX",
+      "Docker",
+    ],
+    githubUrl: "https://github.com/muhammadainulfuady/KaryakuTools",
+    liveUrl: "https://tools.karyaku.art",
+    previews: {
+      desktop: "/images/projects/karyakutools-desktop.webp",
+      desktopWidth: 1440,
+      desktopHeight: 900,
+      alt: "Tampilan beranda desktop KaryakuTools yang menampilkan 7 utilitas harian: TikTok, CapCut, Short URL, Remove Background, Video to MP3, QR Code, dan Password",
+    },
+  },
+  {
     id: "gofinance",
     title: "GoFinance (Keuangan Harian)",
     monogram: "GF",

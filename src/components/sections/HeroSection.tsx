@@ -3,8 +3,8 @@ import { ArrowDown } from "@boxicons/react/ArrowDown";
 import { FileDetail } from "@boxicons/react/FileDetail";
 import { Github } from "@boxicons/react/Github";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { GlassButton } from "@/components/liquid-glass";
 import type { ProfileInfo } from "../../types/portfolio";
+import { IosGlassButton } from "../ui/IosLiquidGlass";
 import { SMOOTH_EASE } from "../ui/MotionPrimitives";
 
 interface HeroSectionProps {
@@ -133,17 +133,16 @@ function HeroSection({ profile }: HeroSectionProps) {
             variants={heroItemVariants}
             className="mt-7 flex flex-wrap items-center gap-3"
           >
-            <GlassButton
+            <IosGlassButton
               material="tinted"
               size="lg"
               icon={<ArrowDown width={17} height={17} aria-hidden="true" />}
-              className="bg-blue-600 text-white"
               asChild
             >
               <a href="#proyek">Lihat Proyek</a>
-            </GlassButton>
+            </IosGlassButton>
 
-            <GlassButton
+            <IosGlassButton
               material="clear"
               size="lg"
               icon={<FileDetail width={17} height={17} aria-hidden="true" />}
@@ -153,9 +152,9 @@ function HeroSection({ profile }: HeroSectionProps) {
               <a href={profile.cvUrl} target="_blank" rel="noreferrer">
                 Lihat CV
               </a>
-            </GlassButton>
+            </IosGlassButton>
 
-            <GlassButton
+            <IosGlassButton
               material="clear"
               size="lg"
               icon={<Github width={17} height={17} aria-hidden="true" />}
@@ -165,7 +164,7 @@ function HeroSection({ profile }: HeroSectionProps) {
               <a href={profile.githubUrl} target="_blank" rel="noreferrer">
                 GitHub
               </a>
-            </GlassButton>
+            </IosGlassButton>
           </motion.div>
         </motion.div>
 
@@ -195,11 +194,9 @@ function HeroSection({ profile }: HeroSectionProps) {
               className="pointer-events-none absolute inset-[17.5%] rounded-full border border-amber-400/24"
             />
 
-            <motion.div
+            <div
               aria-hidden="true"
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 36, ease: "linear" }}
-              className="pointer-events-none absolute inset-[7%] z-10 rounded-full will-change-transform"
+              className="hero-orbit-outer pointer-events-none absolute inset-[7%] z-10 rounded-full will-change-transform"
             >
               {OUTER_ORBIT_TECH.map((item, idx) => (
                 <div
@@ -207,15 +204,7 @@ function HeroSection({ profile }: HeroSectionProps) {
                   style={getOrbitPosition(idx, OUTER_ORBIT_TECH.length, -90)}
                   className="absolute -translate-x-1/2 -translate-y-1/2"
                 >
-                  <motion.div
-                    animate={{ rotate: -360 }}
-                    transition={{
-                      repeat: Infinity,
-                      duration: 36,
-                      ease: "linear",
-                    }}
-                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#2F3952] bg-[#121828]/95 shadow-lg backdrop-blur-xs sm:h-11 sm:w-11"
-                  >
+                  <div className="hero-orbit-outer-item flex h-9 w-9 items-center justify-center rounded-xl border border-white/18 bg-[#121828]/90 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28),0_8px_18px_rgba(0,0,0,0.4)] will-change-transform sm:h-11 sm:w-11">
                     <img
                       src={item.iconSrc}
                       alt=""
@@ -223,16 +212,14 @@ function HeroSection({ profile }: HeroSectionProps) {
                       height={22}
                       className="h-4.5 w-4.5 object-contain sm:h-5.5 sm:w-5.5"
                     />
-                  </motion.div>
+                  </div>
                 </div>
               ))}
-            </motion.div>
+            </div>
 
-            <motion.div
+            <div
               aria-hidden="true"
-              animate={{ rotate: -360 }}
-              transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
-              className="pointer-events-none absolute inset-[17.5%] z-10 rounded-full will-change-transform"
+              className="hero-orbit-inner pointer-events-none absolute inset-[17.5%] z-10 rounded-full will-change-transform"
             >
               {INNER_ORBIT_TECH.map((item, idx) => (
                 <div
@@ -240,15 +227,7 @@ function HeroSection({ profile }: HeroSectionProps) {
                   style={getOrbitPosition(idx, INNER_ORBIT_TECH.length, -45)}
                   className="absolute -translate-x-1/2 -translate-y-1/2"
                 >
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{
-                      repeat: Infinity,
-                      duration: 24,
-                      ease: "linear",
-                    }}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#34405C] bg-[#141B2D]/95 shadow-md backdrop-blur-xs sm:h-9.5 sm:w-9.5"
-                  >
+                  <div className="hero-orbit-inner-item flex h-8 w-8 items-center justify-center rounded-lg border border-white/18 bg-[#141B2D]/90 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.24),0_6px_14px_rgba(0,0,0,0.36)] will-change-transform sm:h-9.5 sm:w-9.5">
                     <img
                       src={item.iconSrc}
                       alt=""
@@ -256,10 +235,10 @@ function HeroSection({ profile }: HeroSectionProps) {
                       height={20}
                       className={`h-4 w-4 object-contain sm:h-5 sm:w-5 ${item.brighten ? "brightness-150 saturate-125" : ""}`}
                     />
-                  </motion.div>
+                  </div>
                 </div>
               ))}
-            </motion.div>
+            </div>
 
             <motion.div
               whileHover={{ y: -5, scale: 1.02 }}

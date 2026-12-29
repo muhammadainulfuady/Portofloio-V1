@@ -25,7 +25,8 @@ function MainLayout({
   children,
 }: MainLayoutProps) {
   return (
-    <div id="top" className="min-h-screen w-full overflow-x-clip text-slate-100">
+    <div id="top" className="relative min-h-screen w-full overflow-x-clip text-slate-100">
+      <div aria-hidden="true" className="portfolio-ambient-bg" />
       <Navbar
         handle={handle}
         isDetailPage={isDetailPage}

@@ -3,10 +3,10 @@ import { ArrowLeft } from "@boxicons/react/ArrowLeft";
 import { Briefcase } from "@boxicons/react/Briefcase";
 import { Clock } from "@boxicons/react/Clock";
 import { motion } from "motion/react";
-import { GlassButton } from "@/components/liquid-glass";
 import { Badge } from "../components/ui/badge";
 import { Card } from "../components/ui/card";
 import ImageModal from "../components/ui/ImageModal";
+import { IosGlassButton } from "../components/ui/IosLiquidGlass";
 import {
   Reveal,
   SMOOTH_EASE,
@@ -55,7 +55,7 @@ function ExperienceDetailPage({
   return (
     <article className="py-10 sm:py-14">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-        <GlassButton
+        <IosGlassButton
           material="clear"
           size="md"
           icon={<ArrowLeft width={16} height={16} aria-hidden="true" />}
@@ -65,7 +65,7 @@ function ExperienceDetailPage({
           <a href="/#pengalaman" onClick={handleBackClick}>
             Kembali ke Pengalaman
           </a>
-        </GlassButton>
+        </IosGlassButton>
 
         <p className="font-mono text-xs text-slate-400">
           ~/pengalaman/{experience.id}

@@ -75,8 +75,9 @@ export function useSmoothScroll() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
+    const hasFinePointer = window.matchMedia("(pointer: fine)");
 
-    if (prefersReducedMotion.matches) {
+    if (prefersReducedMotion.matches || !hasFinePointer.matches) {
       return;
     }
 

@@ -1,5 +1,5 @@
 import { ArrowLeft } from "@boxicons/react/ArrowLeft";
-import { GlassButton } from "@/components/liquid-glass";
+import { IosGlassButton } from "../components/ui/IosLiquidGlass";
 
 interface NotFoundPageProps {
   resource?: "project" | "experience";
@@ -28,12 +28,11 @@ function NotFoundPage({
           : "Halaman proyek yang diminta tidak tersedia di portofolio ini."}
       </p>
       <div className="mt-6 flex justify-center">
-        <GlassButton
+        <IosGlassButton
           material="tinted"
           size="lg"
           icon={<ArrowLeft width={16} height={16} aria-hidden="true" />}
           iconPosition="start"
-          className="bg-blue-600 text-white"
           asChild
         >
           <a
@@ -47,7 +46,7 @@ function NotFoundPage({
               ? "Kembali ke Daftar Pengalaman"
               : "Kembali ke Daftar Proyek"}
           </a>
-        </GlassButton>
+        </IosGlassButton>
       </div>
     </section>
   );

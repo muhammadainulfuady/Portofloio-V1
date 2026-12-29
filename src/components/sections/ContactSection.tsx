@@ -4,9 +4,9 @@ import { Copy } from "@boxicons/react/Copy";
 import { Github } from "@boxicons/react/Github";
 import { LocationPin } from "@boxicons/react/LocationPin";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { GlassButton, GlassCard } from "@/components/liquid-glass";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import type { ProfileInfo } from "../../types/portfolio";
+import { IosGlassButton, IosGlassSurface } from "../ui/IosLiquidGlass";
 import { Reveal } from "../ui/MotionPrimitives";
 import SectionHeading from "../ui/SectionHeading";
 
@@ -60,11 +60,7 @@ function ContactSection({ profile }: ContactSectionProps) {
           />
 
           <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
-            <GlassCard
-              surface="frosted"
-              tintAmount="default"
-              className="min-w-0 rounded-[22px] p-5 sm:p-6 lg:col-span-7"
-            >
+            <IosGlassSurface className="min-w-0 rounded-[22px] p-5 sm:p-6 lg:col-span-7">
               <div className="space-y-3">
                 <p className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-amber-300">
                   <LocationPin width={15} height={15} aria-hidden="true" />
@@ -86,10 +82,10 @@ function ContactSection({ profile }: ContactSectionProps) {
                   </span>
                 </p>
               </div>
-            </GlassCard>
+            </IosGlassSurface>
 
             <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-              <GlassButton
+              <IosGlassButton
                 type="button"
                 material="tinted"
                 size="lg"
@@ -102,12 +98,11 @@ function ContactSection({ profile }: ContactSectionProps) {
                 }
                 iconPosition="start"
                 onClick={() => copy(profile.email)}
-                className="bg-blue-600 text-white"
               >
                 {copied ? "Email tersalin" : "Salin Email"}
-              </GlassButton>
+              </IosGlassButton>
 
-              <GlassButton
+              <IosGlassButton
                 material="clear"
                 size="lg"
                 icon={<Github width={16} height={16} aria-hidden="true" />}
@@ -117,7 +112,7 @@ function ContactSection({ profile }: ContactSectionProps) {
                 <a href={profile.githubUrl} target="_blank" rel="noreferrer">
                   GitHub
                 </a>
-              </GlassButton>
+              </IosGlassButton>
             </div>
           </div>
         </div>
