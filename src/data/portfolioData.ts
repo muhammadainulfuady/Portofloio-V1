@@ -122,10 +122,16 @@ export const projectsData: ProjectItem[] = [
     monogram: "EM",
     category: "Website",
     description:
-      "Toko online produk elektronik berbasis Laravel 13 dan Tailwind CSS 4 dengan tiga peran pengguna (Admin, Owner, Customer) serta pengecekan alamat wilayah Indonesia secara real-time.",
+      "Toko online produk elektronik berbasis Laravel 13 dan Tailwind CSS 4 dengan tiga peran pengguna (Admin, Owner, Customer) serta pengecekan alamat wilayah Indonesia secara real-time, berjalan di Railway.",
     techStack: ["PHP", "Laravel 13", "Tailwind CSS 4", "Blade", "MySQL"],
     githubUrl: "https://github.com/muhammadainulfuady/elektronik-modern",
-    liveUrl: "#",
+    liveUrl: "https://elektronik-pm.up.railway.app",
+    previews: {
+      desktop: "/images/projects/elektronik-modern-desktop.webp",
+      desktopWidth: 1440,
+      desktopHeight: 900,
+      alt: "Tampilan beranda desktop Elektronik Modern yang menampilkan hero toko elektronik, pencarian produk, statistik katalog, dan merek terpercaya",
+    },
   },
   {
     id: "toko-rejeki-moro",
