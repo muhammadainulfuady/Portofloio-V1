@@ -6,7 +6,7 @@ import type {
   GitHubUserApiResponse,
 } from "../types/github";
 
-const CACHE_TTL_MS = 15 * 60 * 1000;
+const CACHE_TTL_MS = 60 * 1000;
 
 function getCacheKey(username: string): string {
   return `github-tracking:${username.toLowerCase()}`;
@@ -59,7 +59,7 @@ export interface UseGitHubTrackingResult {
 
 /**
  * Fetches public GitHub profile and repository stats without a token,
- * backed by a 15-minute localStorage cache and stale-data fallback.
+ * backed by a 1-minute localStorage cache and stale-data fallback.
  */
 export function useGitHubTracking(username: string): UseGitHubTrackingResult {
   const [initialCache] = useState(() => readCachedData(username));
